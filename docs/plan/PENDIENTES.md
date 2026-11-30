@@ -32,7 +32,7 @@ listas de abajo.
 - **N-64** Embudo de activación y cohortes semanales (Post-lanzamiento) — destraba 3: N-70, N-74, N-73 · `09-next-features.md:1353`
 - **S-17** `synth-persona` y evidencia pública (Colas de tracks) — destraba 3: S-19, S-23, S-24 · `24-synth.md:458`
 
-## Bloquea producción (31)
+## Bloquea producción (32)
 
 Mientras cualquiera siga abierta, no se sale a producción. La marca la pone una etiqueta
 `` `[bloq]` `` en el track, no una regla sobre el texto: hay tareas que ningún documento llama
@@ -53,7 +53,7 @@ trabajo, que es quien tiene que moverla.
 - [ ] `⛔ bloquea prod` `Crítica` Operador — set the Términos URL in Stripe's Dashboard (Settings › Public details → · `../launch/production-readiness.md:168`
 - [ ] `⛔ bloquea prod` `Crítica` BLOQUEANTE — Búsqueda y registro de marca ante el IMPI para «Xangarro» (clases 9, 35, 36, 42) antes · `../launch/production-readiness.md:237`
 
-### Alta (20) — Bloquea el lanzamiento, o destraba a varias otras.
+### Alta (21) — Bloquea el lanzamiento, o destraba a varias otras.
 
 - [ ] `⛔ bloquea prod` `Alta` **X-02** Corrida de integración de extremo a extremo (app real ↔ backend real) — Bloqueada por: X-01 · Falta: todo, y su lista de barreras ya no describe la realidad: de las que nombra sólo X-01 sigue viva — P-03, P-04, P-05, P-06, P-11 y L-03 están cerradas y A-04…A-10 se archivaron. `docs/plan/x02-runbook.md` no existe. El catálogo de E2E (reescrito el 2026-11-03) ya nombra este hueco como el primero de su lista — «el teléfono nunca ha corrido contra el backend real; todo flujo de Maestro habla con el mock», escenarios J6-19 y J10-02 — y manda al mismo archivo. Dos cosas que esta tarea debería decir y no dice. Una: sus pasos cubren gracia, vencido y pagado, pero no el reloj de 30 días de obsolescencia ni el modo de solo lectura **con exportación**, que el §2.2 de CLAUDE.md hace no negociable; el catálogo (hueco 3) dice que ninguna otra capa puede probarlo, porque el simulador no mueve su reloj, así que esta corrida es el único lugar donde cabe. Dos: el entorno. Esta tarea espera a X-01 (staging), que sigue sin existir, mientras **producción sí existe** desde el 2026-11-18 (cinco migraciones aplicadas, los tres secretos del portal en Vercel), y la nota de X-05 ya pide «confirmar con una vinculación real que `ENTITLEMENT_PRIVATE_KEY` empata con la llave pública de EAS», que es literalmente el primer paso de esta corrida: X-02 ya empezó en producción sin registrarse. Contra qué corre se decide antes de escribir el runbook. · `07-launch.md:18`
 - [ ] `⛔ bloquea prod` `Alta` **X-03** Migración de partners — Bloqueada por: X-02 · Falta: todo, y su única barrera viva es X-02. `docs/ops/partners.md` no existe. Lo que el repo no tiene es la lista: «socios prebeta» aparece en esta tarea y en N-30 («10–20 negocios»), y el único rastro de que hubo gente probando es «Beta feedback round 1 (2026-08-18)» en ROADMAP.md, diez comentarios sin un solo nombre. Quiénes son y por dónde se les escribe es un dato del dueño, no del código, y sin esa lista esta tarea no arranca aunque X-02 cierre. Del lado de las herramientas ya está todo: P-07, importar sus productos desde el export, está cerrada. · `07-launch.md:25`
@@ -69,7 +69,8 @@ trabajo, que es quien tiene que moverla.
 - [~] `⛔ bloquea prod` `Alta` **N-34** Aviso de privacidad + solicitudes ARCO `[LAUNCH]` — Bloqueada por: — · Falta: dos de los cinco pendientes del 2026-09-23 ya están hechos y quedaron anotados sólo en `docs/launch/production-readiness.md`, no aquí: Configuración → Privacidad (`app/(portal)/privacidad/`, §2 en `[x]`) y la eliminación por autoservicio (`server/cuenta/`, §3 en `[x]`). Siguen abiertos: el aviso del NIP de operador (variante C — `legal/aviso-simplificado.ts` sólo publica la variante A); enrutar las solicitudes de los clientes de un comercio hacia el comercio; PRIV-GEO-01, PRIV-IA-01/02, PRIV-OPS-01. Los textos son borradores con huecos `[BRACKET]` hasta que el abogado dé el visto bueno (O-17). La aplicación al proyecto hospedado quedó hecha 2026-09-25: `db:migrate:hosted` aplicó data-pg `0034`–`0042` y consola `0017`–`0019` (12 archivos; el primer signup en producción había fallado con 42883 en `privacy_consent_record`); el dry run reporta 0 pendientes. Progress: 2026-09-23 · **The aviso is reachable from every surface.** xangarro.mx gets `/privacidad` (the aviso integral) and `/privacidad/arco` (section A of the procedure; the internal annex B is not published), rendered at build time from `docs/legal/aviso/*.md` with every `>` note dropped, as the drafts say; the prerender refuses to publish «BORRADOR», «Nota:» or «Anexo interno». Links: the landing footer, the portal sidebar (beside Ayuda), the login screen, the signup consent (already), and the device-linking notice. · `09-next-features.md:883`
 - [ ] `⛔ bloquea prod` `Alta` **O-7** Verificar que el plan de Vercel permita los 7 cron jobs que `apps/web/vercel.json` declara (eran 4 cuando se … · `11-pre-launch-and-deferred.md:32`
 - [ ] `⛔ bloquea prod` `Alta` **O-29** El abogado redacta y aprueba un aviso de privacidad simplificado para el signup. La página de signup entonces… · `11-pre-launch-and-deferred.md:57`
-- [ ] `⛔ bloquea prod` `Alta` **O-33** Vercel rechaza los deploys si el autor del commit de HEAD no tiene permiso para deployar. El 2026-09-26 un re… · `11-pre-launch-and-deferred.md:69`
+- [ ] `⛔ bloquea prod` `Alta` **O-36** Ruta para poder cobrar (dueño, 2026-11-30). Cada paso espera al anterior: (1) contratar el internet de la emp… · `11-pre-launch-and-deferred.md:62`
+- [ ] `⛔ bloquea prod` `Alta` **O-33** Vercel rechaza los deploys si el autor del commit de HEAD no tiene permiso para deployar. El 2026-09-26 un re… · `11-pre-launch-and-deferred.md:70`
 - [~] `⛔ bloquea prod` `Alta` Aviso simplificado (3 variantes) — `docs/legal/aviso/aviso-simplificado.md`. · `../launch/production-readiness.md:18`
 - [~] `⛔ bloquea prod` `Alta` Términos y Condiciones — `docs/legal/aviso/terminos-borrador.md` (replaces `docs/legal/terms.md`). · `../launch/production-readiness.md:19`
 - [ ] `⛔ bloquea prod` `Alta` Llenar las dos celdas que quedan en la tabla de subencargados — `[REGIÓN]` (Sentry) y `[PAÍS]` (Mercado Pago … · `../launch/production-readiness.md:27`
@@ -244,7 +245,7 @@ Trabajo del repo, agrupado por superficie: pantallas, dominio, sync, contratos y
 - [ ] `Media` **G-30** Una página pública por guía en xangarro.mx — Bloqueada por: G-01, G-05 · `26-guias.md:399`
 - [ ] `Baja` **G-31** Los mismos clips en YouTube, TikTok y Reels — Bloqueada por: G-30, L-10 · `26-guias.md:410`
 
-## Corporativo, legal y terceros (38)
+## Corporativo, legal y terceros (39)
 
 Actúa el dueño fuera del repo: la razón social, abogado y contador, SAT/IMPI/INDAUTOR, seguros, Clip y Mercado Pago, y las decisiones de negocio.
 
@@ -267,12 +268,13 @@ Actúa el dueño fuera del repo: la razón social, abogado y contador, SAT/IMPI/
 - [ ] `Media` **N-45** Prueba de penetración externa — Disparador: N-42 y N-43 en staging. · `09-next-features.md:1185`
 - [ ] `Baja` **N-50** Generación de logo con IA — Disparador: se levante la restricción de ADR-059 sobre las llamadas a modelos en producción. · `09-next-features.md:1230`
 
-### `11-pre-launch-and-deferred.md` · 1. Acciones previas al lanzamiento (dueño) (10)
+### `11-pre-launch-and-deferred.md` · 1. Acciones previas al lanzamiento (dueño) (11)
 
 - [ ] `Alta` **O-14** VoBo del contador sobre las dudas de CFDI: PUE vs PPD para SPEI pagado al momento; ClaveProdServ `81112106` /… · `11-pre-launch-and-deferred.md:52`
-- [ ] `Alta` **O-15** Generar el CSD (Certificado de Sello Digital) en CertiSAT con la e.firma · `11-pre-launch-and-deferred.md:53`
+- [ ] `Alta` **O-15** Generar el CSD (Certificado de Sello Digital) en CertiSAT con la e.firma (la e.firma sale del paso 2 de O-36) · `11-pre-launch-and-deferred.md:53`
 - [ ] `⛔ bloquea prod` `Alta` **O-29** El abogado redacta y aprueba un aviso de privacidad simplificado para el signup. La página de signup entonces… · `11-pre-launch-and-deferred.md:57`
 - [ ] `Alta` **O-35** El abogado confirma que los reportes de errores de la app pueden venir encendidos de inicio, con el aviso y u… · `11-pre-launch-and-deferred.md:58`
+- [ ] `⛔ bloquea prod` `Alta` **O-36** Ruta para poder cobrar (dueño, 2026-11-30). Cada paso espera al anterior: (1) contratar el internet de la emp… · `11-pre-launch-and-deferred.md:62`
 - [ ] `Media` **O-16** Hasta el `live`: emitir CFDIs manualmente en el portal del SAT desde la lista "Pagos sin CFDI" del backoffice… · `11-pre-launch-and-deferred.md:54`
 - [ ] `Media` **O-18** Opinión del abogado: una plataforma que nunca retiene fondos y no cobra comisión queda fuera de las reglas de… · `11-pre-launch-and-deferred.md:56`
 - [ ] `Media` **O-19** Contactar al equipo de partners de Clip (sdk@payclip.com): programa de OAuth/partners, un dispositivo de prue… · `11-pre-launch-and-deferred.md:59`
@@ -346,8 +348,8 @@ Configuración en consolas de terceros — Vercel, Supabase, Stripe, Resend, DNS
 - [ ] `Alta` **O-8** URLs de base de datos por rol (Transaction pooler, puerto 6543) · `11-pre-launch-and-deferred.md:33`
 - [ ] `Alta` **O-31** Las Functions corren en `iad1`, no en `pdx1`. El smoke check del 2026-09-27 leyó `x-vercel-id: …::iad1::…` au… · `11-pre-launch-and-deferred.md:38`
 - [ ] `Alta` **O-34** Sentry en producción (ADR-162). Hoy no existe ninguna llave, así que ningún error llega solo (verificado 2026… · `11-pre-launch-and-deferred.md:39`
-- [ ] `⛔ bloquea prod` `Alta` **O-33** Vercel rechaza los deploys si el autor del commit de HEAD no tiene permiso para deployar. El 2026-09-26 un re… · `11-pre-launch-and-deferred.md:69`
-- [ ] `Media` **O-22** Staging (X-01) antes del primer cliente que pague · `11-pre-launch-and-deferred.md:70`
+- [ ] `⛔ bloquea prod` `Alta` **O-33** Vercel rechaza los deploys si el autor del commit de HEAD no tiene permiso para deployar. El 2026-09-26 un re… · `11-pre-launch-and-deferred.md:70`
+- [ ] `Media` **O-22** Staging (X-01) antes del primer cliente que pague · `11-pre-launch-and-deferred.md:71`
 - [ ] `Baja` **O-10** Archivar `z3r0maker/CachinkLanding` en GitHub (no lo elimines) · `11-pre-launch-and-deferred.md:35`
 - [ ] `Baja` **O-11** `gh auth login` en la máquina de desarrollo · `11-pre-launch-and-deferred.md:36`
 
@@ -416,7 +418,7 @@ No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral d
 - `07-launch.md` — 7 abiertos (0 en curso, 0 bloqueados, 4 hechos)
 - `08-post-launch.md` — 9 abiertos (0 en curso, 0 bloqueados, 4 hechos)
 - `09-next-features.md` — 52 abiertos (12 en curso, 0 bloqueados, 32 hechos)
-- `11-pre-launch-and-deferred.md` — 21 abiertos (0 en curso, 0 bloqueados, 14 hechos)
+- `11-pre-launch-and-deferred.md` — 22 abiertos (0 en curso, 0 bloqueados, 14 hechos)
 - `19-movil-mostrador.md` — 8 abiertos (0 en curso, 0 bloqueados, 21 hechos)
 - `20-command-center.md` — 14 abiertos (5 en curso, 0 bloqueados, 20 hechos)
 - `22-codi.md` — 16 abiertos (1 en curso, 0 bloqueados, 0 hechos)

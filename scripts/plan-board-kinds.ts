@@ -59,7 +59,7 @@ const ids = (text: string): readonly string[] => text.trim().split(/\s+/);
  * Mercado Pago, y las decisiones de negocio (folded here by the owner). */
 const CORPORATE = new Set(
   ids(
-    'X-07 X-08 O-14 O-15 O-16 O-17 O-18 O-19 O-27 O-28 O-29 O-32 O-35 N-40 N-45 N-50 Z-12 L-09 L-10 K-01 K-02 K-25 G-00',
+    'X-07 X-08 O-14 O-15 O-16 O-17 O-18 O-19 O-27 O-28 O-29 O-32 O-35 O-36 N-40 N-45 N-50 Z-12 L-09 L-10 K-01 K-02 K-25 G-00',
   ),
 );
 
