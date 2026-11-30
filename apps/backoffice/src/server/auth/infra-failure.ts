@@ -1,7 +1,22 @@
+import { dbFingerprint } from '../db/fingerprint';
+
 /** What the diagnostics flag allows a banner to say beyond the generic sentence. */
 export interface Diagnostics {
   readonly on: boolean;
   readonly db: string;
+}
+
+/**
+ * The one place that reads `ADMIN_DIAGNOSTICS`. A production deployment
+ * ignores it: a flag left set there printed the database's role and pooler
+ * host on the public login page (2026-11-30), so the variable alone can no
+ * longer turn it on. When off, `db` is empty, so no message can leak it.
+ */
+export function diagnosticsFor(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): Diagnostics {
+  const on = env.ADMIN_DIAGNOSTICS === '1' && env.VERCEL_ENV !== 'production';
+  return on ? { on, db: dbFingerprint(env.DATABASE_URL) } : { on, db: '' };
 }
 
 /**
@@ -76,9 +91,9 @@ export function classifyInfraFailure(error: unknown): InfraFailure {
 const GENERIC = 'El servicio no está disponible. Intenta más tarde.';
 
 /**
- * Off (production): the same sentence for every cause — which variable is
- * wrong is not something a login page tells the public. On
- * (`ADMIN_DIAGNOSTICS=1`, dev phase only): the variable to fix and the
+ * Off (always in production): the same sentence for every cause — which
+ * variable is wrong is not something a login page tells the public. On
+ * (`ADMIN_DIAGNOSTICS=1` on a preview or local console): the variable to fix and the
  * database consulted, the pair that makes a misconfigured deployment
  * obvious. The full error is logged server-side either way.
  */

@@ -8,7 +8,11 @@ import {
   type AttributionView,
 } from '@/server/attribution/list';
 import { attributionDeps } from '@/server/attribution/wiring';
-import { classifyInfraFailure, infraFailureMessage } from '@/server/auth/infra-failure';
+import {
+  classifyInfraFailure,
+  diagnosticsFor,
+  infraFailureMessage,
+} from '@/server/auth/infra-failure';
 import { db } from '@/server/db/client';
 import { dbFingerprint } from '@/server/db/fingerprint';
 import { DonNote } from '@/components/don-cuentas/don-cuentas';
@@ -52,10 +56,7 @@ async function load(rango: AttributionRangeId): Promise<AttributionView | string
     }
     const failure = classifyInfraFailure(error);
     reportError(error, `[campanas] ${failure.cause}/${failure.detail} db=${dbFingerprint()}`);
-    return infraFailureMessage(failure, {
-      on: process.env.ADMIN_DIAGNOSTICS === '1',
-      db: dbFingerprint(),
-    });
+    return infraFailureMessage(failure, diagnosticsFor());
   }
 }
 

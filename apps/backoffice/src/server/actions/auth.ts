@@ -5,7 +5,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { clearSessionCookie, readSessionToken, setSessionCookie } from '../auth/cookie';
-import { classifyInfraFailure, infraFailureMessage } from '../auth/infra-failure';
+import { classifyInfraFailure, diagnosticsFor, infraFailureMessage } from '../auth/infra-failure';
 import { finishSignIn, signOut, startSignIn } from '../auth/sign-in-passkey';
 import { answerIssues, parseAuthentication } from '../auth/webauthn-json';
 import { authDeps } from '../auth/wiring';
@@ -28,8 +28,6 @@ export type EntradaState =
   | { readonly kind: 'bloqueada'; readonly minutos: number }
   | { readonly kind: 'error'; readonly message: string };
 
-const diagnostics = () => ({ on: process.env.ADMIN_DIAGNOSTICS === '1', db: dbFingerprint() });
-
 /**
  * A throw from here is a misconfigured deployment, not a bad passkey: a
  * `DATABASE_URL` the database rejects, an `ADMIN_BASE_URL` that is not a URL.
@@ -41,7 +39,7 @@ function infra(error: unknown, step: string): Extract<EntradaState, { kind: 'err
     error,
     `[login:${step}] infra ${failure.cause}/${failure.detail} db=${dbFingerprint()}`,
   );
-  return { kind: 'error', message: infraFailureMessage(failure, diagnostics()) };
+  return { kind: 'error', message: infraFailureMessage(failure, diagnosticsFor()) };
 }
 
 export async function opcionesEntrada(): Promise<EntradaState> {
