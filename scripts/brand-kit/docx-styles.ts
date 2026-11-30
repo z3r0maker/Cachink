@@ -13,8 +13,8 @@ import {
 
 import { colors } from '../../packages/tokens/src/index.js';
 
-import { hex, pt, track, tw } from './docx-parts.js';
-import { SANS, SANS_EXTRABOLD } from './sources.js';
+import { pt, track, tw } from './docx-parts.js';
+import { hex, SANS, SANS_EXTRABOLD } from './sources.js';
 
 export type Align = (typeof AlignmentType)[keyof typeof AlignmentType];
 

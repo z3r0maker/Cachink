@@ -12,10 +12,10 @@ import { AlignmentType, Paragraph, TextRun, VerticalAlignTable, type TableCell }
 import { colors } from '../../packages/tokens/src/index.js';
 
 import { AMARILLO, FOLDER_FRONT, MONEDA, NEGRO, type ArtPage } from './art-pages.js';
-import { cell, hex, p, pt, type Grid } from './docx-parts.js';
+import { cell, p, pt, type Grid } from './docx-parts.js';
 import type { Theme } from './docx-styles.js';
 import { COPY, type Copy } from './fields.js';
-import { FOLDER, SANS } from './sources.js';
+import { FOLDER, hex, SANS } from './sources.js';
 
 export interface Design {
   /** Where the file goes, under `brand-kit/`. */
