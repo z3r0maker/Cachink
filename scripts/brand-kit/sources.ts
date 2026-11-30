@@ -23,6 +23,9 @@ export const LETTER: PageSize = { w: 8.5, h: 11 };
 /** A letter-size paper folder, closed: 23.5 × 29.5 cm, the size the owner confirmed. */
 export const FOLDER: PageSize = { w: 23.5 / 2.54, h: 29.5 / 2.54 };
 
+/** A token colour as Office writes it: no leading «#». */
+export const hex = (color: string): string => color.slice(1);
+
 /**
  * The text face (`typography.fontFamily`). Its 800 weight is a family of its own
  * in the static files, which is how Word addresses it.

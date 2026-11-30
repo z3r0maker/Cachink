@@ -35,9 +35,6 @@ export const tw = (inches: number): number => Math.round(inches * 1440);
 export const pt = (points: number): number => Math.round(points * 2);
 /** Points to twentieths of a point, Word's unit for tracking. */
 export const track = (points: number): number => Math.round(points * 20);
-/** A token colour as Word writes it: no leading «#». */
-export const hex = (color: string): string => color.slice(1);
-
 export type VAlign = (typeof VerticalAlignTable)[keyof typeof VerticalAlignTable];
 
 /** A cell's padding, in inches. */

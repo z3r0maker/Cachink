@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { strFromU8, unzipSync } from 'fflate';
 import { beforeAll, describe, it } from 'vitest';
 
+import { contrast } from './contrast.js';
 import { designs, type Design } from './designs.js';
 import { tw } from './docx-parts.js';
 import { toDocx } from './document.js';
@@ -22,19 +23,6 @@ const PIXEL = Buffer.from(
 
 type Parts = Record<string, Uint8Array>;
 const text = (parts: Parts, name: string): string => strFromU8(parts[name] ?? new Uint8Array());
-
-/** WCAG relative luminance of a `#RRGGBB` colour. */
-function luminance(color: string): number {
-  const channel = (at: number): number => {
-    const c = Number.parseInt(color.slice(at, at + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
-}
-function contrast(a: string, b: string): number {
-  const [light = 0, dark = 0] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (light + 0.05) / (dark + 0.05);
-}
 
 const ALL = designs();
 const COVERS = ALL.filter((design) => design.file.startsWith('portada/'));
