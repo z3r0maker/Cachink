@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import type { Route } from 'next';
 
-import { classifyInfraFailure, infraFailureMessage } from '@/server/auth/infra-failure';
+import {
+  classifyInfraFailure,
+  diagnosticsFor,
+  infraFailureMessage,
+} from '@/server/auth/infra-failure';
 import { db } from '@/server/db/client';
 import { dbFingerprint } from '@/server/db/fingerprint';
 import {
@@ -61,10 +65,7 @@ async function load(metrica: MetricId, rango: GeoRange): Promise<GeoView | strin
     }
     const failure = classifyInfraFailure(error);
     reportError(error, `[mapa] ${failure.cause}/${failure.detail} db=${dbFingerprint()}`);
-    return infraFailureMessage(failure, {
-      on: process.env.ADMIN_DIAGNOSTICS === '1',
-      db: dbFingerprint(),
-    });
+    return infraFailureMessage(failure, diagnosticsFor());
   }
 }
 

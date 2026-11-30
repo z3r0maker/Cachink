@@ -1,12 +1,25 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'vitest';
 
-import { classifyInfraFailure, infraFailureMessage } from '@/server/auth/infra-failure';
+import {
+  classifyInfraFailure,
+  diagnosticsFor,
+  infraFailureMessage,
+} from '@/server/auth/infra-failure';
 import type { InfraFailure } from '@/server/auth/infra-failure';
 
-const DB = 'xangarro_admin.jijggmddzacwcldwnmzj@aws-0-us-west-2.pooler.supabase.com:6543/postgres';
+const DB = 'xangarro_admin.proyecto@db.example.test:6543/postgres';
 const off = { on: false, db: DB };
 const on = { on: true, db: DB };
+
+const causes: readonly InfraFailure[] = [
+  { cause: 'migration-missing', detail: '42883' },
+  { cause: 'base-url', detail: 'ERR_INVALID_URL' },
+  { cause: 'db-credentials', detail: '28P01' },
+  { cause: 'db-unreachable', detail: 'ENOTFOUND' },
+  { cause: 'db-missing', detail: '3D000' },
+  { cause: 'unknown', detail: 'TypeError' },
+];
 
 /** A driver error as `postgres` throws it: the SQLSTATE rides on `cause`. */
 const queryError = (code: string): Error =>
@@ -70,15 +83,6 @@ describe('classifyInfraFailure', () => {
 });
 
 describe('infraFailureMessage', () => {
-  const causes: readonly InfraFailure[] = [
-    { cause: 'migration-missing', detail: '42883' },
-    { cause: 'base-url', detail: 'ERR_INVALID_URL' },
-    { cause: 'db-credentials', detail: '28P01' },
-    { cause: 'db-unreachable', detail: 'ENOTFOUND' },
-    { cause: 'db-missing', detail: '3D000' },
-    { cause: 'unknown', detail: 'TypeError' },
-  ];
-
   it('says one identical generic sentence for every cause while diagnostics are off', () => {
     const messages = new Set(causes.map((failure) => infraFailureMessage(failure, off)));
     assert.equal(messages.size, 1);
@@ -111,5 +115,38 @@ describe('infraFailureMessage', () => {
 
   it('points an unknown failure at the server logs', () => {
     assert.match(infraFailureMessage(causes[5]!, on), /TypeError/);
+  });
+});
+
+describe('diagnosticsFor', () => {
+  const URL_DB = 'postgres://xangarro_admin.proyecto:secreto@db.example.test:6543/postgres';
+  const env = (extra: Record<string, string>) => ({ DATABASE_URL: URL_DB, ...extra });
+
+  it('honours the flag on a preview or a local console', () => {
+    for (const VERCEL_ENV of ['preview', 'development']) {
+      const diag = diagnosticsFor(env({ ADMIN_DIAGNOSTICS: '1', VERCEL_ENV }));
+      assert.deepEqual(diag, { on: true, db: DB });
+    }
+    assert.equal(diagnosticsFor(env({ ADMIN_DIAGNOSTICS: '1' })).on, true);
+  });
+
+  it('ignores the flag in production: the public never sees the database', () => {
+    const diag = diagnosticsFor(env({ ADMIN_DIAGNOSTICS: '1', VERCEL_ENV: 'production' }));
+    assert.deepEqual(diag, { on: false, db: '' });
+    for (const failure of causes) {
+      const message = infraFailureMessage(failure, diag);
+      assert.equal(message.includes('db.example.test'), false);
+      assert.equal(message.includes('xangarro_admin'), false);
+    }
+  });
+
+  it('stays off when the flag is anything but 1', () => {
+    for (const ADMIN_DIAGNOSTICS of ['', '0', 'true', 'yes']) {
+      assert.deepEqual(diagnosticsFor(env({ ADMIN_DIAGNOSTICS })), { on: false, db: '' });
+    }
+  });
+
+  it('never carries the password, even when on', () => {
+    assert.equal(diagnosticsFor(env({ ADMIN_DIAGNOSTICS: '1' })).db.includes('secreto'), false);
   });
 });
