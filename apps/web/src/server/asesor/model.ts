@@ -29,10 +29,11 @@ import Anthropic from '@anthropic-ai/sdk';
  * `device/secret-policy.ts` uses; previews, CI and local runs are left alone.
  *
  * **Callers name a job, never a model.** On Foundry the `model` parameter is
- * the deployment name, and the deployments planned are `claude-haiku-5-5`,
- * `claude-sonnet-5-5` and `claude-opus-5-5` — ADR-056's `claude-opus-5` is not
- * one of them. `ASESOR_LLM_MODEL` overrides every job, because the local proxy
- * serves whichever line it serves.
+ * the deployment name. `scripts/asesor-foundry-provision.sh` makes the two this
+ * map uses, `claude-haiku-5-5` and `claude-sonnet-5-5` (a test holds the two
+ * files together); ADR-056's `claude-opus-5` is not one of them.
+ * `ASESOR_LLM_MODEL` overrides every job, because the local proxy serves
+ * whichever line it serves.
  *
  * That line thinks by default, so a response may open with a `thinking` block,
  * and between them its models reject `temperature`, `top_p`, `top_k`,

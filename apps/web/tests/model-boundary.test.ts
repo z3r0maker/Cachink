@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, it, vi } from 'vitest';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import {
   clienteModelo,
@@ -32,6 +33,7 @@ const FOUNDRY_HOST = 'xangarro-ai.services.ai.azure.com';
 const FOUNDRY = `https://${FOUNDRY_HOST}/anthropic`;
 const LOCAL = 'http://localhost:3456';
 const PRODUCTION = { VERCEL_ENV: 'production' } as const;
+const TRABAJOS = ['diagnostico', 'conclusion', 'catalogo'] as const satisfies TrabajoModelo[];
 
 beforeAll(() => {
   vi.stubGlobal('fetch', (input: string | URL | Request) => {
@@ -210,8 +212,20 @@ describe('model boundary — a job picks the deployment', () => {
 
   it('ASESOR_LLM_MODEL overrides every job (the local proxy)', () => {
     const local: LlmEnv = { ASESOR_LLM_MODEL: 'claude-opus-4-6' };
-    for (const trabajo of ['diagnostico', 'conclusion', 'catalogo'] as const) {
-      assert.equal(modeloId(trabajo, local), 'claude-opus-4-6');
+    for (const trabajo of TRABAJOS) assert.equal(modeloId(trabajo, local), 'claude-opus-4-6');
+  });
+
+  it('every job runs on a deployment the provisioning script makes by default', () => {
+    const script = new URL('../scripts/asesor-foundry-provision.sh', import.meta.url);
+    const linea = /^MODELOS="\$\{MODELOS:-([^}]+)\}"$/m.exec(readFileSync(script, 'utf8'));
+    const desplegados = linea?.[1]?.split(' ') ?? [];
+    assert.ok(desplegados.length > 0, 'the script no longer declares its default MODELOS');
+    for (const trabajo of TRABAJOS) {
+      const modelo = modeloId(trabajo, {});
+      assert.ok(
+        desplegados.includes(modelo),
+        `${trabajo} asks for ${modelo}, which is not deployed`,
+      );
     }
   });
 
