@@ -1368,12 +1368,29 @@ turns into proposed objectives and cards.
 
 ### E-26 Almacenamiento de documentos en Azure Blob `[media]`
 
-- [~] Status · **Blocked by:** — · **Needed by:** E-20 · **Remaining (2026-10-30):** an Azure account. Run
-  `apps/backoffice/scripts/corp-blob-provision.sh`, set `CORP_BLOB_ACCOUNT` and `CORP_BLOB_KEY`
-  in Vercel, run `pnpm --filter @xangarro/backoffice corp-blobs:move --aplicar`, then the
-  script again with `--bloquear` (it proves a blob can be neither overwritten nor deleted),
-  then `corp-blobs:move --vaciar`. The 20 MB upload and the lock are proven on Azurite and by
-  that script, not yet against the real container.
+- [~] Status · **Blocked by:** — · **Needed by:** E-20 · **Remaining (2026-11-30):** the cutover,
+  which waits by owner decision until E-20's attachments are closer. When it is time, in this
+  order: settle the storage account's name, set `CORP_BLOB_ACCOUNT` and `CORP_BLOB_KEY` in
+  Vercel, run `pnpm --filter @xangarro/backoffice corp-blobs:move --aplicar`, run
+  `apps/backoffice/scripts/corp-blob-provision.sh` again with `--bloquear` (it proves a blob
+  can be neither overwritten nor deleted), then `corp-blobs:move --vaciar`. The lock is still
+  proven only on Azurite, not against the real container.
+  **Owner decision (2026-11-30):** do not cut over yet. The owner's words: «Leave it
+  provisioned the idea will be to move out backoffice to be its own mexia product, but we were
+  reusing xangarro domain and DB for now». Two things follow from it.
+  (1) The storage stays provisioned and empty, and Postgres (`corp.blobs`) stays the live
+  store. The Vercel `CORP_BLOB_*` variables, `corp-blobs:move --aplicar`, `--bloquear` and
+  `--vaciar` all wait.
+  (2) The account's name has to be settled before `--bloquear`. The console is meant to
+  become its own MEXIA product, and a locked account can be neither renamed nor deleted for
+  five years. `xangarrocorp` is the account provisioned today, not the final name: while it
+  is empty and unlocked it may be recreated under a MEXIA name.
+  **Progress (2026-11-30):** an Azure account exists, and
+  `corp-blob-provision.sh xangarro xangarrocorp mexicocentral https://admin.xangarro.mx` ran
+  against it without `--bloquear`. Verified there: the containers, the 1826-day retention
+  (unlocked), the inbox lifecycle and CORS. A 20 MB signed PUT into `corp-entrantes` returned
+  201 and its SHA-256 matched on read-back, so the 20 MB upload now holds against a real
+  account and not only on Azurite.
   **Progress (2026-10-30, ADR-135):** the code is done and Postgres stays the live store.
   `BlobStore` port in `@xangarro/application/corp` with `corp.blobs` (migrations 0007 + 0008,
   old → new test) and an Azure adapter (`apps/backoffice/src/server/blobs/`, tested on
