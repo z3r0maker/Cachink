@@ -5,6 +5,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 
+import { isTransactionPooler } from '../../src/pooler';
+
 /**
  * Load `packages/data-pg/.env.local` (gitignored). A variable already set in
  * the real environment wins, so a one-off `SUPERUSER_URL=… pnpm …` overrides
@@ -35,11 +37,8 @@ export type UrlProblem = 'missing' | 'transaction-pooler' | null;
 /** Migrations need a session: Direct (5432) or the Session pooler (5432). */
 export function urlProblem(url: string | undefined): UrlProblem {
   if (url === undefined || url === '') return 'missing';
-  try {
-    return new URL(url).port === '6543' ? 'transaction-pooler' : null;
-  } catch {
-    return 'missing';
-  }
+  if (!URL.canParse(url)) return 'missing';
+  return isTransactionPooler(url) ? 'transaction-pooler' : null;
 }
 
 export function isLocalHost(url: string): boolean {

@@ -344,7 +344,7 @@ Configuración en consolas de terceros — Vercel, Supabase, Stripe, Resend, DNS
 - [ ] `⛔ bloquea prod` `Crítica` **O-9** Generar los secretos: `DEVICE_TOKEN_SECRET`, `CRON_SECRET`, `ADMIN_INGEST_SECRET` (los mismos en ambas apps) … · `11-pre-launch-and-deferred.md:34`
 - [ ] `⛔ bloquea prod` `Crítica` **O-12** Te toca a ti (manual, 2026-09-23): llaves de prueba de Stripe (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, … · `11-pre-launch-and-deferred.md:45`
 - [ ] `⛔ bloquea prod` `Alta` **O-7** Verificar que el plan de Vercel permita los 7 cron jobs que `apps/web/vercel.json` declara (eran 4 cuando se … · `11-pre-launch-and-deferred.md:32`
-- [ ] `Alta` **O-8** URLs de base de datos por rol (Transaction pooler, puerto 6543) · `11-pre-launch-and-deferred.md:33`
+- [ ] `Alta` **O-8** URLs de base de datos por rol (Session pooler, puerto 5432; nunca 6543, ADR-164) · `11-pre-launch-and-deferred.md:33`
 - [ ] `Alta` **O-31** Las Functions corren en `iad1`, no en `pdx1`. El smoke check del 2026-09-27 leyó `x-vercel-id: …::iad1::…` au… · `11-pre-launch-and-deferred.md:38`
 - [ ] `Alta` **O-34** Sentry en producción (ADR-162). Hoy no existe ninguna llave, así que ningún error llega solo (verificado 2026… · `11-pre-launch-and-deferred.md:39`
 - [ ] `⛔ bloquea prod` `Alta` **O-33** Vercel rechaza los deploys si el autor del commit de HEAD no tiene permiso para deployar. El 2026-09-26 un re… · `11-pre-launch-and-deferred.md:70`
