@@ -202,6 +202,7 @@ Links to discussion, docs, prior art.
 | [161](#adr-161) | 2026-11-20 | The founders' «Empresa» console has a motion vocabulary of its own: eleven patterns that run once when a screen opens, never loop, keep every figure readable, and take their values from `consoleMotion` tokens | Accepted |
 | [162](#adr-162) | 2026-11-20 | Error reports are on by default and a report sent by hand always sends; the phone's door to report is a help button in the header, and no report carries a screenshot | Accepted |
 | [163](#adr-163) | 2026-11-20 | People learn inside the product: guides have one home, their clips are recorded by the tests and narrated in one invented voice, and the phone's help button opens two cards | Accepted |
+| [164](#adr-164) | 2026-11-30 | Every pool connects through Supavisor's session pooler (5432), and `createDb` refuses the transaction pooler (6543) | Accepted |
 
 <!-- END ADR-INDEX -->
 
@@ -11873,3 +11874,97 @@ interactive guidance beats video come from vendors that sell it and are not reli
 - The aviso de privacidad is read against decision 12 before G-22 ships.
 - Qwen3-TTS was Apache 2.0 on 2026-11-20 (github.com/QwenLM/Qwen3-TTS). Its licence and how Mexican its Spanish
   sounds are both checked again when G-07 starts; a different model changes nothing here but its name.
+
+---
+
+## ADR-164
+
+**Title:** Every pool connects through Supavisor's session pooler (5432), and `createDb` refuses the transaction
+pooler (6543)
+
+**Date:** 2026-11-30
+
+**Status:** Accepted — owner decision of 2026-11-30; amends audit DB-CONN-01's choice of the transaction pooler for
+the apps, `docs/ops/provisioning.md` §5 and task O-8; leaves ADR-122 (pools and deadlines) as it is
+
+**Context**
+
+On 2026-11-30 the console hung in production at sign-in. Reproduced against the hosted project
+(`jijggmddzacwcldwnmzj`, Postgres 17.6) through `createDb` on the transaction pooler (postgres.js 3.4.9,
+`prepare: false`, `max: 2`): a round of parameterised queries run in parallel outside a transaction passes on fresh
+connections; a second round on the same warm connections hangs for good, with the server backend `active` in
+`ClientRead`. The stuck backends then poison the pool: later queries hang, or receive another client's error (57014
+after 0.7 s). They clear by themselves after about five minutes. `max_pipeline: 1` does not help; the same reads on
+the session pooler run cleanly. The same hang reproduced with `xangarro_app` on role-neutral queries.
+
+**Why it happens.** With `prepare: false`, postgres.js sends every parameterised query in two writes:
+`Parse/Describe/Flush`, then, once the server has described the parameters, `Bind/Execute/Sync`
+(`describeFirst` in `src/connection.js`). There is no `Sync`, and so no `ReadyForQuery`, between the two. Outside a
+transaction, Supavisor's transaction mode loses the server connection in that gap. A backend waiting for a `Bind`
+is in no transaction the role's limits can see: `statement_timeout` (5 s) does not fire on a backend that is waiting
+for its client, and `idle_in_transaction_session_timeout` (10 s) does not apply to an `active` one. A query without
+parameters goes in one write that ends in `Sync` and is not affected.
+
+**The portal is exposed.** It uses the same `createDb` on 6543 for `DATABASE_URL`, `BILLING_DATABASE_URL` and
+`METERING_DATABASE_URL`. Checked on `origin/main` the same day:
+
+- **Sign-in is the console's trigger exactly.** `login` runs `guardAttempt` (`packages/auth-core`), which reads the
+  e-mail and IP throttle counters with a `Promise.all`, checks the password, and on a wrong one writes both counters
+  with a second `Promise.all`, on the now-warm connections. `pedirEnlace` runs two `throttleTake` in parallel.
+- **Every request runs parameterised queries outside a transaction:** `resolveSession` on each signed-in page,
+  `membershipsOf` and `negociosOf`, the step-up and last-error reads, the device routes' `throttleTake` in
+  `authenticate`, `countApiLatency`'s fire-and-forget insert, the geo pixel and the public logo.
+- **Serialising inside a request does not serialise the pool.** A warm instance serves concurrent requests on one
+  pool of two, so two requests that each run one query reproduce the parallel round.
+- **Tenant transactions are not the trigger.** `withTenant`, `withSession` and `withExportTenant` open with a `BEGIN`
+  that has no parameters, and Supavisor keeps the backend while `ReadyForQuery` reports a transaction, so the two
+  writes of every query inside land on one backend. That is read from the protocol, not reproduced. They are still
+  exposed to a pool that something else has poisoned.
+
+The portal's runtime logs do not settle whether it has hung. Vercel kept one hour of them, which held one request
+(`GET /api/geo/pixel`, 200), with no 57014 and no request without a status. `pg_stat_activity` that afternoon showed
+no `xangarro_app` backend stuck, and one `xangarro_admin` backend `active` in `ClientRead`. The portal has had
+almost no traffic yet, which is why nothing has been reported. It would hang on its first wrong password.
+
+**Decision**
+
+1. **Every pool connects through the session pooler:** same host, same `<role>.<ref>` user, port **5432**. That is
+   the portal's `DATABASE_URL`, `BILLING_DATABASE_URL` and `METERING_DATABASE_URL`, and the console's
+   `DATABASE_URL` and `CORP_DATABASE_URL`, which are moving the same way.
+2. **`createDb` refuses port 6543** with a typed `TransactionPoolerError` (`code: 'TRANSACTION_POOLER'`), whose
+   message names the port and the fix and never the URL. A misconfigured environment fails every request with that
+   message instead of hanging until the function's limit. The migrate script's own check (`urlProblem`) uses the
+   same `isTransactionPooler`.
+3. **`prepare: false` stays.** It is harmless on the session pooler, and per-request state stays transaction-local.
+
+**Alternatives considered**
+
+- _Serialise the parallel reads._ It closes `guardAttempt` and `pedirEnlace`, not the concurrent requests on one
+  warm instance, and every future `Promise.all` reopens it.
+- _Wrap every query in a transaction._ Probably safe (see above), but unproven, about forty call sites today with no
+  rule that keeps the next one inside, and two more round trips on every session check.
+- _`max_pipeline: 1`._ Tried in the reproduction; it does not help.
+- _`prepare: true`._ The first execution of every statement on a connection still describes first, with the same
+  gap.
+- _Another driver._ node-postgres sends an unnamed statement's `Parse/Bind/Describe/Execute/Sync` in one write and
+  would not open the gap. It is a large change, and it is the first thing to try if the transaction pooler is ever
+  needed again.
+
+**Consequences**
+
+- **Capacity.** On the session pooler every open client connection holds a server connection, out of about 15 per
+  role on Nano. `xangarro_app` uses up to three per warm instance (the pool of two and the export pool of one), so
+  about five warm instances fill it. `idle_timeout: 20` gives connections back, and device routes shed load with 503
+  (ADR-122). What Supavisor does with a client past the pool size in session mode was not tested here.
+  **Revisit** at the first sign of that saturation, at a compute upgrade, or at the Azure move (O-32), where
+  PgBouncer's transaction mode keeps the backend until `ReadyForQuery` and the trade-off changes.
+- **Rolled out 2026-11-30.** The portal's three URLs moved to 5432 that day, each checked to log in as its role
+  first, and the serving production build was redeployed to pick them up. The same evening the console's
+  `xangarro_admin` held 14 idle session-pooler connections, close to the cap: the capacity point below is live.
+- **Deploy order.** The URLs change on Vercel first; the code with the refusal deploys after. Deployed the other way
+  round, the portal answers every request with `TransactionPoolerError`. That is loud, not a hang, and is fixed by
+  changing the URL and redeploying.
+- `packages/data-corp`'s `createCorpDb` opens its own postgres.js pool and is not covered by the refusal; the
+  console's move covers its URL.
+- A cheap defence in depth is left for later: `transaction_timeout` (Postgres 17) on the app roles would end a
+  backend stuck between `Parse` and `Sync` in seconds instead of minutes, whatever pooler is in front.

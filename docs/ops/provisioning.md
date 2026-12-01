@@ -25,15 +25,17 @@ dashboard. Never into chat, tickets, commits or screenshots.
    | ---------------------- | ------------------------------------------ | ------------------------------- | --------------------------------- |
    | Direct                 | `db.jijggmddzacwcldwnmzj.supabase.co:5432` | `postgres`                      | migrations (IPv6 only, see below) |
    | **Session pooler**     | `aws-0-us-west-2.pooler.supabase.com:5432` | `postgres.jijggmddzacwcldwnmzj` | migrations, `pnpm staff` (IPv4)   |
-   | **Transaction pooler** | `aws-0-us-west-2.pooler.supabase.com:6543` | `<role>.jijggmddzacwcldwnmzj`   | app runtime only, never DDL       |
+   | **Session pooler**     | `aws-0-us-west-2.pooler.supabase.com:5432` | `<role>.jijggmddzacwcldwnmzj`   | app runtime, one URL per role     |
+   | ~~Transaction pooler~~ | `aws-0-us-west-2.pooler.supabase.com:6543` | —                               | **never** (ADR-164)               |
 
    Copy the host from the dashboard (it may read `aws-1-…`). The pooler
    username for a custom role is always `<role>.<ref>`, e.g.
    `xangarro_app.jijggmddzacwcldwnmzj`. The Direct host is **IPv6-only**
    unless the paid IPv4 add-on is on, and many home networks cannot reach it:
    if Direct fails to connect, use the Session pooler — it supports IPv4 and
-   DDL. The Transaction pooler (6543) is for the apps only; the migrate script
-   refuses it.
+   DDL. Nothing uses the Transaction pooler (6543): parallel queries outside a
+   transaction hang on it (ADR-164), so `createDb` and the migrate script both
+   refuse it.
 
 2. **Data API off** — Settings → **Data API** → disable it (or at least remove
    every schema from "Exposed schemas"). The migrations also revoke the grants
@@ -182,8 +184,8 @@ Before each store submission, re-run the App Review seed against the hosted
 project so the activation code is live for the next reviewer:
 
 ```sh
-DATABASE_URL='postgresql://xangarro_app.<ref>:<pwd>@aws-0-us-west-2.pooler.supabase.com:6543/postgres' \
-BILLING_DATABASE_URL='postgresql://xangarro_billing.<ref>:<pwd>@aws-0-us-west-2.pooler.supabase.com:6543/postgres' \
+DATABASE_URL='postgresql://xangarro_app.<ref>:<pwd>@aws-0-us-west-2.pooler.supabase.com:5432/postgres' \
+BILLING_DATABASE_URL='postgresql://xangarro_billing.<ref>:<pwd>@aws-0-us-west-2.pooler.supabase.com:5432/postgres' \
 DEMO_OWNER_PASSWORD='<the password in the review notes>' \
 pnpm --filter @xangarro/data-pg exec tsx scripts/seed-demo.ts
 ```
@@ -208,7 +210,7 @@ grant option preflight checks.
 Build each from its role and the password you generated:
 
 ```
-postgres://<role>.jijggmddzacwcldwnmzj:<password>@aws-0-us-west-2.pooler.supabase.com:6543/postgres?sslmode=require
+postgres://<role>.jijggmddzacwcldwnmzj:<password>@aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require
 ```
 
 | Variable                | Project | Role                |
@@ -218,16 +220,15 @@ postgres://<role>.jijggmddzacwcldwnmzj:<password>@aws-0-us-west-2.pooler.supabas
 | `METERING_DATABASE_URL` | portal  | `xangarro_metering` |
 | `DATABASE_URL`          | admin   | `xangarro_admin`    |
 
-**Transaction pooler needs `prepare: false`** (DB-CONN-01): Supavisor in
-transaction mode does not support prepared statements, and
-`packages/data-pg/src/client.ts` `createDb` still uses postgres.js's default
-`prepare: true`. Until the portal owner lands that change (below), use the
-**Session pooler** URL (same host, port **5432**, same `<role>.<ref>` user)
-for all four: correct, but each warm function holds its connections, so the
-Nano pool fills sooner. Switch to 6543 once the change is on main.
+**Session pooler, never the Transaction pooler** (ADR-164). On 6543,
+postgres.js's parameterised queries outside a transaction hung in production
+(2026-11-30) and poisoned the pool for minutes. `createDb` throws
+`TransactionPoolerError` on a 6543 URL, so change the URLs on Vercel
+**before** deploying a build that carries the refusal, then redeploy. Each warm
+function holds its connections on the session pooler, so the Nano pool (about
+15 per role) fills sooner: watch for that before traffic grows.
 
-`createDb` now sets `prepare: false` (safe on every URL — local, Session and
-Transaction pooler), a pool of `DATABASE_POOL_MAX` connections (default **2**
+`createDb` sets `prepare: false`, a pool of `DATABASE_POOL_MAX` connections (default **2**
 per process; the metering pool uses 1), `idle_timeout: 20` and
 `connect_timeout: 10` (audit DB2-CONN-01). Leave `DATABASE_POOL_MAX` unset on
 Vercel; raise it only for a long-lived server.

@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 
+import { assertNotTransactionPooler } from './pooler.js';
 import * as schema from './schema/index.js';
 
 /**
@@ -24,7 +25,8 @@ export interface DbOptions {
  * The pool size per process (audit DB2-CONN-01). A serverless instance serves
  * a request or two at a time and there may be dozens warm, each with its own
  * pools, against the ~15 server connections Supavisor gives a role on Nano —
- * so the default is 2, and a long-lived server (E2E, a benchmark) raises it
+ * and on the session pooler every open client connection holds one of them
+ * (ADR-164) — so the default is 2, and a long-lived server (E2E, a benchmark) raises it
  * with `DATABASE_POOL_MAX`. An unusable value falls back to the default.
  */
 export function poolMax(value: string | undefined = process.env.DATABASE_POOL_MAX): number {
@@ -33,12 +35,14 @@ export function poolMax(value: string | undefined = process.env.DATABASE_POOL_MA
 }
 
 export function createDb(url: string, options: DbOptions = {}) {
-  // `prepare: false` (audit DB-CONN-01): Supabase's transaction pooler (6543)
-  // hands each transaction a different server connection, where a named
-  // prepared statement from the last one does not exist. Safe here because
-  // every piece of per-request state — the tenant claim, the JWT claims — is
-  // set with `set_config(..., true)`, i.e. transaction-local, never on the
-  // session. Direct and session-pooler connections lose nothing that matters.
+  // The session pooler (5432), never the transaction pooler (6543): on 6543,
+  // parallel queries outside a transaction hung in production (ADR-164). The
+  // refusal is here so that no app, script or environment can drift back.
+  assertNotTransactionPooler(url);
+  // `prepare: false` (audit DB-CONN-01) dates from the transaction pooler and
+  // stays: per-request state — the tenant claim, the JWT claims — is set with
+  // `set_config(..., true)`, i.e. transaction-local, never on the session, so
+  // a pooled server connection carries nothing from one client to the next.
   //
   // `idle_timeout` (DB2-CONN-01): a warm instance that goes quiet gives its
   // connections back after 20 s instead of holding a pooler slot until it is
