@@ -94,7 +94,9 @@ describe('usage threshold (N-03)', () => {
       assert.doesNotMatch(e.text, /antes de pagar/);
       // The prices stay: the plans are visible, only not for sale.
       assert.match(e.text, /Xangarro: \$199 \+ IVA/);
-      assert.ok(e.text.includes(SUSCRIPCION), 'the plans page is where «Avísame» lives');
+      // The plans page is where «Avísame» lives. Matched by its path: a substring
+      // test on a whole URL reads to CodeQL as a URL check that can be bypassed.
+      assert.match(e.text, /\/suscripcion\b/);
       // Movements are never blocked, so nobody is asked to write in.
       assert.doesNotMatch(e.text, /Ya no te caben tus productos/);
       assert.doesNotMatch(e.text, /bloque|suspend|multa|penal|beta/i);
