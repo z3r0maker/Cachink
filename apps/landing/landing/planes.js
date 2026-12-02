@@ -16,8 +16,8 @@ export const LOGIN_URL = 'https://app.xangarro.mx/login';
 
 /**
  * ADR-165: charging is closed until X-13. While it is, the paid plans stay on
- * the page with their prices, carry «Pronto», and their button starts the free
- * plan (signup remembers which one they wanted). Opening day flips this one
+ * the page with their prices, greyed out and crossed by a «Próximamente» stamp,
+ * with no button: nothing on them can be clicked. Opening day flips this one
  * constant, in the change that sets the portal's `BILLING_OPEN=1`.
  */
 export const COBRO_ABIERTO = false;
@@ -95,8 +95,14 @@ export const PLAN_BY_ID = Object.fromEntries(PLANES.map((p) => [p.id, p]));
 /** A plan that is shown, with its price, but cannot be bought yet. */
 export const esPronto = (plan) => plan.mensual > 0 && !COBRO_ABIERTO;
 
-/** What a plan's button says: a «Pronto» plan starts the free one. */
-export const ctaDe = (plan) => (esPronto(plan) ? 'Empieza gratis' : plan.cta);
+/** The stamp across a plan that cannot be bought yet. */
+export const SELLO = 'Próximamente';
+
+/** What stands where that plan's button would be. It is text: it links nowhere. */
+export const AVISO_CERRADO = 'Todavía no se puede contratar. Te avisamos cuando abra.';
+
+/** The tag on the one plan that can be had while charging is closed. */
+export const DISPONIBLE = 'Disponible hoy';
 
 /** IVA-inclusive total for a plan on an interval ('mensual' | 'anual'). */
 export const totalConIva = (plan, interval = 'mensual') =>

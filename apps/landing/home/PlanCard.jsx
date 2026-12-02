@@ -1,5 +1,14 @@
 import { DonCuentas } from './icons.jsx';
-import { ctaDe, esPronto, mensualEquivalente, pesos, signupUrl } from '../landing/planes.js';
+import {
+  AVISO_CERRADO,
+  COBRO_ABIERTO,
+  DISPONIBLE,
+  SELLO,
+  esPronto,
+  mensualEquivalente,
+  pesos,
+  signupUrl,
+} from '../landing/planes.js';
 
 function Precio({ p, anual }) {
   if (p.mensual === 0) {
@@ -38,30 +47,52 @@ function DonCuentasItem({ dc }) {
   );
 }
 
-/** «Pronto» while the plan cannot be bought (ADR-165); «Recomendado» once it can. */
+/**
+ * The tag beside the name. While charging is closed (ADR-165) the free plan
+ * says it is the one to be had; once the plans are for sale, the featured one
+ * is «Recomendado».
+ */
 function Etiqueta({ p }) {
-  if (esPronto(p)) return <span className="xtag pc-pronto">Pronto</span>;
+  if (!COBRO_ABIERTO) {
+    return p.mensual === 0 ? <span className="xtag pc-hoy">{DISPONIBLE}</span> : null;
+  }
   return p.featured ? <span className="xtag pc-rec">Recomendado</span> : null;
 }
 
-/** One plan, straight from planes.js. `tone` paints it white, yellow (recommended) or black. */
-export function PlanCard({ p, anual }) {
-  const btn =
-    p.tone === 'yellow' ? 'xbtn xbtn-dark' : p.tone === 'black' ? 'xbtn' : 'xbtn xbtn-white';
+/** Yellow card, dark button; black card, yellow; the only button on the page, yellow too. */
+function botonDe(p) {
+  if (p.tone === 'yellow') return 'xbtn xbtn-dark';
+  return p.tone === 'black' || !COBRO_ABIERTO ? 'xbtn' : 'xbtn xbtn-white';
+}
+
+/**
+ * The way in: a button to signup. A plan that cannot be bought yet has none:
+ * a line says so, and it is text, so nothing on the card can be clicked.
+ */
+function Entrada({ p }) {
+  if (esPronto(p)) return <p className="pc-cerrado">{AVISO_CERRADO}</p>;
   return (
-    <div className={`xcard pc pc-${p.tone}`}>
+    <a className={botonDe(p)} href={signupUrl(p.id)}>
+      {p.cta}
+    </a>
+  );
+}
+
+/**
+ * One plan, straight from planes.js. `tone` paints it white, yellow or black.
+ * A plan that cannot be bought yet is greyed out instead, and a stamp crosses it.
+ */
+export function PlanCard({ p, anual }) {
+  const pronto = esPronto(p);
+  return (
+    <div className={`xcard pc ${pronto ? 'pc-apagada' : `pc-${p.tone}`}`}>
       <div className="pc-top">
         <h3>{p.nombre}</h3>
         <Etiqueta p={p} />
       </div>
       <p className="pc-tag">{p.tagline}</p>
       <Precio p={p} anual={anual} />
-      <a className={btn} href={signupUrl(p.id)}>
-        {ctaDe(p)}
-      </a>
-      {esPronto(p) ? (
-        <p className="pc-aviso">Creas tu cuenta gratis y te avisamos cuando abra {p.nombre}.</p>
-      ) : null}
+      <Entrada p={p} />
       <ul className="pc-list">
         {p.incluye ? <li className="pc-plus">Todo lo de {p.incluye}, más:</li> : null}
         {p.features.map((f) => (
@@ -69,6 +100,7 @@ export function PlanCard({ p, anual }) {
         ))}
         {p.donCuentas ? <DonCuentasItem dc={p.donCuentas} /> : null}
       </ul>
+      {pronto ? <span className="pc-sello">{SELLO}</span> : null}
     </div>
   );
 }

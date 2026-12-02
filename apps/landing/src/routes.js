@@ -9,7 +9,10 @@
  * noindex; `outFile` names the file when it is not index.html. `absent` lists
  * text a page must not publish.
  */
-import { COBRO_ABIERTO } from '../landing/planes.js';
+import { COBRO_ABIERTO, PLANES, esPronto, signupUrl } from '../landing/planes.js';
+
+/** ADR-165: a plan that cannot be bought yet has no button, so no link to its signup. */
+const SIN_BOTON = PLANES.filter(esPronto).map((p) => `href="${signupUrl(p.id)}"`);
 
 export const ROUTES = [
   {
@@ -20,7 +23,7 @@ export const ROUTES = [
       'Sistema de caja y control financiero para negocios pequeños en México: punto de venta, estados financieros NIF y Don Cuentas, tu asesor con IA.',
     smoke: 'El mostrador cobra',
     // ADR-165: while charging is closed the page offers no paid plan to choose.
-    absent: COBRO_ABIERTO ? [] : ['Elegir este plan', 'Recomendado'],
+    absent: COBRO_ABIERTO ? [] : ['Elegir este plan', 'Recomendado', ...SIN_BOTON],
     type: 'website',
     changefreq: 'weekly',
     priority: '1.0',

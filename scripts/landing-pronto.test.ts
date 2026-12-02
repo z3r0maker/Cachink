@@ -9,9 +9,11 @@ import { describe, it } from 'vitest';
 
 import { FAQ_ITEMS } from '../apps/landing/landing/copy.jsx';
 import {
+  AVISO_CERRADO,
   COBRO_ABIERTO,
+  DISPONIBLE,
   PLANES,
-  ctaDe,
+  SELLO,
   esPronto,
   notaPago,
   signupUrl,
@@ -23,6 +25,7 @@ import {
   ligaValida,
   resumenApps,
 } from '../apps/landing/landing/tiendas.js';
+import { ROUTES } from '../apps/landing/src/routes.js';
 import { structuredData } from '../apps/landing/src/structured-data.js';
 
 const tienda = (id: string, url: string | null) => ({ ...TIENDAS.find((t) => t.id === id)!, url });
@@ -51,11 +54,21 @@ describe('the paid plans while charging is closed', () => {
     );
   });
 
-  it('a «Pronto» plan’s button starts the free plan and remembers the one they wanted', () => {
-    const xangarro = PLANES.find((p) => p.id === 'xangarro')!;
-    assert.equal(ctaDe(xangarro), 'Empieza gratis');
-    assert.equal(signupUrl(xangarro.id), 'https://app.xangarro.mx/signup?plan=xangarro');
-    assert.equal(ctaDe(PLANES[0]!), 'Crear cuenta gratis');
+  it('a plan that cannot be bought is stamped and says so in words that promise no date', () => {
+    assert.equal(SELLO, 'Próximamente');
+    assert.equal(AVISO_CERRADO, 'Todavía no se puede contratar. Te avisamos cuando abra.');
+    assert.equal(DISPONIBLE, 'Disponible hoy');
+    assert.doesNotMatch(`${SELLO} ${AVISO_CERRADO}`, /\d|—|beta/i);
+  });
+
+  it('the home page refuses to publish a link to a paid plan’s signup, and only those', () => {
+    const home = ROUTES.find((r) => r.path === '/')!;
+    // Compared whole, not searched: a substring test on a URL reads to CodeQL as a URL check.
+    const sinLiga = (home.absent ?? []).filter((texto: string) => texto.startsWith('href='));
+    assert.deepEqual(sinLiga, [
+      `href="${signupUrl('xangarro')}"`,
+      `href="${signupUrl('xangarrote')}"`,
+    ]);
   });
 
   it('no plan promises how to pay, and no feature is labelled as coming (ADR-117)', () => {
