@@ -16,7 +16,7 @@
 // FAQ_ITEMS is the single source of truth — also consumed by FAQAccordion
 import { FAQ_ITEMS } from '../landing/copy.jsx';
 // Plan prices/limits — same source as the visible pricing table (L-02)
-import { PLANES, signupUrl } from '../landing/planes.js';
+import { PLANES, esPronto, signupUrl } from '../landing/planes.js';
 // Public profiles — the Organization's sameAs, the same list llms-full.txt names
 import { SOCIAL_PROFILES } from '../landing/social.js';
 // The founders — Person nodes, the Organization's founders and every guide's authors
@@ -95,7 +95,8 @@ const softwareApplication = {
     price: String(p.mensual),
     priceCurrency: 'MXN',
     description: `${p.features.join('. ')}. Precios más IVA.`,
-    availability: 'https://schema.org/InStock',
+    // ADR-165: a plan that cannot be bought yet is listed, not offered as in stock.
+    ...(esPronto(p) ? {} : { availability: 'https://schema.org/InStock' }),
     ...(p.mensual > 0 ? { billingIncrement: 'P1M' } : {}),
   })),
   publisher: { '@id': `${SITE_URL}/#organization` },

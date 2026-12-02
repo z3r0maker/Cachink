@@ -1,5 +1,5 @@
 import { DonCuentas } from './icons.jsx';
-import { mensualEquivalente, pesos, signupUrl } from '../landing/planes.js';
+import { ctaDe, esPronto, mensualEquivalente, pesos, signupUrl } from '../landing/planes.js';
 
 function Precio({ p, anual }) {
   if (p.mensual === 0) {
@@ -38,6 +38,12 @@ function DonCuentasItem({ dc }) {
   );
 }
 
+/** «Pronto» while the plan cannot be bought (ADR-165); «Recomendado» once it can. */
+function Etiqueta({ p }) {
+  if (esPronto(p)) return <span className="xtag pc-pronto">Pronto</span>;
+  return p.featured ? <span className="xtag pc-rec">Recomendado</span> : null;
+}
+
 /** One plan, straight from planes.js. `tone` paints it white, yellow (recommended) or black. */
 export function PlanCard({ p, anual }) {
   const btn =
@@ -46,13 +52,16 @@ export function PlanCard({ p, anual }) {
     <div className={`xcard pc pc-${p.tone}`}>
       <div className="pc-top">
         <h3>{p.nombre}</h3>
-        {p.featured ? <span className="xtag pc-rec">Recomendado</span> : null}
+        <Etiqueta p={p} />
       </div>
       <p className="pc-tag">{p.tagline}</p>
       <Precio p={p} anual={anual} />
       <a className={btn} href={signupUrl(p.id)}>
-        {p.cta}
+        {ctaDe(p)}
       </a>
+      {esPronto(p) ? (
+        <p className="pc-aviso">Creas tu cuenta gratis y te avisamos cuando abra {p.nombre}.</p>
+      ) : null}
       <ul className="pc-list">
         {p.incluye ? <li className="pc-plus">Todo lo de {p.incluye}, más:</li> : null}
         {p.features.map((f) => (

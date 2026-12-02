@@ -73,7 +73,7 @@ const CONSOLES = new Set(
  * thresholds, or time after launch. Each carries its Trigger in the track. */
 const WAITS = new Set(
   ids(
-    'X-04 M-28 N-30 Z-01 Z-02 Z-04 Z-05 Z-07 Z-08 Z-11 Z-13 N-51 N-52 N-54 N-63 N-64 N-71 N-72 N-73 N-74 K-30 G-41 G-42',
+    'X-04 X-13 M-28 N-30 Z-01 Z-02 Z-04 Z-05 Z-07 Z-08 Z-11 Z-13 N-51 N-52 N-54 N-63 N-64 N-71 N-72 N-73 N-74 K-30 G-41 G-42',
   ),
 );
 
@@ -96,7 +96,7 @@ const BY_SURFACE: Readonly<Record<Surface, readonly string[]>> = {
   'Auditorías y calidad': ids(
     'N-26 N-27 N-28 N-29 S-01 S-02 S-03 S-04 S-05 S-06 S-07 S-08 S-09 S-10 S-11 S-12 S-13 S-14 S-15 S-16 S-17 S-18 S-19 S-20 S-21 S-22 S-23 S-24 S-25 G-23',
   ),
-  'Lanzamiento, stores e integración': ids('X-02 X-03 X-05 X-09 X-10 N-32 N-82'),
+  'Lanzamiento, stores e integración': ids('X-02 X-03 X-05 X-09 X-10 X-12 N-32 N-82'),
   Landing: ids('N-58 L-05 K-31 G-30 G-31'),
 };
 

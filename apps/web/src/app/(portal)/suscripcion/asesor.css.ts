@@ -39,6 +39,17 @@ export const donLinea = style({
   color: colors.black,
 });
 
+/** ADR-165: white, so a «Pronto» tier never reads as the selected one. */
+export const prontoChico = style({
+  padding: '1px 8px',
+  border: borders.thin,
+  borderRadius: shapeRadii.pill,
+  background: colors.white,
+  fontSize: portalFontSizes.tag,
+  fontWeight: typography.weights.extraBold,
+  color: colors.black,
+});
+
 export const tuPlanChico = style({
   padding: '1px 8px',
   border: borders.thin,

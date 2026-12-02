@@ -78,6 +78,29 @@
   gap: 8px;
   margin-top: auto;
 }
+.puerta-tiendas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.puerta-tiendas .xbtn {
+  min-height: 52px;
+}
+/* A listing that is not public yet: said, never linked (ADR-165). */
+.tienda-pronto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 2px dashed var(--gray-600);
+  border-radius: var(--r-12);
+  background: var(--gray-100);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: center;
+}
 .puerta-foot {
   font-size: 14px;
   font-weight: 800;

@@ -4,9 +4,9 @@ import { beforeEach, describe, it, vi } from 'vitest';
 /**
  * The billing server functions the Suscripción screen calls (P-10).
  *
- * Two of their claims are worth more than the coverage they earn. **The beta
- * does not charge** (P-36 D-1, owner decision 2026-09-25): while
- * `BILLING_BETA_NO_CHARGE` is on, no Checkout may open — and a guard that is
+ * Two of their claims are worth more than the coverage they earn. **Charging
+ * is closed unless it is opened** (ADR-165, owner decision 2026-12-01): without
+ * `BILLING_OPEN=1` no Checkout may open — and a guard that is
  * only a first line in two functions is exactly the kind that survives a
  * refactor in name while losing its effect. And **an unexpected failure must
  * not reach the shopkeeper**: a `BillingError` carries a message written for
@@ -57,8 +57,8 @@ vi.mock('../../src/server/billing/config', () => ({ publishableKey: () => 'pk_te
  * Imported **once**, at the top level, so the load happens while the file is
  * collected, where no test or hook timeout applies. It used to be per test,
  * behind a `vi.resetModules()`, which bought nothing: the only env this file
- * stubs is `BILLING_BETA_NO_CHARGE`, and `betaNoCharge()` reads `process.env`
- * when it is called, not when its module loads (`src/server/billing/beta.ts`).
+ * stubs is `BILLING_OPEN`, and `cobroAbierto()` reads `process.env`
+ * when it is called, not when its module loads (`src/server/billing/apertura.ts`).
  * What it did cost was eight full re-imports of the actions' transitive graph.
  * Moved to a `beforeAll` (7886c381), the one import still ran under the 10 s
  * hook timeout: about 1 s alone, most of it the `@xangarro/domain` barrel that
@@ -76,6 +76,8 @@ describe('billing actions', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.unstubAllEnvs();
+    // Open is the state these tests sell from; closed has its own tests below.
+    vi.stubEnv('BILLING_OPEN', '1');
   });
 
   it('opens Checkout with the session’s business, and counts the purchase', async () => {
@@ -89,8 +91,8 @@ describe('billing actions', () => {
     assert.equal(recordGeo.mock.calls.length, 1);
   });
 
-  it('during the beta no Checkout opens at all', async () => {
-    vi.stubEnv('BILLING_BETA_NO_CHARGE', '1');
+  it('with nothing set, charging is closed and no Checkout opens at all', async () => {
+    vi.stubEnv('BILLING_OPEN', undefined);
 
     const checkout = await actions.iniciarPrueba('xangarro', 'month');
     const transfer = await actions.pagarAnualPorSpei('xangarro');
@@ -98,8 +100,8 @@ describe('billing actions', () => {
     assert.equal(checkout.ok, false);
     assert.equal(transfer.ok, false);
     // The refusal is not the point; never reaching Stripe is.
-    assert.equal(trial.mock.calls.length, 0, 'the beta must not open Checkout');
-    assert.equal(spei.mock.calls.length, 0, 'the beta must not raise an invoice');
+    assert.equal(trial.mock.calls.length, 0, 'closed must not open Checkout');
+    assert.equal(spei.mock.calls.length, 0, 'closed must not raise an invoice');
     assert.equal(
       recordGeo.mock.calls.length,
       0,

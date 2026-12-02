@@ -5,11 +5,12 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { createElement } from 'react';
 
 /**
- * «Tu plan ideal» (N-12, P-36 D-1): the price with its annual toggle — every
+ * «Tu plan ideal» (N-12, ADR-165): the price with its annual toggle — every
  * figure + IVA — the pending answers tagged with the plan that carries them,
- * and the three doors: a paid plan offers Checkout (or, in the beta, keeps the
- * choice and configures with its own notice), and the free plan starts with
- * «Empezar gratis» and no price card at all.
+ * and the doors. With charging open a paid plan offers Checkout. Closed, which
+ * is the launch, it reads «Pronto», cannot be bought, and offers «Avísame
+ * cuando abra» beside «Empezar gratis». The free plan starts with «Empezar
+ * gratis».
  */
 
 const probarGratis = vi.fn();
@@ -69,14 +70,14 @@ const { PlanScreen } = await import('../src/app/(onboarding)/bienvenida/plan/scr
 import { priceLabel } from '../src/onboarding/plan-copy';
 
 function montar(
-  over: { plan?: 'xangarro' | 'xangarrito'; beta?: boolean; pending?: unknown[] } = {},
+  over: { plan?: 'xangarro' | 'xangarrito'; cerrado?: boolean; pending?: unknown[] } = {},
 ) {
   render(
     createElement(PlanScreen, {
       plan: over.plan ?? 'xangarro',
       headline: 'Para vender todos los días',
       pending: (over.pending ?? []) as never,
-      beta: over.beta ?? false,
+      cerrado: over.cerrado ?? false,
     }),
   );
 }
@@ -88,7 +89,7 @@ beforeEach(() => {
     value: { ...original, assign: (...a: unknown[]) => assign(...a) },
     configurable: true,
   });
-  probarGratis.mockResolvedValue({ ok: true, redirect: null, beta: false });
+  probarGratis.mockResolvedValue({ ok: true, redirect: null, cerrado: false });
   seguirGratis.mockResolvedValue({ ok: true });
 });
 
@@ -105,12 +106,20 @@ describe('PlanScreen · the price', () => {
     assert.equal(screen.getByTestId('plan-price').textContent, priceLabel('xangarro', 'anual'));
   });
 
-  it('the beta’s note replaces the card note (P-36 D-1)', () => {
-    montar({ beta: true });
-    assert.ok(screen.getByText(/Durante la beta no cobramos\./));
-    cleanup();
-    montar({ beta: false });
+  it('closed, the plan reads «Pronto» and the note promises no charge (ADR-165)', () => {
+    montar({ cerrado: true });
+    assert.equal(screen.getByTestId('plan-pronto').textContent, 'XangarroPronto');
+    assert.ok(screen.getByText('Xangarro abre pronto. Hoy empiezas gratis y no se te cobra nada.'));
+    assert.ok(screen.queryByText(/Pagas con tarjeta/) === null);
+    assert.ok(screen.queryByText(/beta/i) === null, 'the launch is not a beta');
+    // The price stays on screen: the plan is visible, only not for sale.
+    assert.equal(screen.getByTestId('plan-price').textContent, priceLabel('xangarro', 'mensual'));
+  });
+
+  it('open, no «Pronto» and the note says how it is paid', () => {
+    montar({ cerrado: false });
     assert.ok(screen.getByText(/Pagas con tarjeta/));
+    assert.ok(screen.queryByTestId('plan-pronto') === null);
   });
 });
 
@@ -130,7 +139,7 @@ describe('PlanScreen · a paid plan', () => {
     probarGratis.mockResolvedValue({
       ok: true,
       redirect: 'https://checkout.stripe.com/x',
-      beta: false,
+      cerrado: false,
     });
     montar();
     await act(async () => {
@@ -138,17 +147,6 @@ describe('PlanScreen · a paid plan', () => {
     });
     await waitFor(() => assert.deepEqual(assign.mock.calls, [['https://checkout.stripe.com/x']]));
     assert.deepEqual(probarGratis.mock.calls, [['xangarro', 'mensual']]);
-  });
-
-  it('the beta keeps the choice with its own notice (D-1)', async () => {
-    probarGratis.mockResolvedValue({ ok: true, redirect: null, beta: true });
-    montar();
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Contratar este plan' }));
-    });
-    await waitFor(() => assert.ok(screen.getByTestId('banner')));
-    assert.ok(screen.getByText(/Durante la beta no cobramos/));
-    assert.equal(assign.mock.calls.length, 0);
   });
 
   it('a refusal is the banner, in its own words', async () => {
@@ -166,6 +164,62 @@ describe('PlanScreen · a paid plan', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Seguir gratis' }));
     });
     await waitFor(() => assert.deepEqual(push.mock.calls, [['/como-empiezo']]));
+  });
+});
+
+describe('PlanScreen · a paid plan while charging is closed (ADR-165)', () => {
+  beforeEach(() => {
+    probarGratis.mockResolvedValue({ ok: true, redirect: null, cerrado: true });
+  });
+
+  it('cannot be bought: no «Contratar», and «Empezar gratis» is the way in', async () => {
+    montar({ cerrado: true });
+    assert.ok(screen.queryByRole('button', { name: /Contratar/ }) === null);
+    assert.ok(screen.getByRole('button', { name: 'Avísame cuando abra' }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Empezar gratis' }));
+    });
+    await waitFor(() => assert.deepEqual(push.mock.calls, [['/como-empiezo']]));
+    assert.equal(probarGratis.mock.calls.length, 0, 'starting free records no interest');
+  });
+
+  it('«Avísame cuando abra» keeps the choice, says so, and goes nowhere', async () => {
+    montar({ cerrado: true });
+    fireEvent.click(screen.getByTestId('anual'));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Avísame cuando abra' }));
+    });
+    await waitFor(() =>
+      assert.equal(
+        screen.getByTestId('banner').textContent,
+        'Listo, te avisamos cuando abra Xangarro.',
+      ),
+    );
+    assert.deepEqual(probarGratis.mock.calls, [['xangarro', 'anual']]);
+    assert.equal(assign.mock.calls.length, 0, 'no Checkout is opened');
+    // Asked once: the button leaves, «Empezar gratis» stays.
+    assert.ok(screen.queryByRole('button', { name: 'Avísame cuando abra' }) === null);
+    assert.ok(screen.getByRole('button', { name: 'Empezar gratis' }));
+  });
+
+  it('a failed «Avísame» says the choice was not kept, and can be retried', async () => {
+    probarGratis.mockResolvedValue({ ok: false, message: 'No pudimos guardar. Intenta de nuevo.' });
+    montar({ cerrado: true });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Avísame cuando abra' }));
+    });
+    await waitFor(() =>
+      assert.match(screen.getByTestId('banner').textContent ?? '', /No pudimos guardar tu aviso/),
+    );
+    assert.ok(screen.getByRole('button', { name: 'Avísame cuando abra' }));
+  });
+
+  it('the free plan, closed, shows where the paid ones are and still just starts', () => {
+    montar({ plan: 'xangarrito', cerrado: true });
+    assert.equal(screen.getByTestId('plan-price').textContent, 'Gratis');
+    assert.ok(screen.getByText(/Xangarro y Xangarrote abren pronto/));
+    assert.ok(screen.queryByRole('button', { name: 'Avísame cuando abra' }) === null);
+    assert.ok(screen.getByRole('button', { name: 'Empezar gratis' }));
   });
 });
 

@@ -100,8 +100,8 @@ There is no trial (ADR-105).
 - **Don Cuentas.** `src/server/asesor/model.ts` returns null without `ASESOR_LLM_BASE_URL`, `ASESOR_LLM_API_KEY`
   and `ASESOR_LLM_MODEL`, and recorded fixtures are used. `pedirProsa` has no caller. Nothing to mock; leave them
   unset.
-- **Stripe:** test mode is enforced (`src/server/billing/config.ts` throws on a live key). `BILLING_BETA_NO_CHARGE=1`
-  opens no Checkout.
+- **Stripe:** test mode is enforced (`src/server/billing/config.ts` throws on a live key). Charging is closed
+  unless `BILLING_OPEN=1` (ADR-165), so with it unset no Checkout opens.
 - **CFDI:** `CFDI_MODE=off`.
 - **Email:** with no `RESEND_API_KEY`, mail is written to `apps/web/.email-outbox/`.
 

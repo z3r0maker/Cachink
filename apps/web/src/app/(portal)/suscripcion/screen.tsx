@@ -59,8 +59,8 @@ function Contenido(props: {
         <Consumo uso={data.uso} />
         <Incluye />
       </div>
-      <Planes owner={owner} />
-      <AsesorBlock tiers={ASESOR_TIERS} />
+      <Planes owner={owner} cobroAbierto={data.cobroAbierto} aviso={data.aviso} />
+      <AsesorBlock tiers={ASESOR_TIERS} pronto={!data.cobroAbierto} />
       <Facturas
         r={props.facturas}
         owner={owner}

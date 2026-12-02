@@ -2,10 +2,20 @@
  * Plan copy for the llms files, derived from landing/planes.js so the text
  * models read is the pricing table visitors see.
  */
-import { PLANES, ANUAL_NOTA, PAGO_LINEA, pesos } from '../../landing/planes.js';
+import {
+  ANUAL_NOTA,
+  COBRO_ABIERTO,
+  PAGO_LINEA,
+  PLANES,
+  esPronto,
+  pesos,
+} from '../../landing/planes.js';
 
-const precio = (p) =>
-  p.mensual === 0 ? 'Gratis para siempre' : `${pesos(p.mensual)} MXN/mes + IVA`;
+/** A plan that cannot be bought yet says so beside its price (ADR-165). */
+const precio = (p) => {
+  if (p.mensual === 0) return 'Gratis para siempre';
+  return `${pesos(p.mensual)} MXN/mes + IVA${esPronto(p) ? ' (abre pronto)' : ''}`;
+};
 
 /** One bullet per plan: name, price and its feature list on one line. */
 export function planesResumen() {
@@ -27,7 +37,9 @@ export function planesDetalle() {
 export const PLANES_NOTAS = [
   'Los precios son más IVA (16 %).',
   ANUAL_NOTA,
-  'Empiezas gratis con Xangarrito, sin tarjeta, y cambias de plan cuando quieras.',
-  `Pago: ${PAGO_LINEA}.`,
+  COBRO_ABIERTO
+    ? 'Empiezas gratis con Xangarrito, sin tarjeta, y cambias de plan cuando quieras.'
+    : 'Hoy solo se puede contratar Xangarrito, gratis y sin tarjeta. Xangarro y Xangarrote abren pronto.',
+  ...(COBRO_ABIERTO ? [`Pago: ${PAGO_LINEA}.`] : []),
   'Ninguna venta se bloquea por límites: avisamos al dueño con tiempo.',
 ];

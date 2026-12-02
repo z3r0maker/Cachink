@@ -1,4 +1,5 @@
 /** /llms.txt — the short product summary, in the llms.txt convention. */
+import { resumenApps } from '../../landing/tiendas.js';
 import { PLANES_NOTAS, planesResumen } from './planes-text.js';
 
 export function buildLlmsTxt(siteUrl) {
@@ -28,7 +29,7 @@ Xangarro es una plataforma de finanzas para pequeños emprendedores mexicanos: p
 - Vista de caja diaria y mensual
 - Captura sin internet: tu negocio sigue aunque se vaya el internet
 - Estados financieros exportables para contadores
-- Portal web y caja en el navegador hoy; apps para iOS y Android próximamente
+- Portal web y caja en el navegador hoy; ${resumenApps()}
 
 ## Planes
 

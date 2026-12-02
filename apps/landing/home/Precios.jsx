@@ -2,7 +2,12 @@ import { useState } from 'react';
 
 import { Don } from './Don.jsx';
 import { PlanCard } from './PlanCard.jsx';
-import { PAGO_LINEA, PLANES, notaIva } from '../landing/planes.js';
+import { COBRO_ABIERTO, PLANES, notaIva, notaPago } from '../landing/planes.js';
+
+/** Under the heading: what the free plan is, and how the paid ones are reached today. */
+const ENTRADA = COBRO_ABIERTO
+  ? 'Xangarrito es gratis para siempre. Cuando necesites más, cambias de plan en un clic.'
+  : 'Xangarrito es gratis para siempre. Xangarro y Xangarrote abren pronto: empieza gratis hoy y te avisamos el día que puedas cambiar.';
 
 function Toggle({ anual, setAnual }) {
   return (
@@ -37,7 +42,7 @@ export default function Precios() {
           <span className="xeyebrow">Precios honestos, en pesos</span>
           <h2 className="xh2">Empieza gratis. Crece cuando crezcas.</h2>
           <p className="xlead" style={{ color: 'var(--gray-600)' }}>
-            Xangarrito es gratis para siempre. Cuando necesites más, cambias de plan en un clic.
+            {ENTRADA}
           </p>
         </div>
         <Toggle anual={anual} setAnual={setAnual} />
@@ -47,7 +52,7 @@ export default function Precios() {
           ))}
         </div>
         <p className="num pr-nota">
-          {notaIva(anual ? 'anual' : 'mensual')} · {PAGO_LINEA}
+          {notaIva(anual ? 'anual' : 'mensual')} · {notaPago}
         </p>
       </div>
     </section>

@@ -22,7 +22,7 @@ import { reconcile, skipKeys } from '@/onboarding/wizard-steps';
 
 import { failure, type Failure, type FailurePolicy } from '../action-errors';
 import { requireMember } from '../auth';
-import { betaNoCharge } from '../billing/beta';
+import { cobroAbierto } from '../billing/apertura';
 import { portalOrigin } from '../billing/origin';
 import { tenantEntitlement } from '../billing/plan';
 import { withTenant, type Tx } from '../db';
@@ -118,7 +118,7 @@ export async function aplicarCambios(): Promise<OkOr<object>> {
   }
 }
 
-/** During the beta (D-1) nothing is charged: the intent is kept, Checkout never opens. */
+/** While charging is closed (ADR-165) nothing is charged: the intent is kept, Checkout never opens. */
 const noCheckout: TrialCheckout = {
   startTrialCheckout: () => Promise.resolve({ status: 'unavailable' as const }),
 };
@@ -129,22 +129,22 @@ const noCheckout: TrialCheckout = {
  * whichever way the tap ends (P-36.3: before this, only [Seguir gratis]
  * applied anything and a paid tap left Negocio at its defaults); the plan-gated
  * answers stay pending for the entitlement webhook. Then record the intent and
- * open B-10's Stripe Checkout (card collected, no trial), unless the beta keeps it closed.
+ * open B-10's Stripe Checkout (card collected, no trial), unless charging is closed (ADR-165).
  */
 export async function probarGratis(
   plan: PlanId,
   interval: BillingInterval,
-): Promise<OkOr<{ redirect: string | null; beta: boolean }>> {
+): Promise<OkOr<{ redirect: string | null; cerrado: boolean }>> {
   let businessId: BusinessId | undefined;
   try {
     const session = await requireMember('owner');
     const id = (businessId = session.business_id as BusinessId);
     const origin = await portalOrigin();
-    const beta = betaNoCharge();
+    const cerrado = !cobroAbierto();
     const result = await withTenant(id, async (tx) => {
       await aplicar(tx, id, FREE_PLAN, false);
       const name = (await getBusiness(tx))?.nombre ?? 'Mi negocio';
-      const checkout = beta
+      const checkout = cerrado
         ? noCheckout
         : trialCheckoutFor({ id, name, email: session.email }, origin);
       return new SolicitarPruebaUseCase(pgOnboardingStore(tx, id), checkout).execute({
@@ -161,7 +161,7 @@ export async function probarGratis(
     // state. Counted at the redirect, so the metric means "checkout started",
     // which is what the console's label says.
     if (redirect !== null) await recordGeo('compra');
-    return { ok: true, redirect, beta };
+    return { ok: true, redirect, cerrado };
   } catch (error) {
     return failure(error, 'probarGratis', { ...REFUSALS, businessId });
   }

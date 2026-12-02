@@ -5,8 +5,10 @@ import { getBusiness, subscriptionsOfBusiness } from '@xangarro/data-pg';
 import { datosFiscalesCompletos, type PlanId } from '@xangarro/domain';
 import { sql } from 'drizzle-orm';
 
+import { cobroAbierto } from './billing/apertura';
 import { tenantEntitlement } from './billing/plan';
 import { withTenant } from './db';
+import { pgOnboardingStore } from './onboarding/store';
 import { usageFor } from './usage/live';
 
 /**
@@ -26,6 +28,10 @@ export interface SuscripcionData {
   readonly recibe: { readonly plan: PlanId; readonly validUntil: string };
   /** Whether a payment can be invoiced by name now (RFC, razón social, CP, régimen). */
   readonly fiscalCompleto: boolean;
+  /** ADR-165: closed, the paid plans read «Pronto» and cannot be bought. */
+  readonly cobroAbierto: boolean;
+  /** The paid plan the owner asked to be told about («Avísame cuando abra»), if any. */
+  readonly aviso: PlanId | null;
 }
 
 type Counts = { operadores: number; dispositivos: number };
@@ -40,11 +46,13 @@ export async function loadSuscripcion(businessId: string): Promise<SuscripcionDa
              (SELECT count(*)::int FROM devices WHERE revoked_at IS NULL) AS dispositivos`);
     const ent = await tenantEntitlement(tx, businessId, now);
     const b = await getBusiness(tx);
+    const onboarding = await pgOnboardingStore(tx, businessId).find();
     return {
       fiscalCompleto: b !== undefined && datosFiscalesCompletos(b),
       estado: billingStatusSnapshot(await subscriptionsOfBusiness(tx, businessId)),
       counts: c ?? { operadores: 0, dispositivos: 0 },
       recibe: { plan: ent.plan, validUntil: ent.validUntil },
+      aviso: onboarding?.trialIntent?.plan ?? null,
     };
   });
   const uso = await usageFor(businessId, now).catch(() => null);
@@ -53,5 +61,7 @@ export async function loadSuscripcion(businessId: string): Promise<SuscripcionDa
     uso: { ...base.counts, registros: uso?.transactions ?? null, productos: uso?.products ?? null },
     recibe: base.recibe,
     fiscalCompleto: base.fiscalCompleto,
+    cobroAbierto: cobroAbierto(),
+    aviso: base.aviso,
   };
 }

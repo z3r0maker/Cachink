@@ -165,9 +165,11 @@ ARCO procedure). Zoho Mail Forever Free (US DC) holds the domain; its users are 
       2026-10-31 (ADR-132):** a required «Acepto…» box inside Stripe Checkout with the total with IVA,
       the cadence and how to cancel; the webhook copies it to `billing_consents` with
       `TERMINOS_VERSION`.
-- [ ] [critica] [bloq] **Operador — set the Términos URL in Stripe's Dashboard** (Settings › Public details →
+- [ ] [critica] **Operador — set the Términos URL in Stripe's Dashboard** (Settings › Public details →
       `https://xangarro.mx/terminos`) in test and live mode. Until it is set, Stripe refuses the
-      Checkout consent and no paid Checkout opens (ADR-132).
+      Checkout consent and no paid Checkout opens (ADR-132). Since ADR-165 (2026-12-01) the launch
+      is the free plan alone and opens no Checkout, so this is a step of X-13 and no longer blocks
+      production.
 - [ ] [media] Aumentos de precio: aviso de 30 días + flujo de re-aceptación expresa.
   - **Remaining (2026-11-19, verificado contra el repo):** nada construido: no hay ninguna pantalla, acción ni correo de aumento de precio ni de re-aceptación en el portal. Cuando toque, el molde ya existe y es el del ADR-137 (el banner de aviso nuevo con «Acepto»), que es el mismo problema con otro texto.
 - [x] [alta] [bloq] Domicilio, teléfono y canal de quejas visibles **antes** de contratar (landing + checkout). Done

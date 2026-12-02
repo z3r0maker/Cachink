@@ -1,4 +1,7 @@
-import { PLAN_BY_ID, pesos } from '../../../landing/planes.js';
+import { COBRO_ABIERTO, PLAN_BY_ID, pesos } from '../../../landing/planes.js';
+
+/** ADR-165: while charging is closed, a mention of the paid plans says they open soon. */
+const PRONTO = COBRO_ABIERTO ? '' : ', que abren pronto';
 import { A, ArticleCta, ArticleHeader, H2, P, RelatedGuides, articleSchema } from './shared.jsx';
 
 const schema = articleSchema('vs-excel');
@@ -25,7 +28,7 @@ const comparativa = [
   {
     criterio: 'Costo',
     excel: 'Gratis (Google Sheets) o incluido en Microsoft 365 (~$100 MXN/mes).',
-    app: `Gratis para siempre con Xangarrito. Planes de pago desde ${pesos(PLAN_BY_ID.xangarro.mensual)} MXN/mes + IVA.`,
+    app: `Gratis para siempre con Xangarrito. Planes de pago desde ${pesos(PLAN_BY_ID.xangarro.mensual)} MXN/mes + IVA${PRONTO}.`,
     ganador: 'empate',
   },
   {
@@ -264,8 +267,9 @@ export default function VsExcel() {
         <P>
           No empiezas de cero. En Xangarro subes tu lista de productos o de clientes como archivo
           .xlsx o .csv desde el portal, revisas lo que se va a importar y listo. Si prefieres no
-          hacerlo tú, en los planes de pago nos mandas tus archivos con «Hazlo por mí» y la
-          migración la hacemos nosotros. Para el resto del cambio, sigue el{' '}
+          hacerlo tú, en los planes de pago{PRONTO}
+          {PRONTO ? ',' : ''} nos mandas tus archivos con «Hazlo por mí» y la migración la hacemos
+          nosotros. Para el resto del cambio, sigue el{' '}
           <A href="/recursos/sin-excel/">plan de una semana para dejar el Excel</A>.
         </P>
         <P>

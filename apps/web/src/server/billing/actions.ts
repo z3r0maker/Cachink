@@ -7,7 +7,7 @@ import {
 } from '@xangarro/application/billing';
 import { getBusiness, subscriptionsOfBusiness } from '@xangarro/data-pg';
 
-import { BETA_NO_CHARGE_MESSAGE, betaNoCharge } from './beta';
+import { COBRO_CERRADO_MESSAGE, cobroAbierto } from './apertura';
 import { STEP_UP_REQUIRED } from '../action-errors';
 import { requireStepUp } from '../acceso/reconfirmar';
 import { requireMember } from '../auth';
@@ -63,7 +63,7 @@ function fail(error: unknown, where: string): BillingActionResult {
 
 /** [Contratar este plan]: Stripe Checkout, card only, either interval, no trial (ADR-105). */
 export async function iniciarPrueba(plan: string, interval: string): Promise<BillingActionResult> {
-  if (betaNoCharge()) return { ok: false, message: BETA_NO_CHARGE_MESSAGE };
+  if (!cobroAbierto()) return { ok: false, message: COBRO_CERRADO_MESSAGE };
   try {
     const base = await origin();
     const url = await liveBillingUseCases().trial.execute({
@@ -82,7 +82,7 @@ export async function iniciarPrueba(plan: string, interval: string): Promise<Bil
 
 /** [Pagar por transferencia]: the annual plan by SPEI; returns the hosted invoice with the CLABE. */
 export async function pagarAnualPorSpei(plan: string): Promise<BillingActionResult> {
-  if (betaNoCharge()) return { ok: false, message: BETA_NO_CHARGE_MESSAGE };
+  if (!cobroAbierto()) return { ok: false, message: COBRO_CERRADO_MESSAGE };
   try {
     const url = await liveBillingUseCases().spei.execute({ business: await owner(), plan });
     await recordGeo('compra');

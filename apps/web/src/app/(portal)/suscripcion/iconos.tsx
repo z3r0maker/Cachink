@@ -30,6 +30,16 @@ export function IconoGuion({ size = 16 }: { readonly size?: number }) {
   );
 }
 
+/** «Abren pronto»: a clock, not a warning. */
+export function IconoReloj() {
+  return (
+    <svg {...base} width={18} height={18} strokeWidth={2.3}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </svg>
+  );
+}
+
 export function IconoCalendario() {
   return (
     <svg {...base} width={16} height={16} strokeWidth={2.3}>
