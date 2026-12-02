@@ -12067,3 +12067,11 @@ key. Set, the paid cards still read «Cambiar a Xangarro» and answer with a sen
 - **Migration.** Nothing reads `BILLING_BETA_NO_CHARGE` after this change. A production that had it set behaves the
   same with it ignored, because closed is the default. The browser tests' servers set `BILLING_OPEN=1` to keep
   exercising the selling screens, and the closed state gets a spec of its own.
+
+**Amended 2026-12-01 (owner, the evening of the release).** The first version went live with a small «Pronto» tag
+and an «Empieza gratis» button on the landing's paid cards. Seen on the real page, the tag was nearly invisible
+and the button read as a way to buy. On the landing, a plan that cannot be bought is now greyed out, crossed by a
+«Próximamente» stamp, and has no action: where the button was, a line of text says it cannot be contracted yet.
+The free plan is tagged «Disponible hoy» and carries the section's only button. This replaces the landing half of
+decision 3. The portal and the onboarding keep «Pronto» and «Avísame cuando abra», which is where interest in a
+paid plan is kept. The board is `PnPreciosSello` on the canvas's «pronto» page.

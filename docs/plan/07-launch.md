@@ -149,22 +149,22 @@
 
 ### X-12 Lanzamiento con el plan gratis: planes de pago y tiendas como «Pronto» (ADR-165) [alta] [bloq]
 
-- [~] Status · **Blocked by:** — · **Blocks:** X-13
-  **Remaining (2026-12-01):** el dueño aprobó los cinco tableros de la página «pronto» ese día y los siete pasos están programados y probados en la rama `feat/free-tier-launch`: el interruptor (`BILLING_OPEN`, cerrado por omisión), «Plan y pagos», «Tu plan ideal», el landing (precios, tiendas, preguntas, datos estructurados y `llms`), el correo de uso y la spec `planes-pronto.spec.ts` contra un servidor cerrado. Falta revisar la rama, fusionarla y desplegar el portal y el landing; y, del lado del dueño, llenar la liga de App Store en `landing/tiendas.js` el día que la ficha resuelva.
+- [x] Status · **Blocked by:** — · **Blocks:** X-13
+      **Done 2026-12-01** (`be8a14f1`, PR 285): el dueño aprobó los cinco tableros de la página «pronto» y los siete pasos salieron a producción ese día, portal y landing, sin migraciones. La misma noche, al ver la página en vivo, pidió una segunda ronda para el landing (tablero `PnPreciosSello`): los planes de pago van apagados en gris, con un sello «Próximamente» que cruza la tarjeta y sin botón; Xangarrito lleva «Disponible hoy». Queda del lado del dueño: llenar la liga de App Store en `landing/tiendas.js` el día que la ficha resuelva (L-05).
 - **Context:** cobrar depende de O-36 (internet de la empresa → e.firma → banco → Stripe) y el dueño no quiere que el marketing espere. Xangarrito es el único plan que se puede tener; Xangarro y Xangarrote siguen a la vista con la etiqueta «Pronto». Google Play no ha verificado la cuenta (pide un teléfono Android) y la ficha de App Store, aprobada, todavía no resuelve.
 - **Steps:**
   1. **Tableros** (canvas El Mostrador, página `pronto`): precios del landing, tiendas del landing, «Plan y pagos» del portal, «Tu plan ideal» del onboarding y el correo de uso. El dueño los aprueba antes de programar (ADR-117).
   2. **El interruptor.** `cobroAbierto()` lee `BILLING_OPEN=1` y sustituye a `betaNoCharge()`; cerrado es el valor por omisión. `iniciarPrueba` y `pagarAnualPorSpei` se niegan mientras esté cerrado. `BILLING_BETA_NO_CHARGE` sale de `.env.example` y de `tools/synth/ENV.md`.
   3. **Portal, «Plan y pagos».** Un plan de pago que no es el actual lleva la etiqueta «Pronto» y un botón, «Avísame cuando abra», que guarda el interés (`recordTrialIntent`) y lo confirma en una frase. Sin Checkout ni SPEI. El periodo mensual/anual y los precios siguen visibles.
   4. **Onboarding, «Tu plan ideal».** El plan de pago recomendado lleva «Pronto»; «Avísame cuando abra» sustituye a «Contratar este plan» y «Empezar gratis» es el botón principal. Las frases de la beta desaparecen.
-  5. **Landing.** Una constante en `landing/planes.js` decide; las tarjetas de pago llevan «Pronto» y «Empieza gratis» (el signup recuerda el plan). Las preguntas frecuentes, los datos estructurados (una oferta de pago no dice `InStock`) y los textos de `llms` dicen lo mismo. `landing/tiendas.js` guarda la liga de cada tienda: sin liga, «Próximamente en …»; con liga, botón.
+  5. **Landing.** Una constante en `landing/planes.js` decide; las tarjetas de pago van apagadas, con el sello «Próximamente» y sin botón (segunda ronda; la primera llevaba «Pronto» y «Empieza gratis»). Las preguntas frecuentes, los datos estructurados (una oferta de pago no dice `InStock`) y los textos de `llms` dicen lo mismo. `landing/tiendas.js` guarda la liga de cada tienda: sin liga, «Próximamente en …»; con liga, botón.
   6. **Correo de uso (N-03).** Mientras esté cerrado no dice «puedes cambiar de plan cuando quieras».
   7. **Pruebas.** Unitarias del interruptor y de las acciones; una spec de Playwright con su propio inquilino (`mintTenant`) contra un servidor cerrado: las dos etiquetas, ningún botón de pago, y «Avísame cuando abra» deja su renglón. El prerender del landing comprueba que ninguna liga de tienda vacía llega al HTML.
 - **Acceptance:** sin ninguna variable puesta, ninguna pantalla ofrece una forma de pagar; los dos planes de pago dicen «Pronto» en los tres lugares; «Avísame cuando abra» deja un renglón que la consola puede contar; y el landing no enlaza a ninguna ficha de tienda que no resuelva.
 
 ### X-13 Abrir los planes de pago y quitar «Pronto» (ADR-165) [alta]
 
-- [ ] Status · **Trigger:** O-36 cerrado (Stripe ligado a la cuenta de banco) y O-12 verificado. · **Blocked by:** X-12, O-36, O-12
+- [ ] Status · **Trigger:** O-36 cerrado (Stripe ligado a la cuenta de banco) y O-12 verificado. · **Blocked by:** O-36, O-12
 - **Context:** el día que se puede cobrar es un lanzamiento por sí mismo. Hoy `stripeClient()` rechaza una llave viva a propósito: pasar a vivo lleva su propia revisión.
 - **Steps:** llaves vivas de Stripe con su revisión; la URL de Términos en el Dashboard de Stripe, en prueba y en vivo (`production-readiness.md` §4); `BILLING_OPEN=1` en `xangarro-web`; la constante de `landing/planes.js`; correo a quienes pidieron aviso; las etiquetas «Pronto» y «Avísame cuando abra» se borran en el mismo cambio, con sus pruebas; el ADR-165 anota la fecha.
 - **Acceptance:** un negocio en Xangarrito contrata Xangarro de punta a punta en producción, y `grep -ri pronto` sobre las pantallas de planes no encuentra nada.

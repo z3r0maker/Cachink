@@ -131,8 +131,10 @@ above has one exception there, a single sweep across the hero card when a screen
   no card, no tab, no disabled button (owner decision, ADR-117; supersedes ADR-059's
   `ProximamenteState` gate).
 - **The one exception (ADR-165): built, and held back by an outside gate.** A paid plan while
-  charging is closed carries a «Pronto» tag beside its name, keeps its price and features, and
-  has one action («Empieza gratis» on the landing, «Avísame cuando abra» in the portal). A store
+  charging is closed keeps its price and features. In the portal and the onboarding it carries
+  a «Pronto» tag and has one action, «Avísame cuando abra». On the landing it is greyed out,
+  crossed by a «Próximamente» stamp, and has no action at all: a tag there was too quiet and a
+  button read as a way to buy. A store
   whose listing is not public reads «Próximamente en Google Play» or «Próximamente en el App
   Store». Nothing else may use either word, and each label has a plan task that removes it.
 

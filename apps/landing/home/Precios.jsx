@@ -7,7 +7,7 @@ import { COBRO_ABIERTO, PLANES, notaIva, notaPago } from '../landing/planes.js';
 /** Under the heading: what the free plan is, and how the paid ones are reached today. */
 const ENTRADA = COBRO_ABIERTO
   ? 'Xangarrito es gratis para siempre. Cuando necesites más, cambias de plan en un clic.'
-  : 'Xangarrito es gratis para siempre. Xangarro y Xangarrote abren pronto: empieza gratis hoy y te avisamos el día que puedas cambiar.';
+  : 'Xangarrito es gratis para siempre y ya está disponible. Xangarro y Xangarrote abren pronto: te avisamos el día que puedas cambiar.';
 
 function Toggle({ anual, setAnual }) {
   return (

@@ -45,4 +45,5 @@ Text wordmark `XANGARRO!` (no image logo exists yet — real artwork lands with 
 - Social media URLs (`SOCIALS` array, same file) — `@xangarro` handles assumed, owner to confirm
 - Store badges read «Próximamente en …» while `landing/tiendas.js` has no link for that store
   (ADR-165); filling in a listing's link turns its badge into a button
-- The paid plans read «Pronto» while `COBRO_ABIERTO` in `landing/planes.js` is false (ADR-165, X-13)
+- While `COBRO_ABIERTO` in `landing/planes.js` is false, the paid plans are greyed out, stamped
+  «Próximamente» and have no button (ADR-165, X-13)
