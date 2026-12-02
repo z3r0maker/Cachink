@@ -3,7 +3,25 @@
  * FAQPage structured data (structured-data.js), so what search engines read
  * is exactly what visitors can open. Keep answers factual and specific: LLMs
  * cite verbatim phrasing.
+ *
+ * Three answers depend on what can be had today (ADR-165): the price, the
+ * NIF statements and the CFDI line follow `COBRO_ABIERTO`, and the devices
+ * answer follows the store links in `tiendas.js`.
  */
+import { COBRO_ABIERTO } from './planes.js';
+import { fraseApps } from './tiendas.js';
+
+const CUESTA = COBRO_ABIERTO
+  ? 'Xangarrito es gratis para siempre: 300 movimientos al mes, 50 productos y el dueño más 1 empleado. Xangarro cuesta $199 MXN al mes y Xangarrote $399 MXN al mes, más IVA, con más movimientos, productos y empleados, estados financieros NIF y Don Cuentas. El plan anual trae 2 meses gratis. Empiezas gratis y cambias de plan cuando quieras.'
+  : 'Xangarrito es gratis para siempre: 300 movimientos al mes, 50 productos y el dueño más 1 empleado. Xangarro ($199 MXN al mes) y Xangarrote ($399 MXN al mes), más IVA, abren pronto, con más movimientos, productos y empleados, estados financieros NIF y Don Cuentas. Hoy empiezas gratis y te avisamos cuando puedas cambiar.';
+
+const CONTADOR = COBRO_ABIERTO
+  ? 'Sí. Con los planes de pago puedes exportar estados financieros en formato NIF (Normas de Información Financiera), el estándar que usan los contadores en México, y el informe mensual en PDF se genera con un toque. Puedes enviarlo por correo o WhatsApp directamente.'
+  : 'Sí. Hoy, con Xangarrito, exportas tus ventas y gastos a Excel para compartirlos. Los planes de pago, que abren pronto, suman estados financieros en formato NIF (Normas de Información Financiera), el estándar que usan los contadores en México, y el informe mensual en PDF.';
+
+const CFDI_BASE =
+  'Xangarro se enfoca en el control de tu caja y tus estados financieros internos, no en emitir CFDI de tus ventas: si facturas, usa tu herramienta habitual y registra el movimiento en Xangarro para mantener tu caja cuadrada.';
+
 export const FAQ_ITEMS = [
   {
     q: '¿Para quién es Xangarro?',
@@ -19,11 +37,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: '¿Cuánto cuesta Xangarro?',
-    a: 'Xangarrito es gratis para siempre: 300 movimientos al mes, 50 productos y el dueño más 1 empleado. Xangarro cuesta $199 MXN al mes y Xangarrote $399 MXN al mes, más IVA, con más movimientos, productos y empleados, estados financieros NIF y Don Cuentas. El plan anual trae 2 meses gratis. Empiezas gratis y cambias de plan cuando quieras.',
+    a: CUESTA,
   },
   {
     q: '¿En qué dispositivos está disponible?',
-    a: 'El portal y la caja funcionan hoy en cualquier navegador: la computadora o la tableta de tu negocio, sin instalar nada. Las apps para iOS y Android, para que tu equipo cobre desde el teléfono, llegan muy pronto a App Store y Google Play. Puedes crear tu cuenta desde ya en app.xangarro.mx.',
+    a: `El portal y la caja funcionan hoy en cualquier navegador: la computadora o la tableta de tu negocio, sin instalar nada. ${fraseApps()} Puedes crear tu cuenta desde ya en app.xangarro.mx.`,
   },
   {
     q: '¿Es una alternativa a Excel para llevar las cuentas del negocio?',
@@ -31,7 +49,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: '¿Puedo compartir los estados financieros con mi contador?',
-    a: 'Sí. Con los planes de pago puedes exportar estados financieros en formato NIF (Normas de Información Financiera), el estándar que usan los contadores en México, y el informe mensual en PDF se genera con un toque. Puedes enviarlo por correo o WhatsApp directamente.',
+    a: CONTADOR,
   },
   {
     q: '¿Quién es Don Cuentas?',
@@ -39,7 +57,9 @@ export const FAQ_ITEMS = [
   },
   {
     q: '¿Xangarro maneja CFDI o facturación electrónica?',
-    a: 'Xangarro se enfoca en el control de tu caja y tus estados financieros internos, no en emitir CFDI de tus ventas: si facturas, usa tu herramienta habitual y registra el movimiento en Xangarro para mantener tu caja cuadrada. Tu propia suscripción a Xangarro, en cambio, sí se factura automáticamente con CFDI.',
+    a: COBRO_ABIERTO
+      ? `${CFDI_BASE} Tu propia suscripción a Xangarro, en cambio, sí se factura automáticamente con CFDI.`
+      : CFDI_BASE,
   },
   {
     q: '¿Qué métodos de pago puedo registrar?',

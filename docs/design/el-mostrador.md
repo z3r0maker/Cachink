@@ -130,6 +130,11 @@ above has one exception there, a single sweep across the hero card when a screen
 - **Nothing is labelled «Pronto» or «Próximamente».** A feature that is not built is omitted:
   no card, no tab, no disabled button (owner decision, ADR-117; supersedes ADR-059's
   `ProximamenteState` gate).
+- **The one exception (ADR-165): built, and held back by an outside gate.** A paid plan while
+  charging is closed carries a «Pronto» tag beside its name, keeps its price and features, and
+  has one action («Empieza gratis» on the landing, «Avísame cuando abra» in the portal). A store
+  whose listing is not public reads «Próximamente en Google Play» or «Próximamente en el App
+  Store». Nothing else may use either word, and each label has a plan task that removes it.
 
 ## 9. Touch and accessibility
 

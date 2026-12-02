@@ -203,6 +203,7 @@ Links to discussion, docs, prior art.
 | [162](#adr-162) | 2026-11-20 | Error reports are on by default and a report sent by hand always sends; the phone's door to report is a help button in the header, and no report carries a screenshot | Accepted |
 | [163](#adr-163) | 2026-11-20 | People learn inside the product: guides have one home, their clips are recorded by the tests and narrated in one invented voice, and the phone's help button opens two cards | Accepted |
 | [164](#adr-164) | 2026-11-30 | Every pool connects through Supavisor's session pooler (5432), and `createDb` refuses the transaction pooler (6543) | Accepted |
+| [165](#adr-165) | 2026-12-01 | The first public launch is the free plan alone; a paid plan or a store listing that is built but held back by an outside gate may read «Pronto», and charging is closed until it is opened on purpose | Accepted |
 
 <!-- END ADR-INDEX -->
 
@@ -11968,3 +11969,101 @@ almost no traffic yet, which is why nothing has been reported. It would hang on 
   console's move covers its URL.
 - A cheap defence in depth is left for later: `transaction_timeout` (Postgres 17) on the app roles would end a
   backend stuck between `Parse` and `Sync` in seconds instead of minutes, whatever pooler is in front.
+
+---
+
+## ADR-165
+
+**Title:** The first public launch is the free plan alone; a paid plan or a store listing that is built but held
+back by an outside gate may read «Pronto», and charging is closed until it is opened on purpose
+
+**Date:** 2026-12-01
+
+**Status:** Accepted — owner decision of 2026-12-01; amends ADR-117 («nothing is labelled «Pronto» or
+«Próximamente»») with one bounded exception, retires P-36 D-1's `BILLING_BETA_NO_CHARGE`, and moves the charging
+tasks (O-12, O-36, the Términos URL in Stripe's Dashboard) from blocking the launch to blocking X-13
+
+**Context**
+
+Charging depends on a chain only the legal representative can walk (O-36): company internet in MEXIA's name, then
+the e.firma, then the bank account, then Stripe. On 2026-11-30 it was at its first step. Stripe is where the paid
+plans are sold, so Xangarro and Xangarrote cannot be bought for weeks. Everything a free business uses is in
+production: the portal, the web caja and the phone app, whose version 1.0 Apple approved (on 2026-12-01 it was
+pending the owner's release, and its listing did not resolve yet). The Google Play developer account is not
+verified: Google asks for a physical Android device the company does not have. The owner does not want marketing to
+wait for either.
+
+ADR-117 forbids the obvious answer. Nothing is labelled «Pronto» or «Próximamente», because «a promise on screen is
+a feature the customer cannot use, and it ages badly», and CLAUDE.md §7 repeats it. On 2026-12-01 the owner asked
+for the two paid plans to stay visible with a «Pronto» label and for Google Play to read as coming soon, and chose
+a narrow exception over hiding the plans or showing them unlabelled.
+
+The portal already had a switch for not charging, `BILLING_BETA_NO_CHARGE` (P-36 D-1), where unset meant Checkout
+opens. Unset, production offers a button that fails: there is no Stripe account and `stripeClient()` refuses a live
+key. Set, the paid cards still read «Cambiar a Xangarro» and answer with a sentence about the beta.
+
+**Decision**
+
+1. **The launch is the free plan.** Xangarrito is the only plan a business can hold. Marketing starts on it. The
+   paid plans open on a later day of their own (X-13).
+2. **«Pronto» is allowed for one kind of thing: something already built that a gate outside the product holds
+   back.** Two uses exist, and each is named here:
+   - **The paid plans**, wherever plans are listed: the landing's prices, the portal's «Plan y pagos» and the
+     onboarding's «Tu plan ideal». The gate is O-36.
+   - **A store badge** for a platform whose app is built and whose listing is not public: «Próximamente en Google
+     Play» until Google verifies the account and the app passes review, and «Próximamente en el App Store» only
+     until the approved listing resolves.
+
+   An unbuilt feature is still omitted, as ADR-117 says. A new use of the label needs an amendment to this ADR.
+
+3. **A «Pronto» plan stays honest.** It shows its name, its price and what it includes, carries the «Pronto» tag
+   and cannot be bought. It has one action. On the landing, «Empieza gratis», which opens signup with that plan
+   remembered. In the portal and the onboarding, «Avísame cuando abra», which records the interest through the path
+   that already exists (`SolicitarPruebaUseCase` → `recordTrialIntent`) and confirms in a sentence. No Checkout, no
+   card, no date promised.
+4. **Charging is closed unless it is opened.** One server-side switch, `BILLING_OPEN=1`, opens it; any other value,
+   or none, is closed. `BILLING_BETA_NO_CHARGE` is removed. Closed is the state that needs no configuration, so a
+   forgotten variable can only produce a «Pronto» card, never a payment button that fails. The billing actions
+   refuse while closed, whatever the screen shows. The landing is static and reads one constant in
+   `landing/planes.js`.
+5. **Each store link lives in one place** (`landing/tiendas.js`). A store with no link renders its «Próximamente
+   en …» badge; a store with a link renders its button. Turning a badge on is one line and a deploy.
+6. **Every label has its exit.** X-13 removes «Pronto» from the plans when O-36 closes and billing goes live; the
+   store badges turn into buttons as each listing resolves (X-05, L-05). The boards for these states are drawn and
+   approved before the screens are coded: ADR-117's workflow stands.
+
+**Alternatives considered**
+
+- _Hide the paid plans until charging opens._ Fully inside ADR-117. Rejected by the owner: the prices are part of
+  what marketing shows, and a free plan with no visible next step reads as a product with no business behind it.
+- _Show the paid plans with no label._ No promise word, but a visitor reads a price and a button as something to
+  buy today, and finds out at the last step.
+- _Keep `BILLING_BETA_NO_CHARGE`, open by default._ The launch state would depend on a variable being set in a
+  console, and its failure is a payment button that errors in front of a customer.
+- _Derive «closed» from Stripe's keys being absent._ It needs no switch, but the browser tests run the selling
+  screens without keys, and a test-mode key left in production would open a test Checkout to the public.
+- _Give every new business a paid plan free until charging opens._ It would let marketing show the whole product.
+  Not decided here: it changes what the free plan means and who is downgraded on opening day. `comp_plan` (N-06)
+  already lets staff do it for one business, with a reason and an expiry.
+
+**Consequences**
+
+- **ADR-117** keeps its rule and gains this exception; CLAUDE.md §7 and `docs/design/el-mostrador.md` §8 say so.
+  `ProximamenteState` stays retired debt (P-46): this ADR does not bring it back. The plan label is a tag on a
+  card, not a screen state.
+- **The plan cards list things that are not built** (parts of Don Cuentas, «Multi-sucursal»). Under a «Pronto»
+  plan nobody pays for them yet, but the landing advertises them from the first day of marketing. The open row
+  «Afirmaciones publicitarias en el landing demostrables» (LFPC art. 32) is now due before the campaign, not before
+  charging.
+- **A free business has no way up while charging is closed:** 50 active products, one linked device and 300
+  movements a month. Movements are never blocked (ADR-065); products are. The usage e-mails stop saying «puedes
+  cambiar de plan cuando quieras» while closed, and the console's `comp_plan` is the release valve for a business
+  that outgrows the free plan before opening day.
+- **What blocks the launch changes.** O-12, O-36 and «set the Términos URL in Stripe's Dashboard» block X-13, not
+  production. Privacy, the legal texts, backups, DNS and the stores block the free launch exactly as before.
+- **Opening day (X-13) is a release of its own:** live Stripe keys behind their own review (`stripeClient()`
+  refuses them today), `BILLING_OPEN=1`, the constant in `planes.js`, an e-mail to everyone who asked to be told,
+  and the «Pronto» labels deleted in the same change.
+- **Migration.** Nothing reads `BILLING_BETA_NO_CHARGE` after this change. A production that had it set behaves the
+  same with it ignored, because closed is the default. The browser tests' servers set `BILLING_OPEN=1` to keep
+  exercising the selling screens, and the closed state gets a spec of its own.

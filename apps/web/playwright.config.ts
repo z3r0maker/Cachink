@@ -7,9 +7,9 @@ import { portalServerEnv } from '@xangarro/testing/tenant';
 import { OWNER_STORAGE } from './e2e/auth-state';
 import { BASE_URL, E2E_PORT } from './e2e/base-url';
 import { billingDatabaseUrl, superDatabaseUrl } from './e2e/db-url';
-import { DIAS_LIMITE } from './e2e/dias-limite';
 import { INGEST_SERVER, withIngest } from './e2e/ingest';
 import { e2ePhase, projectsForPhase } from './e2e/phases';
+import { SERVIDORES_EXTRA, conCobro } from './e2e/servidores';
 import { SERIAL_TAG } from './e2e/shared-tenant';
 import { E2E_TOTP_KEY } from './e2e/totp-key';
 import type { OpcionesWebkit } from './e2e/webkit-profile';
@@ -50,7 +50,7 @@ function databaseUrl(): string {
 
 /** Files that belong to a project of their own, never to a viewport. */
 const OTHER_PROJECTS =
-  /sync\.spec\.ts|operador-.*\.spec\.ts|devices\.spec\.ts|ancho-telefono\.spec\.ts|fechas-limite\.spec\.ts/;
+  /sync\.spec\.ts|operador-.*\.spec\.ts|devices\.spec\.ts|ancho-telefono\.spec\.ts|fechas-limite\.spec\.ts|planes-pronto\.spec\.ts/;
 
 /**
  * The route sweep the phone and WebKit projects run (J1-21, J1-22): every
@@ -81,10 +81,10 @@ const SAFARI = {
 /** The phase this run is limited to (e2e/phases.ts, ADR-144); unset is all. */
 const PHASE = e2ePhase();
 
-/** The parallel phase's projects: the viewports and the edge days. */
+/** The parallel phase's projects: the viewports and the extra servers' (edge days, closed portal). */
 const PARALLEL_PHASE: ReadonlySet<string> = new Set([
   ...VIEWPORTS,
-  ...DIAS_LIMITE.map((dia) => dia.project),
+  ...SERVIDORES_EXTRA.map((s) => s.project),
 ]);
 
 /**
@@ -118,6 +118,7 @@ function serverCommand(): string {
  * What every server is started with. Redundant with env inheritance, and kept
  * anyway: it is the only place a reader learns the server is database-backed.
  * `today` is the one thing the edge-day servers change (e2e/dias-limite.ts).
+ * Whether charging is open is set on top of this, per server (`conCobro`).
  */
 function serverEnv(today: string): Record<string, string> {
   // Inbox items leave on their real wire, to the console's stand-in
@@ -164,17 +165,18 @@ const config = defineConfig<OpcionesWebkit>({
       url: BASE_URL,
       reuseExistingServer: !process.env.CI,
       timeout: process.env.CI ? 60_000 : 240_000,
-      env: serverEnv(SEED_TODAY),
+      env: conCobro('abierto', serverEnv(SEED_TODAY)),
     },
-    // The edge days (J7-22): the same build, another port, another today.
-    // Started after the first, which is the one that builds; `next start` alone
-    // is a couple of seconds and a few hundred MB.
-    ...DIAS_LIMITE.map((dia) => ({
-      command: `pnpm exec next start -p ${dia.port}`,
-      url: `http://localhost:${dia.port}`,
+    // The edge days (J7-22) and the closed portal (ADR-165): the same build,
+    // another port, another today or charging closed. Started after the first,
+    // which is the one that builds; `next start` alone is a couple of seconds
+    // and a few hundred MB.
+    ...SERVIDORES_EXTRA.map((s) => ({
+      command: `pnpm exec next start -p ${s.port}`,
+      url: `http://localhost:${s.port}`,
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
-      env: serverEnv(dia.hoy),
+      env: conCobro(s.cobro, serverEnv(s.hoy ?? SEED_TODAY)),
     })),
   ],
   use: {
@@ -248,15 +250,16 @@ const config = defineConfig<OpcionesWebkit>({
       grepInvert: new RegExp(SERIAL_TAG),
       use: { ...SAFARI },
     },
-    // The edge days (J7-22): each its own server (`webServer` above) and its
-    // own minted tenant, so they run beside everything and wait for nothing.
-    ...DIAS_LIMITE.map((dia) => ({
-      name: dia.project,
-      testMatch: /fechas-limite\.spec\.ts/,
+    // The edge days (J7-22) and the closed portal (ADR-165): each its own
+    // server (`webServer` above), its one spec and its own minted tenants, so
+    // they run beside everything and wait for nothing.
+    ...SERVIDORES_EXTRA.map((s) => ({
+      name: s.project,
+      testMatch: s.spec,
       use: {
         ...DESKTOP,
         storageState: { cookies: [], origins: [] },
-        baseURL: `http://localhost:${dia.port}`,
+        baseURL: `http://localhost:${s.port}`,
       },
     })),
     // One step, between the two phases: it takes the write lock off the seeded

@@ -6,8 +6,11 @@
  * `sources` are the paths (relative to apps/landing) whose last commit dates
  * the page's `<lastmod>`; `type` picks the Open Graph object type. A route
  * with `index: false` is written but kept out of the sitemap and marked
- * noindex; `outFile` names the file when it is not index.html.
+ * noindex; `outFile` names the file when it is not index.html. `absent` lists
+ * text a page must not publish.
  */
+import { COBRO_ABIERTO } from '../landing/planes.js';
+
 export const ROUTES = [
   {
     path: '/',
@@ -16,6 +19,8 @@ export const ROUTES = [
     description:
       'Sistema de caja y control financiero para negocios pequeños en México: punto de venta, estados financieros NIF y Don Cuentas, tu asesor con IA.',
     smoke: 'El mostrador cobra',
+    // ADR-165: while charging is closed the page offers no paid plan to choose.
+    absent: COBRO_ABIERTO ? [] : ['Elegir este plan', 'Recomendado'],
     type: 'website',
     changefreq: 'weekly',
     priority: '1.0',

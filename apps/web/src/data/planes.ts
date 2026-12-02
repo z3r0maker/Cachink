@@ -93,7 +93,6 @@ export const PLAN_CARDS: readonly PlanCard[] = [
       on('Dueño + 5 empleados (5 dispositivos)'),
       on('Hasta 30 000 transacciones al mes'),
       on('Catálogo de hasta 5 000 productos'),
-      on('Multi-sucursal'),
       on('Reportes avanzados y comparativos'),
       on('Exportación a PDF y Excel'),
       on('Soporte prioritario por WhatsApp'),

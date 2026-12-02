@@ -14,6 +14,14 @@ export const SIGNUP_BASE = 'https://app.xangarro.mx/signup';
 /** The portal's front door, for those who already have an account. */
 export const LOGIN_URL = 'https://app.xangarro.mx/login';
 
+/**
+ * ADR-165: charging is closed until X-13. While it is, the paid plans stay on
+ * the page with their prices, carry «Pronto», and their button starts the free
+ * plan (signup remembers which one they wanted). Opening day flips this one
+ * constant, in the change that sets the portal's `BILLING_OPEN=1`.
+ */
+export const COBRO_ABIERTO = false;
+
 /** Signup URL for a plan; utm_* params are appended client-side (App.jsx). */
 export const signupUrl = (plan) => `${SIGNUP_BASE}?plan=${plan}`;
 
@@ -73,7 +81,6 @@ export const PLANES = [
       'Dueño + 5 empleados (5 dispositivos vinculados)',
       'Reportes avanzados y PDF para tu contador',
       'Soporte prioritario',
-      'Multi-sucursal (próximamente)',
     ],
     donCuentas: {
       title: 'Don Cuentas completo',
@@ -85,11 +92,20 @@ export const PLANES = [
 
 export const PLAN_BY_ID = Object.fromEntries(PLANES.map((p) => [p.id, p]));
 
+/** A plan that is shown, with its price, but cannot be bought yet. */
+export const esPronto = (plan) => plan.mensual > 0 && !COBRO_ABIERTO;
+
+/** What a plan's button says: a «Pronto» plan starts the free one. */
+export const ctaDe = (plan) => (esPronto(plan) ? 'Empieza gratis' : plan.cta);
+
 /** IVA-inclusive total for a plan on an interval ('mensual' | 'anual'). */
 export const totalConIva = (plan, interval = 'mensual') =>
   Math.round(PLAN_BY_ID[plan][interval] * (1 + IVA) * 100) / 100;
 
 export const PAGO_LINEA = 'Tarjeta de crédito o débito · Transferencia SPEI en plan anual';
+
+/** The end of the pricing footnote: how it is paid, once it can be. */
+export const notaPago = COBRO_ABIERTO ? PAGO_LINEA : 'Los planes de pago abren pronto.';
 
 export const ANUAL_NOTA = 'El plan anual son 10 meses al precio de 12: 2 meses gratis.';
 

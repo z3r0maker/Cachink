@@ -140,7 +140,31 @@
 
 ### X-10 Compuerta del checklist de lanzamiento [critica] [bloq]
 
+> **Amended 2026-12-01 by ADR-165:** the first launch is the free plan alone. «Stripe live keys» leaves this gate and becomes a step of X-13; every other line stands.
+
 - [ ] Status · **Blocked by:** X-01, X-02, X-03, X-04, X-05
       **Remaining (2026-11-20, verificado contra el repo):** de sus siete renglones, seis son acciones del dueño en consolas ajenas (IMPI, DMARC, Sentry, PITR, llaves vivas de Stripe, la guardia de la primera semana) y el único entregable del repo es `docs/launch-checklist.md`, que está peor que viejo. Es el único documento vivo fuera de `archive/` y `docs/archive/` que todavía dice `cachink.mx` (en minúsculas, por eso un `grep Cachink` no lo ve): su paso 2 manda a **comprar `cachink.mx`** y a desplegar `docs/landing/index.html`, un prototipo de 141 líneas que sigue en el disco, cuando el dominio ya está vivo y el landing es `apps/landing/` desde el ADR-084. Su paso 8 apunta a `docs/beta/invitees.csv`, que no existe, y describe «5–10 emprendedoras» por TestFlight donde N-30 pide 10–20 negocios con criterios de salida. Su paso 11 etiqueta `v0.1.0` «MVP iOS public beta» cuando la app va en 1.0.0 (2), compilada y subida el 2026-11-18. Su paso 5 llama a Sentry «optional» mientras los pasos de **esta misma tarea** lo exigen en app y portal. Y toda la mitad «Deferred» apunta a pilas retiradas: el escritorio en Tauri (archivado, F-02) y PowerSync, cuyo `PRODUCTION_POWERSYNC_URL` no aparece en ningún otro archivo del repo. `docs/beta/testflight-setup.md` arrastra el mismo dominio viejo. El comentario de `scripts/plan-board.ts` que llama a este archivo «pre-rebrand and stale» tiene razón, y lo que escribí el 2026-11-19 dudándolo estaba mal.
 - **Steps:** IMPI trademark result recorded; domain live; DMARC passing; Sentry receiving from app + portal; backups: Supabase PITR enabled on prod; Stripe live keys; `docs/launch-checklist.md` rewritten for Xangarro; on-call: who watches Sync health + Stripe failures the first week.
 - **Acceptance:** every line checked by a human.
+
+### X-12 Lanzamiento con el plan gratis: planes de pago y tiendas como «Pronto» (ADR-165) [alta] [bloq]
+
+- [~] Status · **Blocked by:** — · **Blocks:** X-13
+  **Remaining (2026-12-01):** el dueño aprobó los cinco tableros de la página «pronto» ese día y los siete pasos están programados y probados en la rama `feat/free-tier-launch`: el interruptor (`BILLING_OPEN`, cerrado por omisión), «Plan y pagos», «Tu plan ideal», el landing (precios, tiendas, preguntas, datos estructurados y `llms`), el correo de uso y la spec `planes-pronto.spec.ts` contra un servidor cerrado. Falta revisar la rama, fusionarla y desplegar el portal y el landing; y, del lado del dueño, llenar la liga de App Store en `landing/tiendas.js` el día que la ficha resuelva.
+- **Context:** cobrar depende de O-36 (internet de la empresa → e.firma → banco → Stripe) y el dueño no quiere que el marketing espere. Xangarrito es el único plan que se puede tener; Xangarro y Xangarrote siguen a la vista con la etiqueta «Pronto». Google Play no ha verificado la cuenta (pide un teléfono Android) y la ficha de App Store, aprobada, todavía no resuelve.
+- **Steps:**
+  1. **Tableros** (canvas El Mostrador, página `pronto`): precios del landing, tiendas del landing, «Plan y pagos» del portal, «Tu plan ideal» del onboarding y el correo de uso. El dueño los aprueba antes de programar (ADR-117).
+  2. **El interruptor.** `cobroAbierto()` lee `BILLING_OPEN=1` y sustituye a `betaNoCharge()`; cerrado es el valor por omisión. `iniciarPrueba` y `pagarAnualPorSpei` se niegan mientras esté cerrado. `BILLING_BETA_NO_CHARGE` sale de `.env.example` y de `tools/synth/ENV.md`.
+  3. **Portal, «Plan y pagos».** Un plan de pago que no es el actual lleva la etiqueta «Pronto» y un botón, «Avísame cuando abra», que guarda el interés (`recordTrialIntent`) y lo confirma en una frase. Sin Checkout ni SPEI. El periodo mensual/anual y los precios siguen visibles.
+  4. **Onboarding, «Tu plan ideal».** El plan de pago recomendado lleva «Pronto»; «Avísame cuando abra» sustituye a «Contratar este plan» y «Empezar gratis» es el botón principal. Las frases de la beta desaparecen.
+  5. **Landing.** Una constante en `landing/planes.js` decide; las tarjetas de pago llevan «Pronto» y «Empieza gratis» (el signup recuerda el plan). Las preguntas frecuentes, los datos estructurados (una oferta de pago no dice `InStock`) y los textos de `llms` dicen lo mismo. `landing/tiendas.js` guarda la liga de cada tienda: sin liga, «Próximamente en …»; con liga, botón.
+  6. **Correo de uso (N-03).** Mientras esté cerrado no dice «puedes cambiar de plan cuando quieras».
+  7. **Pruebas.** Unitarias del interruptor y de las acciones; una spec de Playwright con su propio inquilino (`mintTenant`) contra un servidor cerrado: las dos etiquetas, ningún botón de pago, y «Avísame cuando abra» deja su renglón. El prerender del landing comprueba que ninguna liga de tienda vacía llega al HTML.
+- **Acceptance:** sin ninguna variable puesta, ninguna pantalla ofrece una forma de pagar; los dos planes de pago dicen «Pronto» en los tres lugares; «Avísame cuando abra» deja un renglón que la consola puede contar; y el landing no enlaza a ninguna ficha de tienda que no resuelva.
+
+### X-13 Abrir los planes de pago y quitar «Pronto» (ADR-165) [alta]
+
+- [ ] Status · **Trigger:** O-36 cerrado (Stripe ligado a la cuenta de banco) y O-12 verificado. · **Blocked by:** X-12, O-36, O-12
+- **Context:** el día que se puede cobrar es un lanzamiento por sí mismo. Hoy `stripeClient()` rechaza una llave viva a propósito: pasar a vivo lleva su propia revisión.
+- **Steps:** llaves vivas de Stripe con su revisión; la URL de Términos en el Dashboard de Stripe, en prueba y en vivo (`production-readiness.md` §4); `BILLING_OPEN=1` en `xangarro-web`; la constante de `landing/planes.js`; correo a quienes pidieron aviso; las etiquetas «Pronto» y «Avísame cuando abra» se borran en el mismo cambio, con sus pruebas; el ADR-165 anota la fecha.
+- **Acceptance:** un negocio en Xangarrito contrata Xangarro de punta a punta en producción, y `grep -ri pronto` sobre las pantallas de planes no encuentra nada.

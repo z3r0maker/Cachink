@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { beforeEach, describe, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, it, vi } from 'vitest';
 import { PLAN_IDS } from '@xangarro/domain';
 
 import { skipKeys } from '../../src/onboarding/wizard-steps';
@@ -144,14 +144,19 @@ describe('seguirGratis and aplicarCambios', () => {
 describe('probarGratis', () => {
   // P-36.3: the paid tap applies the free-plan configuration first; an earlier
   // group may have left the mock rejecting, so it answers here.
-  beforeEach(() => aplicar.mockResolvedValue(undefined));
+  beforeEach(() => {
+    aplicar.mockResolvedValue(undefined);
+    // Open is the state the Checkout tests need; ADR-165's default is closed.
+    vi.stubEnv('BILLING_OPEN', '1');
+  });
+  afterEach(() => vi.unstubAllEnvs());
 
   it('records the intent, sends the owner to Checkout, and counts the purchase region', async () => {
     getBusiness.mockResolvedValue({ nombre: 'Taquería Don Pedro' });
     trialCheckoutFor.mockReturnValue('checkout-port');
     solicitar.mockResolvedValue({ status: 'redirect', url: 'https://checkout.stripe.com/c/1' });
     const r = await actions.probarGratis('xangarro' as never, 'month');
-    assert.deepEqual(r, { ok: true, redirect: 'https://checkout.stripe.com/c/1', beta: false });
+    assert.deepEqual(r, { ok: true, redirect: 'https://checkout.stripe.com/c/1', cerrado: false });
     // P-36.3: the free-plan configuration is applied before Checkout, on this path too.
     assert.equal(aplicar.mock.calls.length, 1);
     assert.equal((aplicar.mock.calls[0]?.[0] as { plan: string }).plan, PLAN_IDS[0]);
@@ -174,21 +179,21 @@ describe('probarGratis', () => {
     assert.deepEqual(await actions.probarGratis('xangarro' as never, 'year'), {
       ok: true,
       redirect: null,
-      beta: false,
+      cerrado: false,
     });
     assert.equal((trialCheckoutFor.mock.calls[0]?.[0] as { name: string }).name, 'Mi negocio');
     assert.equal(recordGeo.mock.calls.length, 0);
   });
 
-  it('during the beta (D-1) nothing is charged: configured, intent kept, Checkout never built', async () => {
-    vi.stubEnv('BILLING_BETA_NO_CHARGE', '1');
+  it('with charging closed (ADR-165, the default) nothing is charged: configured, intent kept, Checkout never built', async () => {
+    vi.stubEnv('BILLING_OPEN', undefined);
     try {
       getBusiness.mockResolvedValue({ nombre: 'Taquería Don Pedro' });
       solicitar.mockResolvedValue({ status: 'unavailable' });
       assert.deepEqual(await actions.probarGratis('xangarro' as never, 'month'), {
         ok: true,
         redirect: null,
-        beta: true,
+        cerrado: true,
       });
       assert.equal(aplicar.mock.calls.length, 1);
       assert.equal(trialCheckoutFor.mock.calls.length, 0);

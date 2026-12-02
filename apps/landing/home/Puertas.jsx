@@ -1,5 +1,8 @@
 import { Don } from './Don.jsx';
 import { Icon } from './icons.jsx';
+import { TIENDAS, etiquetaApp } from '../landing/tiendas.js';
+
+const APP = etiquetaApp();
 
 const PUERTAS = [
   {
@@ -25,13 +28,33 @@ const PUERTAS = [
   {
     icon: 'phone',
     tile: 'var(--blue-soft)',
-    tag: 'Próximamente',
-    tagBg: 'var(--warning-soft)',
+    tag: APP,
+    tagBg: APP === 'Próximamente' ? 'var(--warning-soft)' : 'var(--green-soft)',
     title: 'La app del equipo',
     body: 'Para cobrar en la calle, en el puesto o en el piso de venta. Escanea códigos, registra entradas y mermas, y manda todo al portal cuando hay señal.',
-    chips: ['iOS y Android', 'Escáner', 'Entradas y mermas'],
+    chips: ['Escáner', 'Entradas y mermas'],
+    tiendas: TIENDAS,
   },
 ];
+
+/** A public listing is a button to it; one that is not says so and links nowhere (ADR-165). */
+function Tiendas({ tiendas }) {
+  return (
+    <div className="puerta-tiendas">
+      {tiendas.map((t) =>
+        t.url === null ? (
+          <span key={t.id} className="tienda-pronto">
+            {t.aviso}
+          </span>
+        ) : (
+          <a key={t.id} className="xbtn xbtn-dark" href={t.url} rel="noopener">
+            {t.boton}
+          </a>
+        ),
+      )}
+    </div>
+  );
+}
 
 function Puerta({ p }) {
   return (
@@ -57,6 +80,7 @@ function Puerta({ p }) {
           </span>
         ))}
       </div>
+      {p.tiendas ? <Tiendas tiendas={p.tiendas} /> : null}
       {p.foot ? <div className="puerta-foot">{p.foot}</div> : null}
     </div>
   );

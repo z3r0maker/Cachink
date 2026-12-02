@@ -10,6 +10,7 @@ import {
 import { billingCustomerOf } from '@xangarro/data-pg';
 import { renderUsageThresholdEmail } from '@xangarro/email';
 
+import { cobroAbierto } from '../billing/apertura';
 import { billingDb, stripeClient } from '../billing/config';
 import { reportError } from '../observability/report';
 import { ownersViaBilling, stripeRecipients } from './recipients';
@@ -57,6 +58,7 @@ export async function notifyUsageThreshold(
         limit: n.limit,
         plansUrl,
         name: to.name,
+        cobroAbierto: cobroAbierto(),
       }),
   });
   const outcome = await useCase.execute(notice);

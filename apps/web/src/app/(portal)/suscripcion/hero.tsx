@@ -43,7 +43,7 @@ function Acciones({ data }: { readonly data: SuscripcionData }) {
   return (
     <div className={r.heroAcciones}>
       <a href="#planes" className={`${btn.secundario} ${r.heroBoton}`}>
-        Cambiar plan
+        {data.cobroAbierto ? 'Cambiar plan' : 'Ver planes'}
       </a>
       {data.estado === null ? null : (
         <span className={r.heroBoton}>

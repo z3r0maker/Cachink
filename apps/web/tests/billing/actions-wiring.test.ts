@@ -30,10 +30,10 @@ vi.mock('@xangarro/data-pg', () => ({
   getBusiness: (...a: unknown[]) => getBusiness(...a),
   subscriptionsOfBusiness: vi.fn(async () => []),
 }));
-const { betaNoCharge } = vi.hoisted(() => ({ betaNoCharge: vi.fn(() => false) }));
-vi.mock('../../src/server/billing/beta', () => ({
-  BETA_NO_CHARGE_MESSAGE: 'Durante la beta no cobramos.',
-  betaNoCharge,
+const { cobroAbierto } = vi.hoisted(() => ({ cobroAbierto: vi.fn(() => true) }));
+vi.mock('../../src/server/billing/apertura', () => ({
+  COBRO_CERRADO_MESSAGE: 'Los planes de pago abren pronto.',
+  cobroAbierto,
 }));
 vi.mock('../../src/server/billing/live', () => ({
   liveBillingUseCases: () => ({ trial, spei, portal }),
@@ -63,7 +63,7 @@ const OWNER = { business_id: 'biz-1', email: 'dueno@negocio.mx' };
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.mocked(betaNoCharge).mockReturnValue(false);
+  vi.mocked(cobroAbierto).mockReturnValue(true);
   requireMember.mockResolvedValue(OWNER);
   requireStepUp.mockResolvedValue(undefined);
   withTenant.mockImplementation(async (_b: string, fn: (tx: unknown) => unknown) => fn({}));
@@ -85,10 +85,10 @@ describe('iniciarPrueba', () => {
     assert.deepEqual(recordGeo.mock.calls, [['compra']]);
   });
 
-  it('the beta flag closes the paid door with its own sentence', async () => {
-    vi.mocked(betaNoCharge).mockReturnValue(true);
+  it('closed charging shuts the paid door with its own sentence', async () => {
+    vi.mocked(cobroAbierto).mockReturnValue(false);
     const r = await iniciarPrueba('xangarro', 'monthly');
-    assert.deepEqual(r, { ok: false, message: 'Durante la beta no cobramos.' });
+    assert.deepEqual(r, { ok: false, message: 'Los planes de pago abren pronto.' });
     assert.equal(trial.execute.mock.calls.length, 0);
   });
 
@@ -133,11 +133,11 @@ describe('pagarAnualPorSpei', () => {
     assert.deepEqual(recordGeo.mock.calls, [['compra']]);
   });
 
-  it('the beta flag closes it too', async () => {
-    vi.mocked(betaNoCharge).mockReturnValue(true);
+  it('closed charging shuts it too', async () => {
+    vi.mocked(cobroAbierto).mockReturnValue(false);
     assert.deepEqual(await pagarAnualPorSpei('xangarro'), {
       ok: false,
-      message: 'Durante la beta no cobramos.',
+      message: 'Los planes de pago abren pronto.',
     });
   });
 });

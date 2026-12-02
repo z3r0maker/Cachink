@@ -3,6 +3,7 @@ import { FAQ_ITEMS } from '../../landing/copy.jsx';
 import { SOCIAL_PROFILES } from '../../landing/social.js';
 import { AUTHORS } from '../../landing/authors.js';
 import { EMPRESA } from '../../landing/empresa.js';
+import { resumenApps } from '../../landing/tiendas.js';
 import { PLANES_NOTAS, planesDetalle } from './planes-text.js';
 
 const faqText = () => FAQ_ITEMS.map(({ q, a }) => `**${q}**\n${a}`).join('\n\n');
@@ -12,7 +13,7 @@ const cabecera = (siteUrl) => `# Xangarro: especificación completa del producto
 
 > Plataforma de gestión de caja para pequeños negocios mexicanos.
 > Sitio web: ${siteUrl} · Crear cuenta: https://app.xangarro.mx/signup
-> Idioma: Español (México) · Portal web y caja en el navegador hoy; apps iOS y Android próximamente`;
+> Idioma: Español (México) · Portal web y caja en el navegador hoy; ${resumenApps()}`;
 
 const descripcion = `## Descripción
 
@@ -96,7 +97,7 @@ ${PLANES_NOTAS.map((n) => `- ${n}`).join('\n')}`;
 
 const especificaciones = (siteUrl) => `## Especificaciones técnicas
 
-- **Plataformas**: portal web y caja en cualquier navegador; apps para iOS y Android próximamente
+- **Plataformas**: portal web y caja en cualquier navegador; ${resumenApps()}
 - **Modo offline**: los dispositivos del equipo capturan sin conexión y sincronizan automáticamente al recuperarla
 - **Seguridad**: cifrado en tránsito y en reposo
 - **Idioma**: Español (México), sin traducciones al inglés en la interfaz

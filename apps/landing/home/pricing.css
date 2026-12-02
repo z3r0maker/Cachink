@@ -13,6 +13,9 @@
 .pc h3 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--black); }
 .pc-black h3 { color: var(--white); }
 .pc-rec { background: var(--black); color: var(--white); }
+.pc-pronto { background: var(--white); color: var(--black); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.pc-aviso { margin: -8px 0 0; font-size: 13px; font-weight: 700; color: var(--gray-600); }
+.pc-yellow .pc-aviso { color: var(--ink); } .pc-black .pc-aviso { color: var(--gray-200); }
 .pc-tag { margin: 0; font-size: 15px; font-weight: 600; color: var(--gray-600); }
 .pc-yellow .pc-tag { color: var(--ink); } .pc-black .pc-tag { color: var(--gray-200); }
 .pc-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }

@@ -65,12 +65,70 @@ describe('usage threshold (N-03)', () => {
       limit: 1_500,
       plansUrl: SUSCRIPCION,
       name: 'Tacos Don Pepe',
+      cobroAbierto: true,
     });
     assert.match(e.subject, /creciendo/);
     assert.doesNotMatch(e.text, /bloque|suspend|multa|penal/i);
     assert.match(e.text, /IVA/);
     assert.match(e.text, /Xangarrote: \$399 \+ IVA/);
     expect(e).toMatchSnapshot();
+  });
+
+  /** ADR-165: while charging is closed there is no plan to change to. */
+  const cerrado = (over: { threshold: 80 | 100; metric: 'transactions' | 'activeProducts' }) =>
+    renderUsageThresholdEmail({
+      ...over,
+      used: over.threshold === 80 ? 240 : 300,
+      limit: 300,
+      plansUrl: SUSCRIPCION,
+      name: 'Tacos Don Pepe',
+      cobroAbierto: false,
+    });
+
+  it.each([80, 100] as const)(
+    'at %i percent, closed: the bigger plans open soon and there is nothing to change to',
+    async (threshold) => {
+      const e = await cerrado({ threshold, metric: 'transactions' });
+      assert.match(e.text, /Los planes con más espacio abren pronto/);
+      assert.doesNotMatch(e.text, /cambiar de plan cuando quieras/);
+      assert.doesNotMatch(e.text, /antes de pagar/);
+      // The prices stay: the plans are visible, only not for sale.
+      assert.match(e.text, /Xangarro: \$199 \+ IVA/);
+      assert.ok(e.text.includes(SUSCRIPCION), 'the plans page is where «Avísame» lives');
+      // Movements are never blocked, so nobody is asked to write in.
+      assert.doesNotMatch(e.text, /Ya no te caben tus productos/);
+      assert.doesNotMatch(e.text, /bloque|suspend|multa|penal|beta/i);
+      expect(e).toMatchSnapshot();
+    },
+  );
+
+  it('at the product cap, closed, the owner is asked to reply: it is the one limit that stops them', async () => {
+    const e = await cerrado({ threshold: 100, metric: 'activeProducts' });
+    assert.match(e.text, /300 de 300 productos activos/);
+    assert.match(
+      e.text,
+      /¿Ya no te caben tus productos\? Responde a este correo y lo vemos contigo/,
+    );
+    expect(e).toMatchSnapshot();
+  });
+
+  it('at 80 % of products, closed, nobody is asked to write in yet', async () => {
+    const e = await cerrado({ threshold: 80, metric: 'activeProducts' });
+    assert.doesNotMatch(e.text, /Ya no te caben tus productos/);
+  });
+
+  it('open, the product cap offers the plan change and no reply', async () => {
+    const e = await renderUsageThresholdEmail({
+      threshold: 100,
+      metric: 'activeProducts',
+      used: 50,
+      limit: 50,
+      plansUrl: SUSCRIPCION,
+      name: null,
+      cobroAbierto: true,
+    });
+    assert.match(e.text, /puedes cambiar de plan cuando quieras/);
+    assert.doesNotMatch(e.text, /Ya no te caben tus productos|abren pronto/);
   });
 });
 
