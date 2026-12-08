@@ -2,6 +2,7 @@ import { HeroArt } from './HeroArt.jsx';
 import { Icon } from './icons.jsx';
 import { useInView } from './use-in-view.js';
 import { signupUrl } from '../landing/planes.js';
+import { DEFINICION } from '../landing/empresa.js';
 
 const CHECKS = ['Gratis para siempre', 'Sin tarjeta', 'En español y en pesos'];
 
@@ -21,9 +22,8 @@ export function Hero() {
             <span className="hero-hl">Tú ves todo.</span>
           </h1>
           <p className="xlead hero-sub">
-            Xangarro es el punto de venta y control financiero para negocios pequeños en México. Tu
-            equipo cobra en la caja, desde la computadora, la tablet o el teléfono, y tú ves todo al
-            momento, hasta tus estados financieros NIF.{' '}
+            {DEFINICION} Tu equipo cobra en la caja, desde la computadora, la tablet o el teléfono,
+            y tú ves todo al momento, hasta tus estados financieros NIF.{' '}
             <strong>Y Don Cuentas te lo platica en cristiano.</strong>
           </p>
           <div className="hero-ctas">

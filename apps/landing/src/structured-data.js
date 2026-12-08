@@ -6,7 +6,7 @@
  *   1b. WebSite           — the site, for sitelinks
  *   2. SoftwareApplication — the product + Offer nodes
  *   3. Service            — cash management service for Mexican SMBs
- *   4. FAQPage            — 15 questions imported from landing/copy.jsx
+ *   4. FAQPage            — every question in landing/copy.jsx
  *                           (single source of truth shared with visible accordion)
  *
  * Rendered server-side via dangerouslySetInnerHTML in AppSSR.jsx,
@@ -21,7 +21,7 @@ import { PLANES, esPronto, signupUrl } from '../landing/planes.js';
 import { SOCIAL_PROFILES } from '../landing/social.js';
 // The founders — Person nodes, the Organization's founders and every guide's authors
 import { AUTHORS } from '../landing/authors.js';
-import { EMPRESA } from '../landing/empresa.js';
+import { DEFINICION, EMPRESA, NOMBRE_ORIGEN } from '../landing/empresa.js';
 
 const SITE_URL =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) || 'https://xangarro.mx';
@@ -41,6 +41,8 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: 'Xangarro',
+  // The wordmark spells it with the bang; the plan names are the app's Offers below.
+  alternateName: 'Xangarro!',
   url: SITE_URL,
   logo: {
     '@type': 'ImageObject',
@@ -48,8 +50,9 @@ const organization = {
     width: 180,
     height: 180,
   },
-  description:
-    'Xangarro es la plataforma mexicana para llevar la caja de tu negocio. Registra ventas y egresos en segundos, ve cómo va tu negocio en pesos, y comparte estados financieros con tu contador. Hecho en México para emprendedores mexicanos.',
+  description: `${DEFINICION} Registra ventas y egresos en segundos, ve cómo va tu negocio en pesos y comparte estados financieros con tu contador.`,
+  // Not the content agency at xangarro.com, nor the Catalan word.
+  disambiguatingDescription: `Software mexicano de punto de venta para negocios pequeños. ${NOMBRE_ORIGEN}`,
   legalName: EMPRESA.razonSocial,
   taxID: EMPRESA.rfc,
   address: {
@@ -77,16 +80,30 @@ const organization = {
   founder: AUTHORS.map((a) => ({ '@id': personId(a) })),
 };
 
+/** What the product does, in the words people search with; every item is on the page. */
+const FEATURE_LIST = [
+  'Punto de venta en la computadora, la tablet o el teléfono',
+  'Cobro sin internet que se sincroniza al volver la señal',
+  'Efectivo, tarjeta, transferencia (SPEI) y fiado',
+  'Corte de caja por turno',
+  'Productos e inventario con importación desde Excel',
+  'Fiado y cobranza',
+  'Estados financieros NIF para tu contador',
+  'Don Cuentas, asesor con IA',
+  'Exportación de tus datos a Excel',
+];
+
 const softwareApplication = {
   '@type': 'SoftwareApplication',
   '@id': `${SITE_URL}/#app`,
   name: 'Xangarro',
   applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Punto de venta',
+  featureList: FEATURE_LIST,
   // What ships today; the phone apps join when they are in the stores.
   operatingSystem: 'Web',
   url: SITE_URL,
-  description:
-    'Plataforma de finanzas para pequeños negocios mexicanos: panaderías, cafeterías, tiendas de barrio y talleres. Registra ventas y egresos desde la web o la app, ve el estado de tu caja en tiempo real, y exporta estados financieros en formato NIF para tu contador.',
+  description: `${DEFINICION} Para tiendas de abarrotes, fondas, panaderías, cafeterías, papelerías y talleres: cobra desde la web, la tablet o el teléfono, ve tu caja en tiempo real y exporta estados financieros NIF para tu contador.`,
   inLanguage: 'es-MX',
   offers: PLANES.map((p) => ({
     '@type': 'Offer',
@@ -107,10 +124,9 @@ const softwareApplication = {
 const service = {
   '@type': 'Service',
   '@id': `${SITE_URL}/#service`,
-  name: 'Gestión de caja para pequeños negocios',
-  serviceType: 'Software de control de caja y finanzas para emprendedores',
-  description:
-    'Xangarro es un servicio de gestión de caja para pequeños negocios mexicanos. Permite registrar ventas y egresos en segundos, llevar el control financiero diario y generar estados financieros para contadores, sin necesidad de hojas de Excel ni conocimientos contables.',
+  name: 'Punto de venta y control de caja para pequeños negocios',
+  serviceType: 'Software de punto de venta y control de caja para emprendedores',
+  description: `${DEFINICION} Permite registrar ventas y egresos en segundos, llevar el control financiero diario y generar estados financieros para contadores, sin necesidad de hojas de Excel ni conocimientos contables.`,
   provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: { '@type': 'Country', name: 'México' },
   availableChannel: {

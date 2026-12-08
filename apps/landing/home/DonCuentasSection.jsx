@@ -54,9 +54,9 @@ export function DonCuentasSection() {
           </div>
           <h2 className="xh2">Te echa aguas antes de que duela.</h2>
           <p className="xlead">
-            Don Cuentas revisa tus ventas, gastos e inventario todos los días y te habla claro, como
-            el compadre que sí sabe de números: qué subió, qué no se mueve, qué se ve raro. Sin
-            choro contable, y cada cifra sale de tus propios registros.
+            Don Cuentas, tu asesor con IA, revisa tus ventas, gastos e inventario todos los días y
+            te habla claro, como el compadre que sí sabe de números: qué subió, qué no se mueve, qué
+            se ve raro. Sin choro contable, y cada cifra sale de tus propios registros.
           </p>
           <ul className="dc-points">
             {POINTS.map((p) => (

@@ -5,7 +5,7 @@
  */
 import { AUTHORS } from '../../landing/authors.js';
 import { ARTICLES } from '../articles.js';
-import { EMPRESA } from '../../landing/empresa.js';
+import { DEFINICION, EMPRESA, NOMBRE_ORIGEN } from '../../landing/empresa.js';
 import { DonCuentas } from '../../home/icons.jsx';
 import { signupUrl } from '../../landing/planes.js';
 import { buildAboutSchema } from '../schema-pages.js';
@@ -85,6 +85,9 @@ export default function Acerca() {
       </h1>
 
       <h2 style={{ ...h2, marginTop: 8 }}>Por qué existe Xangarro</h2>
+      <p style={p}>
+        {DEFINICION} {NOMBRE_ORIGEN}
+      </p>
       <p style={p}>
         Xangarro nació en {EMPRESA.ciudad}, {EMPRESA.estado}, en {EMPRESA.fundacion}, con una idea
         sencilla: que cualquier negocio mexicano que apenas empieza pueda llevar sus finanzas sin

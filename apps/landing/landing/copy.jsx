@@ -25,7 +25,11 @@ const CFDI_BASE =
 export const FAQ_ITEMS = [
   {
     q: '¿Para quién es Xangarro?',
-    a: 'Xangarro es para dueños de pequeños negocios en México: panaderías, cafeterías, tiendas de barrio, talleres mecánicos, consultorios y cualquier negocio que maneje caja diaria. Si llevas el control de ventas en una libreta o en tu cabeza, Xangarro está hecho para ti.',
+    a: 'Xangarro es para emprendedores y dueños de pequeños negocios en México: tiendas de abarrotes, fondas, panaderías, cafeterías, papelerías, talleres, consultorios y cualquier negocio que maneje caja diaria. Si llevas el control de ventas en una libreta o en tu cabeza, Xangarro está hecho para ti.',
+  },
+  {
+    q: '¿Xangarro es un punto de venta?',
+    a: 'Sí. Xangarro es un punto de venta gratis para negocios pequeños: tu equipo registra cada venta en efectivo, tarjeta (con tu terminal de siempre), transferencia o fiado, desde la computadora, la tablet o el teléfono, aunque se vaya el internet. Además lleva tu inventario, el corte de caja por turno y tus estados financieros.',
   },
   {
     q: '¿Cómo funciona Xangarro?',
@@ -76,6 +80,10 @@ export const FAQ_ITEMS = [
   {
     q: '¿Puedo usarlo para varios negocios?',
     a: 'Cada negocio tiene su propia cuenta de Xangarro, con su caja, su inventario y su equipo separados, para que los números nunca se mezclen. Si administras varios negocios, creas una cuenta para cada uno.',
+  },
+  {
+    q: '¿Por qué se llama Xangarro?',
+    a: 'Viene de changarro, como le decimos en México al negocio pequeño: la tiendita, la fonda, el puesto de la esquina. Para esos negocios está hecho Xangarro. Sus tres planes siguen el mismo juego: Xangarrito, Xangarro y Xangarrote, del más chico al más grande.',
   },
   {
     q: '¿Xangarro reemplaza a un contador?',

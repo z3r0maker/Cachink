@@ -118,6 +118,21 @@ export function ArticleHeader({ slug, schema }) {
   );
 }
 
+/** A guide's closing questions: `[question, answer]` pairs, the same ones its FAQPage node carries. */
+export function PreguntasRapidas({ preguntas }) {
+  return (
+    <section id="preguntas">
+      <H2>Preguntas rápidas</H2>
+      {preguntas.map(([q, a]) => (
+        <div key={q} style={{ margin: '0 0 18px' }}>
+          <h3 style={{ fontSize: 18, fontWeight: 800, margin: '0 0 6px' }}>{q}</h3>
+          <P>{a}</P>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** The other guides, so no guide is a dead end for a reader or a crawler. */
 export function RelatedGuides({ slug }) {
   const others = ARTICLES.filter((a) => a.slug !== slug);

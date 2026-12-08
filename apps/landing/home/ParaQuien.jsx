@@ -1,7 +1,7 @@
 const GIROS = [
   'Taquerías y fondas',
   'Panaderías y cafés',
-  'Tiendas de barrio',
+  'Tiendas de abarrotes',
   'Talleres y servicios',
   'Consultorios',
   'Puestos y tianguis',
@@ -15,12 +15,12 @@ export function ParaQuien() {
       <div className="xh-wrap quien-row">
         <h2>Si tienes caja, tienes Xangarro.</h2>
         <p className="xbody quien-lead">
-          Control financiero y sistema de caja para tiendas, puestos y negocios pequeños en México,
-          del mostrador al estado financiero.
+          Punto de venta y control de caja para tiendas de abarrotes, fondas, puestos y negocios
+          pequeños en México, del mostrador al estado financiero.
         </p>
         <ul className="quien-list">
           {GIROS.map((g) => (
-            <li key={g} className={g === 'Tiendas de barrio' ? 'xtag on' : 'xtag'}>
+            <li key={g} className={g === 'Tiendas de abarrotes' ? 'xtag on' : 'xtag'}>
               {g}
             </li>
           ))}

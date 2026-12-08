@@ -94,7 +94,7 @@ export function Puertas() {
           <div className="xhead-text">
             <div className="pu-eyebrow">
               <Don pose="caminando" size={96} />
-              <span className="xeyebrow">Una cuenta, tres puertas</span>
+              <span className="xeyebrow">Punto de venta y portal web</span>
             </div>
             <h2 className="xh2">
               El cuartel está en la web. Las herramientas, donde está la chamba.

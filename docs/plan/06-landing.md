@@ -213,3 +213,54 @@
   groups) that link a guide only when it answers the question. When the channel exists, add it to
   `landing/social.js` so it reaches the Organization's `sameAs` and `llms-full.txt`.
 - **Acceptance:** the channel is in `sameAs`; at least one video embedded on the guide it covers.
+
+### L-11 SEO/GEO, round 2: «punto de venta» and one defining sentence (from Search Console)
+
+- [x] Status · **Blocked by:** —
+  - Done: 2026-12-07 · from the owner's Search Console (3 months to 2026-12-05: 133 impressions,
+    2 clicks, average position 11.9; zero impressions for «punto de venta», «corte de caja»,
+    «abarrotes», «fiado»; «xangarrito» at 81; Google's AI features showed the site 8 times, from
+    the home and /acerca/ only). The home's title and description lead with «punto de venta
+    gratis»; one sentence, `DEFINICION` in `landing/empresa.js`, opens the hero, /acerca/, the
+    Organization, SoftwareApplication and Service descriptions and both llms files, with
+    `NOMBRE_ORIGEN` (the name comes from _changarro_) beside it; the Organization gains
+    `alternateName` and a `disambiguatingDescription` (xangarro.com is an unrelated agency), the
+    app `applicationSubCategory: Punto de venta` and a `featureList`. Section eyebrows carry the
+    queries («Punto de venta sin internet», «Control de caja, inventario y fiado», «Punto de venta
+    y portal web»), the giro tag is «Tiendas de abarrotes», and two FAQs join
+    («¿Xangarro es un punto de venta?», «¿Por qué se llama Xangarro?»). The sin-excel guide
+    targets the one query near page 1 («cómo dejar de llevar la contabilidad en hojas de cálculo»,
+    13.9): new H1 and title, ~620 → ~1,160 words, question headings, «¿Cuándo sí conviene
+    Excel?», «¿Qué hago con mis datos de Excel?» and «Preguntas rápidas», now a shared
+    `PreguntasRapidas` with a FAQPage node (`buildFaqSchema`) that the NIF guide uses too. The URL
+    `/recursos/sin-excel/` is unchanged.
+- **Follow-up:** the eyebrow and FAQ wording is new copy, not yet on the canvas boards; the boards
+  and `docs/design/el-mostrador.md` should take it. Re-read Search Console 4–6 weeks after the
+  deploy (target: sin-excel on page 1, first impressions for «punto de venta»).
+
+### L-12 Páginas por giro, guías nuevas y calculadoras [media]
+
+- [ ] Status · **Blocked by:** canvas boards for the giro page and the calculator (ADR-117)
+- **Context:** Search Console shows no impressions for the giro and task queries the product
+  answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
+  papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de
+  inventario tienda pequeña», «calculadora punto de equilibrio».
+- **Steps:** `/para/<giro>/` for abarrotes, fondas y taquerías and papelerías first, each with its
+  own content (what sells, pieza vs kilo, fiado, the corte), never a name swap; the «Si tienes
+  caja» tags link to them. Four guides: corte de caja (with a downloadable format), fiado,
+  inventario, precio de venta. Two calculators: punto de equilibrio and precio/margen. Each is a
+  `src/routes.js` entry with its OG card.
+- **Acceptance:** every page in the sitemap and `llms.txt`; the Lighthouse job green.
+
+### L-13 Presencia fuera del sitio: directorios, fichas y perfil de negocio [media]
+
+- [ ] Status · **Blocked by:** el dueño — cuentas
+- **Context:** off-site mentions are what a new domain lacks; AI answers about POS apps in Mexico
+  cite store listings, Capterra-type directories and «mejores apps» roundups.
+- **Steps:** Bing Webmaster Tools (import from Search Console); Google Business Profile for
+  MEXIA in Zapopan; free listings on Capterra/GetApp México, AlternativeTo and Product Hunt; store
+  listing names with the keyword («Xangarro: Punto de venta y caja»); the social bios open with
+  `DEFINICION`; pitches to the roundups AI answers cite (Alegra, Tiendanube, Entrepreneur en
+  Español) and to Jalisco's ecosystem (FOJAL, CANACO, CANACOPE).
+- **Acceptance:** each new profile in `landing/social.js` (so `sameAs` and `llms-full.txt` carry
+  it); «xangarro» and «xangarrito» rank first in Search Console.

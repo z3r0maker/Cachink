@@ -18,7 +18,7 @@ const FEATS = [
     icon: 'clock',
     tile: 'var(--green-soft)',
     t: 'Cortes de turno sin pleito',
-    d: 'Cada turno con su fondo, su conteo y su diferencia. Si algo no cuadra, pides la aclaración ahí mismo.',
+    d: 'Corte de caja por turno, con su fondo, su conteo y su diferencia. Si algo no cuadra, pides la aclaración ahí mismo.',
   },
   {
     icon: 'box',
@@ -46,7 +46,7 @@ export function PortalFeatures() {
       <div className="xh-wrap">
         <div className="xhead">
           <div className="xhead-text">
-            <span className="xeyebrow">Lo que ves desde el portal</span>
+            <span className="xeyebrow">Control de caja, inventario y fiado</span>
             <h2 className="xh2">Menos Excel. Menos libreta. Más «ah, mira, sí ganamos».</h2>
           </div>
           <a className="xbtn xbtn-white" href={signupUrl('xangarrito')}>
