@@ -245,15 +245,18 @@
 
 ### L-12 Páginas por giro, guías nuevas y calculadoras [media]
 
-- [ ] Status · **Blocked by:** canvas boards for the giro page and the calculator (ADR-117)
+- [ ] Status · **Blocked by:** the owner's review of the two boards on the canvas page «Páginas por
+      giro y calculadoras (L-12)»: `GrPagina` (one template, three giros) and `GrCalculadora` (punto de
+      equilibrio, precio y margen), drawn 2026-12-07 (ADR-117)
 - **Context:** Search Console shows no impressions for the giro and task queries the product
   answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
   papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de
   inventario tienda pequeña», «calculadora punto de equilibrio».
-- **Steps:** `/para/<giro>/` for abarrotes, fondas y taquerías and papelerías first, each with its
+- **Steps:** `/punto-de-venta/<giro>/` (the boards' proposal; the query is in the URL) for abarrotes, fondas y taquerías and papelerías first, each with its
   own content (what sells, pieza vs kilo, fiado, the corte), never a name swap; the «Si tienes
   caja» tags link to them. Four guides: corte de caja (with a downloadable format), fiado,
-  inventario, precio de venta. Two calculators: punto de equilibrio and precio/margen. Each is a
+  inventario, precio de venta. Two calculators under `/herramientas/`: punto de equilibrio and
+  precio/margen, in the browser with no account, the break-even maths from `packages/domain`. Each is a
   `src/routes.js` entry with its OG card.
 - **Acceptance:** every page in the sitemap and `llms.txt`; the Lighthouse job green.
 
