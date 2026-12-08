@@ -13,7 +13,8 @@ export const VIDEO_EQUILIBRIO = {
   /** ISO 8601, for the VideoObject; `largo` is what the poster shows. */
   duracion: 'PT1M56S',
   largo: '1:56',
-  subido: '2026-12-08',
+  /** YouTube's own upload time; Google wants the time and its zone, not a bare date. */
+  subido: '2026-12-08T10:59:41-08:00',
   poster: '/assets/herramientas/video-equilibrio.webp',
   posterChico: '/assets/herramientas/video-equilibrio-720.webp',
   enCorto: [
