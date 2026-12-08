@@ -1,0 +1,204 @@
+/* /punto-de-venta/ below the hero (board «GrPagina»): the strip of kinds of
+ * business, the four cards, the questions and the black sign-up box. */
+
+.ticker-grande {
+  height: 68px;
+  border-top: var(--border-thin);
+  border-bottom: var(--border-thin);
+}
+.ticker-grande .ticker-track {
+  gap: 18px;
+  padding-right: 18px;
+}
+.ticker-grande .ticker-item {
+  gap: 18px;
+  font-family: Anton, Impact, sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.ticker-estrella {
+  color: var(--yellow);
+}
+
+.pv-mostrador,
+.pv-final {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.pv-mostrador {
+  box-sizing: border-box;
+  padding: 56px var(--pv-pad) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.pv-mostrador h2,
+.pv-preguntas h2 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--black);
+}
+.pv-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.pv-tarjeta {
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: var(--r-20);
+  background: var(--white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hero);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pv-dibujo {
+  height: 150px;
+  border-radius: var(--r-14);
+  border: var(--border-thin);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pv-dibujo img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+}
+.pv-tarjeta h3 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+.pv-tarjeta p,
+.pv-pregunta p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pv-final {
+  box-sizing: border-box;
+  padding: 52px var(--pv-pad) 60px;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+.pv-preguntas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pv-preguntas h2 {
+  font-size: 32px;
+}
+.pv-pregunta {
+  padding: 16px 20px;
+  border-radius: var(--r-16);
+  background: var(--white);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pv-pregunta h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+}
+.pv-aside {
+  width: 440px;
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.pv-aside-marca {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: var(--yellow);
+}
+.pv-aside p {
+  margin: 0;
+  max-width: 280px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.pv-btn-claro {
+  align-self: flex-start;
+  height: 54px;
+  padding: 0 22px;
+  border-color: var(--white);
+  box-shadow: 3px 3px 0 var(--white);
+}
+.pv-btn-claro:active {
+  box-shadow: 1px 1px 0 var(--white);
+}
+.pv-aside .pv-aside-don {
+  position: absolute;
+  right: -14px;
+  bottom: -10px;
+}
+.pv a:focus-visible,
+.pv button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1099px) {
+  .pv-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pv-final {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pv-aside {
+    width: auto;
+    min-height: 260px;
+  }
+}
+@media (max-width: 599px) {
+  .pv-tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pv-mostrador {
+    padding-top: 40px;
+  }
+  .ticker-grande {
+    height: 52px;
+  }
+  .ticker-grande .ticker-item {
+    font-size: 20px;
+  }
+  .pv-aside {
+    padding-bottom: 150px;
+  }
+  .pv-aside p {
+    font-size: 21px;
+  }
+}

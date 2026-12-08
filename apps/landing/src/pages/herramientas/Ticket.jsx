@@ -5,20 +5,29 @@
  */
 import { mxn } from './formato.js';
 
-const diente = (arriba) =>
-  Array.from({ length: 35 }, (_, i) => `${i * 10},${(i % 2 === 0) === arriba ? 8 : 0}`).join(' ');
+/** The torn edge's points: a tooth every 10 px across `ancho`. */
+export const diente = (arriba, ancho = 340) =>
+  Array.from(
+    { length: ancho / 10 + 1 },
+    (_, i) => `${i * 10},${(i % 2 === 0) === arriba ? 8 : 0}`,
+  ).join(' ');
 const ARRIBA = diente(true);
 const ABAJO = diente(false);
 
-function Borde({ puntos }) {
+export function Borde({ puntos, ancho = 340 }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 340 8" preserveAspectRatio="none" className="tk-borde">
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${ancho} 8`}
+      preserveAspectRatio="none"
+      className="tk-borde"
+    >
       <polygon points={puntos} />
     </svg>
   );
 }
 
-function Fila({ izq, der, fuerte }) {
+export function Fila({ izq, der, fuerte }) {
   return (
     <div className={`tk-fila${fuerte ? ' fuerte' : ''}`}>
       <span>{izq}</span>
@@ -28,7 +37,7 @@ function Fila({ izq, der, fuerte }) {
   );
 }
 
-function Moneda({ size, trazo }) {
+export function Moneda({ size, trazo }) {
   return (
     <span className="tk-moneda" style={{ width: size, height: size }}>
       <svg viewBox="0 0 24 24" width={size / 2} height={size / 2} aria-hidden="true">

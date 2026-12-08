@@ -256,7 +256,13 @@
   (`scripts/og-herramienta.mjs`, Codex's drawings in `scripts/og-art/`), WebApplication + FAQPage
   schema, both in the sitemap, `llms.txt`, `llms-full.txt` and on `/recursos/`. Share opens WhatsApp
   with the text, in one click (the board's preview bubble is the canvas's note, not a screen).
-- **Still open:** the giro pages from `GrPagina` and the four guides below.
+- Done 2026-12-08 · `/punto-de-venta/` as `GrPagina` draws it (`src/pages/punto-de-venta/`): one
+  page for any business with a caja, its hero switching between five kinds of business (the
+  6-second loop with the printed ticket, reusing the calculators' ticket), the strip, the four
+  cards with Codex's drawings, the questions and the sign-up box. WebPage about `/#app` + FAQPage
+  schema, its share card, the sitemap, `llms.txt`, `llms-full.txt` and a link in the home footer.
+- **Still open:** one page per giro under `/punto-de-venta/<giro>/` with its own content (no board
+  draws them yet: the approved board is the single page above), and the four guides below.
 - **Context:** Search Console shows no impressions for the giro and task queries the product
   answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
   papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de

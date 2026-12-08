@@ -25,6 +25,25 @@ export function useParidad() {
   return [par, () => setPar((p) => !p)];
 }
 
+/** The header every standalone landing page shares: logo, Precios, Guías, the CTA. */
+export function Cabecera() {
+  return (
+    <header className="hz-header">
+      <Brand size={38} />
+      <span className="hz-flex" />
+      <a className="hz-navlink" href="/#precios">
+        Precios
+      </a>
+      <a className="hz-navlink" href="/recursos/">
+        Guías
+      </a>
+      <a className="hz-cta" href={signupUrl('xangarrito')}>
+        Crear cuenta gratis
+      </a>
+    </header>
+  );
+}
+
 export function Marco({ herramienta, children }) {
   const { h1, lead } = herramienta;
   return (
@@ -33,19 +52,7 @@ export function Marco({ herramienta, children }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(herramientaSchema(herramienta)) }}
       />
-      <header className="hz-header">
-        <Brand size={38} />
-        <span className="hz-flex" />
-        <a className="hz-navlink" href="/#precios">
-          Precios
-        </a>
-        <a className="hz-navlink" href="/recursos/">
-          Guías
-        </a>
-        <a className="hz-cta" href={signupUrl('xangarrito')}>
-          Crear cuenta gratis
-        </a>
-      </header>
+      <Cabecera />
       <main id="main-content">
         <div className="hz-cabeza">
           <h1 className="hz-h1">

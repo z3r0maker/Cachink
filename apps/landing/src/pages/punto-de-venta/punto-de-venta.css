@@ -1,0 +1,519 @@
+/* /punto-de-venta/ (L-12), the canvas board «GrPagina». The page sits in the
+ * calculators' shell (.hz, herramientas.css) and the home's loop classes
+ * (.a-stamp, .a-pay, .a-valA/B, .a-live: home/motion.css). */
+
+.pv {
+  --pv-pad: clamp(20px, 4.5vw, 64px);
+  --pv-verde: #1f9d55;
+  --pv-verde-suave: #e4f6ea;
+}
+/* Full width, as the board draws it: the strip runs edge to edge. */
+.hz.pv main {
+  max-width: none;
+  padding: 0;
+}
+.pv-hero {
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 52px var(--pv-pad) 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  gap: 48px;
+}
+.pv-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 24px;
+}
+.pv-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: var(--white);
+  border: var(--border-thin);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--black);
+}
+.pv-punto {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--pv-verde);
+}
+.pv-h1 {
+  margin: 0;
+  font-size: clamp(40px, 4.3vw, 62px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: var(--black);
+}
+.pv-lead {
+  margin: 4px 0 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pv-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+.pv-btn {
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--r-14);
+  background: var(--yellow);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-card);
+  color: var(--black);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform var(--press-duration) var(--press-ease),
+    box-shadow var(--press-duration) var(--press-ease);
+}
+.pv-btn:hover {
+  color: var(--black);
+}
+.pv-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+.pv-btn-blanco {
+  padding: 0 20px;
+  background: var(--white);
+  border: var(--border-thin);
+  box-shadow: none;
+}
+.pv-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--black);
+}
+
+/* The kind-of-business switcher: selected is black with yellow text. */
+.pv-demo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 16px;
+}
+.pv-giros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pv-giros-t {
+  margin-right: 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--black);
+}
+.pv-chip {
+  height: 38px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 9999px;
+  background: var(--white);
+  border: var(--border-thin);
+  color: var(--black);
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.pv-chip:hover {
+  transform: translateY(-2px);
+}
+.pv-chip[aria-pressed='true'] {
+  background: var(--black);
+  color: var(--yellow);
+}
+
+/* The 680×600 drawing, zoomed whole on narrower screens. */
+.pv-escena-caja {
+  --pv-zoom: 1;
+  zoom: var(--pv-zoom);
+}
+.pv-escena {
+  position: relative;
+  width: 680px;
+  height: 600px;
+}
+.pv-escena > * {
+  position: absolute;
+}
+.pv-losa {
+  left: 56px;
+  top: 64px;
+  width: 600px;
+  height: 500px;
+  box-sizing: border-box;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  border-radius: 26px;
+}
+.pv-sello {
+  left: 118px;
+  top: 300px;
+  width: 132px;
+  height: 132px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 5px solid var(--pv-verde);
+  background: var(--pv-verde-suave);
+  display: grid;
+  place-items: center;
+  font-family: Anton, Impact, sans-serif;
+  font-size: 23px;
+  letter-spacing: 0.03em;
+  color: var(--pv-verde);
+  box-shadow: 4px 4px 0 var(--black);
+}
+.pv-vuela {
+  left: 70px;
+  top: 548px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  background: var(--pv-verde-suave);
+  border: var(--border-thin);
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0 var(--black);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--black);
+  animation: pvFly 6s cubic-bezier(0.2, 0.8, 0.2, 1) -4.8s infinite;
+}
+.pv-tkt {
+  left: 262px;
+  top: 356px;
+  animation: pvTicket 6s cubic-bezier(0.2, 0.8, 0.2, 1) -4.8s infinite;
+}
+.pv-globo {
+  left: 474px;
+  top: 356px;
+  width: 200px;
+  box-sizing: border-box;
+  padding: 12px 15px;
+  background: var(--white);
+  border: var(--border-thick);
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: var(--shadow-card);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--black);
+  animation: pvGlobo 0.5s ease-out 0.4s both;
+}
+.pv-escena .pv-don {
+  position: absolute;
+  left: 494px;
+  top: 440px;
+}
+
+/* The 200 px ticket, the calculators' ticket at a smaller size. */
+.tk-chico {
+  width: 200px;
+}
+.tk-chico .tk-borde {
+  height: 7px;
+}
+.tk-chico .tk-hoja {
+  padding-bottom: 10px;
+}
+.tk-chico .tk-banda {
+  gap: 8px;
+  padding: 8px 12px;
+}
+.tk-chico .tk-banda-txt {
+  gap: 2px;
+}
+.tk-chico .tk-banda-txt strong {
+  font-size: 11px;
+}
+.tk-chico .tk-banda-txt span {
+  font-size: 9px;
+}
+.tk-chico .tk-filas {
+  padding: 9px 12px 0;
+  gap: 5px;
+  font-size: 10px;
+}
+.tk-chico .tk-puntos {
+  min-width: 8px;
+  margin: 0 5px;
+}
+.tk-chico .tk-total {
+  padding: 5px 8px;
+}
+.tk-chico .tk-total span {
+  font-size: 10px;
+}
+.tk-chico .tk-total strong {
+  font-size: 16px;
+}
+.tk-chico .tk-hecho {
+  font-size: 9px;
+}
+
+@keyframes pvTap1 {
+  0%,
+  5% {
+    background: var(--white);
+  }
+  7%,
+  93% {
+    background: var(--yellow);
+  }
+  96%,
+  100% {
+    background: var(--white);
+  }
+}
+@keyframes pvTap2 {
+  0%,
+  13% {
+    background: var(--white);
+  }
+  15%,
+  93% {
+    background: var(--yellow);
+  }
+  96%,
+  100% {
+    background: var(--white);
+  }
+}
+@keyframes pvTap3 {
+  0%,
+  21% {
+    background: var(--white);
+  }
+  23%,
+  93% {
+    background: var(--yellow);
+  }
+  96%,
+  100% {
+    background: var(--white);
+  }
+}
+@keyframes pvLinea1 {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  8%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pvLinea2 {
+  0%,
+  13% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  16%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pvLinea3 {
+  0%,
+  21% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  24%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pvFly {
+  0%,
+  42% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  48% {
+    transform: translate(18px, -34px) scale(1);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(232px, -366px) scale(1);
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: translate(236px, -370px) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes pvTicket {
+  0%,
+  44% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-22px);
+    opacity: 1;
+  }
+  58%,
+  90% {
+    clip-path: inset(-14px);
+    transform: none;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    clip-path: inset(-14px);
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes pvGlobo {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pv-t1 {
+  animation: pvTap1 6s linear -4.8s infinite;
+}
+.pv-t2 {
+  animation: pvTap2 6s linear -4.8s infinite;
+}
+.pv-t3 {
+  animation: pvTap3 6s linear -4.8s infinite;
+}
+.pv-l1 {
+  animation: pvLinea1 6s ease-out -4.8s infinite both;
+}
+.pv-l2 {
+  animation: pvLinea2 6s ease-out -4.8s infinite both;
+}
+.pv-l3 {
+  animation: pvLinea3 6s ease-out -4.8s infinite both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-vuela {
+    opacity: 0;
+  }
+  .pv-chip {
+    transition: none;
+  }
+  .pv-globo {
+    animation: none;
+  }
+}
+
+/* Narrower screens: two columns with a smaller drawing, then one column. */
+@media (max-width: 1399px) {
+  .pv-hero {
+    grid-template-columns: minmax(0, 1fr) 578px;
+  }
+  .pv-escena-caja {
+    --pv-zoom: 0.85;
+  }
+}
+@media (max-width: 1179px) {
+  .pv-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .pv-texto {
+    max-width: 720px;
+    padding-top: 0;
+  }
+  .pv-demo {
+    align-items: center;
+  }
+  .pv-giros {
+    justify-content: center;
+  }
+  .pv-escena-caja {
+    --pv-zoom: 1;
+  }
+}
+@media (max-width: 719px) {
+  .pv-hero {
+    padding-top: 32px;
+  }
+  .pv-escena-caja {
+    --pv-zoom: 0.82;
+  }
+}
+@media (max-width: 599px) {
+  .pv-escena-caja {
+    --pv-zoom: 0.67;
+  }
+  .pv-giros-t {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+}
+@media (max-width: 499px) {
+  .pv-escena-caja {
+    --pv-zoom: 0.55;
+  }
+}
+@media (max-width: 419px) {
+  .pv-escena-caja {
+    --pv-zoom: 0.47;
+  }
+}
+@media (max-width: 359px) {
+  .pv-escena-caja {
+    --pv-zoom: 0.4;
+  }
+}

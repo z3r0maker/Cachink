@@ -11,6 +11,7 @@ const COLS = [
       ['#como', 'La caja'],
       ['#asesor', 'Don Cuentas'],
       ['#precios', 'Precios'],
+      ['/punto-de-venta/', 'Punto de venta gratis'],
     ],
   ],
   [

@@ -248,7 +248,7 @@ Actúa el dueño fuera del repo: la razón social, abogado y contador, SAT/IMPI/
 
 ### `06-landing.md` (3)
 
-- [ ] `Media` **L-13** Presencia fuera del sitio: directorios, fichas y perfil de negocio — Bloqueada por: el dueño — cuentas · `06-landing.md:274`
+- [ ] `Media` **L-13** Presencia fuera del sitio: directorios, fichas y perfil de negocio — Bloqueada por: el dueño — cuentas · `06-landing.md:280`
 - [ ] `Baja` **L-09** Páginas de comparación y alternativas contra competidores nombrados — Bloqueada por: el dueño — la lista de competidores y los datos de cada uno que estemos dispuestos a publicar · `06-landing.md:192`
 - [ ] `Baja` **L-10** Presencia fuera del sitio: Reddit y YouTube — Bloqueada por: el dueño — cuentas y tiempo · `06-landing.md:208`
 

@@ -6,6 +6,9 @@ import './pages/not-found.css';
 import './pages/soporte/soporte.css';
 import './pages/herramientas/herramientas.css';
 import './pages/herramientas/meta.css';
+import './pages/punto-de-venta/punto-de-venta.css';
+import './pages/punto-de-venta/aparatos.css';
+import './pages/punto-de-venta/secciones.css';
 import { HashScroll } from './hash-scroll.jsx';
 import { UtmPassthrough } from './utm.jsx';
 
@@ -43,6 +46,8 @@ async function mountApp() {
     Component = (await import('./pages/herramientas/PuntoEquilibrio.jsx')).default;
   } else if (path === '/herramientas/precio-y-margen') {
     Component = (await import('./pages/herramientas/PrecioMargen.jsx')).default;
+  } else if (path === '/punto-de-venta') {
+    Component = (await import('./pages/punto-de-venta/PuntoDeVenta.jsx')).default;
   } else if (path === '/recursos') {
     Component = (await import('./pages/Recursos.jsx')).default;
   } else if (path === '/') {
