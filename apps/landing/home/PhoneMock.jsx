@@ -1,7 +1,7 @@
 import { Icon } from './icons.jsx';
 
 const TILES = [
-  { name: 'Taco al pastor', price: '$22.00', icon: 'flame', tint: 'var(--peach-soft, #FFE8D6)' },
+  { name: 'Taco al pastor', price: '$22.00', icon: 'beef', tint: 'var(--peach-soft, #FFE8D6)' },
   { name: 'Gringa', price: '$65.00 · ×1', icon: 'sandwich', on: true },
   { name: 'Horchata', price: '$20.00 · ×1', icon: 'cup', on: true },
   { name: 'Quesadilla', price: '$35.00', icon: 'pizza', tint: 'var(--yellow-soft)' },
