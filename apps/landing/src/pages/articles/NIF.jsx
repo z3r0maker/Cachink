@@ -1,5 +1,14 @@
-import { buildHowToSchema } from '../../schema-pages.js';
-import { A, ArticleCta, ArticleHeader, H2, P, RelatedGuides, articleSchema } from './shared.jsx';
+import { buildFaqSchema, buildHowToSchema } from '../../schema-pages.js';
+import {
+  A,
+  ArticleCta,
+  ArticleHeader,
+  H2,
+  P,
+  PreguntasRapidas,
+  RelatedGuides,
+  articleSchema,
+} from './shared.jsx';
 
 /** How to get the three statements out of a caja, step by step (also the HowTo schema). */
 const PASOS = [
@@ -24,14 +33,6 @@ const PASOS = [
     d: 'Estado de resultados, balance y flujo, en PDF o Excel, con los nombres que tu contador y el banco esperan.',
   },
 ];
-
-const schema = articleSchema('nif', [
-  buildHowToSchema({
-    slug: 'nif',
-    name: 'Cómo generar tus estados financieros NIF desde tu caja',
-    steps: PASOS.map((s) => ({ name: s.t, text: s.d })),
-  }),
-]);
 
 /** A statement as a ledger: label / value rows, totals highlighted. */
 function Tabla({ rows, caption }) {
@@ -152,6 +153,15 @@ const PREGUNTAS = [
     'Aparece más alta de lo real. Regístrate un sueldo, aunque sea simbólico, como gasto operativo. Así la utilidad neta dice lo que el negocio gana después de pagarte, que es el número que importa.',
   ],
 ];
+
+const schema = articleSchema('nif', [
+  buildHowToSchema({
+    slug: 'nif',
+    name: 'Cómo generar tus estados financieros NIF desde tu caja',
+    steps: PASOS.map((s) => ({ name: s.t, text: s.d })),
+  }),
+  buildFaqSchema({ slug: 'nif', preguntas: PREGUNTAS }),
+]);
 
 export default function NIF() {
   return (
@@ -331,13 +341,7 @@ export default function NIF() {
           gasto como siempre.
         </P>
 
-        <H2>Preguntas rápidas</H2>
-        {PREGUNTAS.map(([q, a]) => (
-          <div key={q} style={{ margin: '0 0 18px' }}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, margin: '0 0 6px' }}>{q}</h3>
-            <P>{a}</P>
-          </div>
-        ))}
+        <PreguntasRapidas preguntas={PREGUNTAS} />
 
         <RelatedGuides slug="nif" />
         <ArticleCta

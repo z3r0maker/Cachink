@@ -32,7 +32,7 @@ export function Confianza() {
       <div className="xh-wrap">
         <div className="conf-top">
           <div className="xhead-text">
-            <span className="xeyebrow">Hecho para el México real</span>
+            <span className="xeyebrow">Punto de venta sin internet</span>
             <h2 className="xh2">Se va el internet, no la venta.</h2>
             <p className="xlead" style={{ color: 'var(--gray-600)' }}>
               Aunque se caiga la señal, la caja sigue cobrando. Todo se sube solito en cuanto

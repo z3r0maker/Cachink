@@ -2,7 +2,7 @@
 import { FAQ_ITEMS } from '../../landing/copy.jsx';
 import { SOCIAL_PROFILES } from '../../landing/social.js';
 import { AUTHORS } from '../../landing/authors.js';
-import { EMPRESA } from '../../landing/empresa.js';
+import { DEFINICION, EMPRESA, NOMBRE_ORIGEN } from '../../landing/empresa.js';
 import { resumenApps } from '../../landing/tiendas.js';
 import { PLANES_NOTAS, planesDetalle } from './planes-text.js';
 
@@ -11,19 +11,19 @@ const faqText = () => FAQ_ITEMS.map(({ q, a }) => `**${q}**\n${a}`).join('\n\n')
 /* One constant or one function per section; the functions take the site URL. */
 const cabecera = (siteUrl) => `# Xangarro: especificación completa del producto
 
-> Plataforma de gestión de caja para pequeños negocios mexicanos.
+> ${DEFINICION}
 > Sitio web: ${siteUrl} · Crear cuenta: https://app.xangarro.mx/signup
 > Idioma: Español (México) · Portal web y caja en el navegador hoy; ${resumenApps()}`;
 
 const descripcion = `## Descripción
 
-Xangarro es una plataforma de finanzas diseñada específicamente para dueños de pequeños negocios en México. Resuelve el problema del control de caja diario: saber exactamente cuánto se vendió, cuánto se gastó y cuánto queda en efectivo, sin necesidad de hojas de Excel, software contable complejo ni conocimientos financieros avanzados.
+${DEFINICION} ${NOMBRE_ORIGEN} Resuelve el problema del control de caja diario: saber exactamente cuánto se vendió, cuánto se gastó y cuánto queda en efectivo, sin necesidad de hojas de Excel, software contable complejo ni conocimientos financieros avanzados.
 
 El dueño administra su negocio desde el portal web (app.xangarro.mx) y su equipo cobra desde la caja en el navegador o desde la app del teléfono. Don Cuentas, el asesor, revisa cada día las ventas, los gastos y el inventario con cálculos a partir de los registros del negocio, y cada fin de mes entrega una revisión con IA.`;
 
 const problema = `## Problema que resuelve
 
-La mayoría de los pequeños negocios en México (panaderías, cafeterías, tiendas de barrio, talleres, consultorios) llevan el control de su caja en una libreta o de memoria. Esto genera tres problemas críticos:
+La mayoría de los pequeños negocios en México (tiendas de abarrotes, fondas, panaderías, cafeterías, papelerías, talleres, consultorios) llevan el control de su caja en una libreta o de memoria. Esto genera tres problemas críticos:
 
 1. **Falta de visibilidad**: el dueño no sabe con exactitud cuánto ganó hoy, esta semana o este mes.
 2. **Errores de cálculo**: las cuentas manuales tienen errores; el efectivo no cuadra al final del día.
@@ -43,7 +43,7 @@ const industrias = `## Industrias de uso frecuente
 
 - Panaderías y pastelerías
 - Cafeterías y restaurantes pequeños
-- Tiendas de barrio (misceláneas, abarrotes)
+- Tiendas de abarrotes (misceláneas, tiendas de barrio)
 - Talleres mecánicos y eléctricos
 - Consultorios médicos y dentales
 - Salones de belleza y estéticas

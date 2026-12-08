@@ -84,6 +84,24 @@ export function buildHowToSchema({ slug, name, steps }) {
   };
 }
 
+/**
+ * A FAQPage node for a guide's «Preguntas rápidas»: the same pairs the page
+ * shows, so answer engines can lift each one whole.
+ */
+export function buildFaqSchema({ slug, preguntas }) {
+  const url = `${RECURSOS_URL}${slug}/`;
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#preguntas`,
+    inLanguage: 'es-MX',
+    mainEntity: preguntas.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  };
+}
+
 // The /recursos/ index: a CollectionPage listing its articles, plus breadcrumbs
 export function buildRecursosSchema(articles) {
   const page = {

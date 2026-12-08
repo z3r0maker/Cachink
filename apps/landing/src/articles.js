@@ -8,12 +8,12 @@ export const ARTICLES = [
   {
     slug: 'sin-excel',
     badge: 'Guía práctica',
-    title: 'Cómo llevar la caja de tu negocio sin Excel',
+    title: 'Cómo dejar de llevar la contabilidad de tu negocio en hojas de cálculo',
     description:
-      'Guía práctica para dueños de pequeños negocios en México que quieren dejar de usar hojas de cálculo y llevar un control de caja más rápido, preciso y sin errores.',
+      'Guía práctica para dueños de pequeños negocios en México que quieren dejar de llevar la contabilidad en Excel u hojas de cálculo: por qué fallan, qué usar en su lugar y cómo hacer el cambio en una semana.',
     blurb:
-      'Por qué las hojas de cálculo fallan para negocios pequeños y cómo hacer el cambio a una app de caja en una semana, sin perder datos históricos.',
-    readTime: '5 min',
+      'Por qué las hojas de cálculo fallan para llevar la caja de un negocio pequeño, qué usar en su lugar y cómo hacer el cambio en una semana, sin perder tus datos.',
+    readTime: '7 min',
     datePublished: '2026-05-09',
   },
   {

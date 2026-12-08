@@ -18,9 +18,9 @@ export const ROUTES = [
   {
     path: '/',
     outDir: 'dist',
-    title: 'Xangarro · Control de caja para negocios pequeños en México',
+    title: 'Punto de venta gratis para tu negocio en México · Xangarro',
     description:
-      'Sistema de caja y control financiero para negocios pequeños en México: punto de venta, estados financieros NIF y Don Cuentas, tu asesor con IA.',
+      'Punto de venta gratis para emprendedores y negocios pequeños en México: cobra, lleva tu caja e inventario sin internet y ve tus estados NIF.',
     smoke: 'El mostrador cobra',
     // ADR-165: while charging is closed the page offers no paid plan to choose.
     absent: COBRO_ABIERTO ? [] : ['Elegir este plan', 'Recomendado', ...SIN_BOTON],
@@ -44,10 +44,10 @@ export const ROUTES = [
   {
     path: '/recursos/sin-excel/',
     outDir: 'dist/recursos/sin-excel',
-    title: 'Cómo llevar la caja de tu negocio sin Excel · Xangarro',
+    title: 'Cómo dejar de llevar tu contabilidad en Excel · Xangarro',
     description:
-      'Guía práctica para dueños de pequeños negocios en México que quieren dejar las hojas de cálculo y llevar la caja rápido y sin errores.',
-    smoke: 'Cómo llevar la caja',
+      'Guía para dejar de llevar la contabilidad de tu negocio en Excel u hojas de cálculo: qué usar en su lugar y cómo hacer el cambio en una semana.',
+    smoke: 'Cómo dejar de llevar la contabilidad',
     type: 'article',
     changefreq: 'monthly',
     priority: '0.7',
