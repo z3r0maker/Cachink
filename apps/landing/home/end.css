@@ -24,6 +24,10 @@
 .foot-row { display: flex; justify-content: space-between; gap: 40px 48px; flex-wrap: wrap; }
 .foot-brand { display: flex; flex-direction: column; gap: 14px; max-width: 340px; }
 .foot-brand p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--gray-200); }
+.foot-redes { display: flex; gap: 12px; }
+.foot-red { width: 44px; height: 44px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9999px; border: 2px solid var(--gray-200); color: var(--white); }
+.foot-red:hover { background: var(--white); color: var(--black); }
+.foot-red .ico { stroke-width: 2; }
 .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(140px, 1fr)); gap: 32px; }
 .foot-cols nav { display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 600; }
 .foot-cols .xeyebrow { color: var(--yellow); }

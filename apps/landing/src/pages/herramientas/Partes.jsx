@@ -26,13 +26,21 @@ export function useParidad() {
 }
 
 /** The header every standalone landing page shares: logo, Precios, Guías, the CTA. */
-export function Cabecera() {
+/** The shared header; `actual` names the page it sits on, which its link marks. */
+export function Cabecera({ actual }) {
   return (
     <header className="hz-header">
       <Brand size={38} />
       <span className="hz-flex" />
       <a className="hz-navlink" href="/#precios">
         Precios
+      </a>
+      <a
+        className="hz-navlink"
+        href="/punto-de-venta/"
+        aria-current={actual === 'punto-de-venta' ? 'page' : undefined}
+      >
+        Punto de venta
       </a>
       <a className="hz-navlink" href="/recursos/">
         Guías

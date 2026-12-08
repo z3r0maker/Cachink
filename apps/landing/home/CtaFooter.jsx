@@ -1,6 +1,8 @@
 import { Brand } from './Nav.jsx';
 import { ContactoLegal } from './ContactoLegal.jsx';
 import { Don } from './Don.jsx';
+import { Icon } from './icons.jsx';
+import { SOCIAL_PROFILES } from '../landing/social.js';
 import { LOGIN_URL, signupUrl } from '../landing/planes.js';
 
 const COLS = [
@@ -66,6 +68,20 @@ export default function CtaFooter() {
             <div className="foot-brand">
               <Brand light />
               <p>Finanzas para emprendedores. Hecho en México, en español y en pesos.</p>
+              <nav aria-label="Redes sociales" className="foot-redes">
+                {SOCIAL_PROFILES.map((p) => (
+                  <a
+                    key={p.name}
+                    className="foot-red"
+                    href={p.url}
+                    target="_blank"
+                    rel="me noopener"
+                    aria-label={`Xangarro en ${p.name}`}
+                  >
+                    <Icon name={p.name} size={20} />
+                  </a>
+                ))}
+              </nav>
             </div>
             <div className="foot-cols">
               {COLS.map(([title, links]) => (

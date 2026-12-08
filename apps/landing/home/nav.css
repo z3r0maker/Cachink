@@ -12,7 +12,7 @@
 .menu-links a { font-size: 32px; font-weight: 800; letter-spacing: -.03em; color: var(--black); text-decoration: none; padding: 8px 0; border-bottom: var(--border-thin); }
 .menu-actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
 
-@media (max-width: 1099px) {
+@media (max-width: 1279px) { /* six links and two buttons need 1280px */
   .nav-links, .nav-cta { display: none; }
   .nav-row { height: 64px; gap: 14px; justify-content: space-between; }
   .nav-brand { margin-right: auto; }

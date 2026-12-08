@@ -133,7 +133,7 @@ export default function PuntoDeVenta() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(puntoDeVentaSchema()) }}
       />
-      <Cabecera />
+      <Cabecera actual="punto-de-venta" />
       <main id="main-content">
         <Hero />
         <Ticker words={NEGOCIOS} grande />
