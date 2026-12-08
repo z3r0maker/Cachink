@@ -1,9 +1,11 @@
 /**
  * JSON-LD for a calculator page: a free WebApplication published by the
- * Organization, the page's questions as a FAQPage, and its breadcrumbs.
+ * Organization, the page's questions as a FAQPage, its breadcrumbs and,
+ * where it has one, its video.
  */
 import { SITE_URL } from '../../structured-data.js';
 import { herramientaPath } from './datos.js';
+import { verUrl } from './video-equilibrio.js';
 
 export function herramientaSchema(h) {
   const url = `${SITE_URL}${herramientaPath(h.slug)}`;
@@ -38,5 +40,40 @@ export function herramientaSchema(h) {
       { '@type': 'ListItem', position: 2, name: h.nombre, item: url },
     ],
   };
-  return { '@context': 'https://schema.org', '@graph': [app, faq, breadcrumb] };
+  const graph = [app, faq, breadcrumb];
+  if (h.video) graph.push(videoSchema(h.video, url));
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** The page's video, with its chapters as Clips (Google's key moments) and its script. */
+function videoSchema(v, url) {
+  const ver = verUrl(v);
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#video`,
+    name: v.titulo,
+    description: v.descripcion,
+    inLanguage: 'es-MX',
+    thumbnailUrl: [`${SITE_URL}${v.poster}`],
+    uploadDate: v.subido,
+    duration: v.duracion,
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    url: ver,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    isAccessibleForFree: true,
+    transcript: v.partes.map(([, , texto]) => texto).join(' '),
+    hasPart: v.partes.map(([s, nombre], i) => ({
+      '@type': 'Clip',
+      name: nombre,
+      startOffset: s,
+      endOffset: v.partes[i + 1]?.[0] ?? segundos(v.duracion),
+      url: `${ver}&t=${s}s`,
+    })),
+  };
+}
+
+/** 116 from «PT1M56S». */
+function segundos(iso) {
+  const [, m = '0', s = '0'] = iso.match(/PT(?:(\d+)M)?(?:(\d+)S)?/) ?? [];
+  return Number(m) * 60 + Number(s);
 }

@@ -3,6 +3,8 @@
  * them: each one's path, its page copy, its share card and its questions.
  * routes.js, the llms files and the pages all read this one list.
  */
+import { VIDEO_EQUILIBRIO } from './video-equilibrio.js';
+
 export const HERRAMIENTAS = {
   equilibrio: {
     slug: 'punto-de-equilibrio',
@@ -14,6 +16,7 @@ export const HERRAMIENTAS = {
     descripcion:
       'Calcula gratis cuánto tienes que vender al mes y al día para pagar tus gastos, y desde qué día del mes empiezas a ganar. Sin cuenta.',
     ogFondo: '#fffbcc',
+    video: VIDEO_EQUILIBRIO,
     preguntas: [
       [
         '¿Qué es el punto de equilibrio?',
