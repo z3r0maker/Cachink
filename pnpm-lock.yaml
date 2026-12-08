@@ -171,6 +171,9 @@ importers:
 
   apps/landing:
     dependencies:
+      '@xangarro/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       react:
         specifier: 18.3.1
         version: 18.3.1

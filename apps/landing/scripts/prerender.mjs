@@ -101,22 +101,24 @@ for (const route of ROUTES) {
     `$1${route.description}$2`,
   );
 
-  // A guide gets its own social card (generated into public/og/ by generate-og.mjs)
+  // A guide, and a route that names its `og` card, gets its own social card
+  // (generated into public/og/ by generate-og.mjs).
   const slug = route.path.match(/^\/recursos\/([a-z-]+)\/$/)?.[1];
   const article = slug && ARTICLE_BY_SLUG[slug];
-  if (article) {
+  const card = route.og ?? (article ? { slug, alt: article.title } : null);
+  if (card) {
     for (const ext of ['webp', 'png']) {
-      const file = resolve(root, 'public', ogImagePath(slug, ext).slice(1));
+      const file = resolve(root, 'public', ogImagePath(card.slug, ext).slice(1));
       if (!existsSync(file))
         failures.push(
           `✗  ${route.path} — missing social card ${file}; run scripts/generate-og.mjs`,
         );
-      html = html.replaceAll(`${SITE_URL}/og-image.${ext}`, `${SITE_URL}${ogImagePath(slug, ext)}`);
+      html = html.replaceAll(
+        `${SITE_URL}/og-image.${ext}`,
+        `${SITE_URL}${ogImagePath(card.slug, ext)}`,
+      );
     }
-    html = html.replaceAll(
-      'Xangarro — El mostrador cobra. Tú ves todo.',
-      `${article.title} · Xangarro`,
-    );
+    html = html.replaceAll('Xangarro — El mostrador cobra. Tú ves todo.', `${card.alt} · Xangarro`);
   }
 
   // A page that must not be indexed (the 404) says so and carries no canonical

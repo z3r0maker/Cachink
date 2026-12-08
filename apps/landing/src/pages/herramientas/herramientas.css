@@ -1,0 +1,654 @@
+/* The free calculators (L-12), as the canvas board «GrCalculadora» draws them. */
+.hz {
+  min-height: 100vh;
+  background: var(--offwhite);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.hz .mono {
+  font-variant-numeric: tabular-nums;
+}
+.hz-flex {
+  flex: 1;
+}
+.hz-trazo {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Header */
+.hz-header {
+  height: 76px;
+  box-sizing: border-box;
+  padding: 0 clamp(20px, 4.5vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--white);
+  border-bottom: var(--border-thin);
+}
+.hz-navlink {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: none;
+}
+.hz-navlink:hover {
+  color: var(--gray-600);
+}
+.hz-cta {
+  height: 48px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-14);
+  background: var(--yellow);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hz-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+.hz a:focus-visible,
+.hz button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Title */
+.hz main {
+  max-width: 1312px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 4.5vw, 64px) 56px;
+}
+.hz-cabeza {
+  max-width: 720px;
+  margin-bottom: 22px;
+}
+.hz-h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: var(--black);
+}
+.hz-sticker {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 0 14px 6px;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  border-radius: var(--r-14);
+  box-shadow: var(--shadow-hero);
+  transform: rotate(-1.5deg);
+}
+.hz-lead {
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* Two columns, one on a phone */
+.hz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+.hz-izq,
+.hz-der {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .hz-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .hz-navlink {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .hz-cta {
+    height: 42px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .hz-header {
+    gap: 12px;
+  }
+}
+
+/* Sliders */
+.hz-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border-radius: var(--r-20);
+  background: var(--white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hero);
+}
+.hz-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hz-barra-fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hz-barra-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hz-barra-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+}
+.hz-barra-ayuda {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.hz-barra-valor {
+  flex: none;
+  min-width: 96px;
+  text-align: right;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--black);
+}
+.hz input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--white);
+  border: var(--border-thin);
+  outline: none;
+  margin: 8px 0;
+}
+.hz input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  cursor: grab;
+}
+.hz input[type='range']::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  cursor: grab;
+}
+.hz input[type='range']:focus-visible {
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+
+/* The yellow result card */
+.hz-resultado {
+  box-sizing: border-box;
+  padding: 24px 26px;
+  border-radius: 24px;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0 var(--black);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--black);
+}
+.hz-res-titulo {
+  font-size: 15px;
+  font-weight: 800;
+}
+.hz-res-grande {
+  display: inline-block;
+  transform-origin: left center;
+  font-size: clamp(52px, 7vw, 76px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.hz-res-sufijo {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.hz-res-chico {
+  font-size: 16px;
+  font-weight: 700;
+}
+.hz-compartir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.hz-wa {
+  height: 48px;
+  padding: 0 18px 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--r-14);
+  background: var(--black);
+  border: var(--border-thick);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.hz-wa:hover {
+  transform: translate(-1px, -1px);
+  color: var(--white);
+}
+.hz-wa svg {
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hz-compartir-nota {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Don's black box */
+.hz-don {
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: var(--r-18);
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hz-don img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex: none;
+}
+.hz-don p {
+  margin: 0;
+  flex: 1;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+/* White cards: the month and the coins */
+.hz-card {
+  box-sizing: border-box;
+  padding: 20px 22px;
+  border-radius: var(--r-22);
+  background: var(--white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hero);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hz-eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gray-600);
+}
+.hz-cal-cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.hz-cal-textos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hz-cal-titulo {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+.hz-cal-titulo.rojo {
+  color: var(--red-ink);
+}
+.hz-cal-don {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  flex: none;
+  margin: -8px -4px -24px 0;
+}
+.hz-cal {
+  position: relative;
+  margin-top: 8px;
+  border: var(--border-thick);
+  border-radius: var(--r-14);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.hz-cal-aro {
+  position: absolute;
+  top: -12px;
+  width: 12px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--white);
+  border: var(--border-thick);
+}
+.hz-cal-aro.izq {
+  left: 22%;
+}
+.hz-cal-aro.der {
+  right: 22%;
+}
+.hz-cal-banda {
+  height: 34px;
+  border-radius: 11px 11px 0 0;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+}
+.hz-cal-dias {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.hz-dia {
+  height: 42px;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border-radius: var(--r-8);
+  border: var(--border-thin);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+}
+.hz-dia-marca {
+  align-self: flex-end;
+  font-size: 14px;
+  line-height: 1;
+}
+.hz-dia.paga,
+.hz-cuadro.paga {
+  background: var(--gray-200);
+  color: var(--black);
+}
+.hz-dia.pago,
+.hz-cuadro.pago {
+  background: var(--black);
+  color: var(--yellow);
+}
+.hz-dia.gana,
+.hz-cuadro.gana {
+  background: var(--yellow);
+  color: var(--black);
+}
+.hz-dia.mal {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+.hz-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.hz-leyenda > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.hz-cuadro {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  border: var(--border-thin);
+}
+
+/* Tiles */
+.hz-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 520px) {
+  .hz-dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hz-tile {
+  padding: 14px 16px;
+  border-radius: var(--r-16);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+}
+.hz-tile strong {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hz-tile.gris {
+  background: var(--gray-200);
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.hz-tile.amarillo {
+  background: var(--yellow);
+  box-shadow: var(--shadow-sm);
+}
+.hz-tile.rojo {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+.hz-tile-iconos {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.hz-tile-icono {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  display: grid;
+  place-items: center;
+}
+.hz-tile-txt {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+/* The coins */
+.hz-marca {
+  padding: 0 6px;
+  background: var(--yellow);
+  border-radius: 6px;
+  color: var(--black);
+}
+/* Ten coins in one row at any width: each takes a tenth of it, up to 52 px. */
+.hz-monedas {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 52px));
+  gap: clamp(3px, 1vw, 8px);
+}
+.hz-moneda {
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 3px solid var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  display: grid;
+  place-items: center;
+  font-size: clamp(12px, 2.6vw, 18px);
+  font-weight: 800;
+  color: var(--black);
+}
+@media (max-width: 520px) {
+  .hz-moneda {
+    border-width: 2px;
+  }
+}
+.hz-mil {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* La trampa / lo correcto */
+.hz-caso {
+  position: relative;
+  box-sizing: border-box;
+  padding: 18px;
+  border-radius: var(--r-18);
+  background: var(--white);
+  border: var(--border-thick);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+.hz-caso-tag {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.hz-caso-tag.rojo {
+  color: var(--red-ink);
+}
+.hz-caso-tag.verde {
+  color: #007e5e;
+}
+.hz-caso-que {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+}
+.hz-caso-cifra {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--black);
+}
+.hz-caso-nota {
+  font-size: 14px;
+  font-weight: 700;
+}
+.hz-sellito {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 58px;
+  height: 58px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 4px solid;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  animation: hzSello 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.5s;
+}
+.hz-sellito.no {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+.hz-sellito.ok {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: #007e5e;
+}
+
+/* Questions */
+.hz-faq {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 960px) {
+  .hz-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hz-faq-item {
+  padding: 18px 20px;
+  border-radius: var(--r-16);
+  background: var(--white);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hz-faq-item h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+}
+.hz-faq-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}

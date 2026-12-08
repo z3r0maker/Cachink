@@ -10,6 +10,7 @@
  * text a page must not publish.
  */
 import { COBRO_ABIERTO, PLANES, esPronto, signupUrl } from '../landing/planes.js';
+import { LISTA_HERRAMIENTAS, herramientaPath } from './pages/herramientas/datos.js';
 
 /** ADR-165: a plan that cannot be bought yet has no button, so no link to its signup. */
 const SIN_BOTON = PLANES.filter(esPronto).map((p) => `href="${signupUrl(p.id)}"`);
@@ -39,7 +40,7 @@ export const ROUTES = [
     type: 'website',
     changefreq: 'weekly',
     priority: '0.8',
-    sources: ['src/pages/Recursos.jsx'],
+    sources: ['src/pages/Recursos.jsx', 'src/pages/herramientas/EnRecursos.jsx'],
   },
   {
     path: '/recursos/sin-excel/',
@@ -89,6 +90,18 @@ export const ROUTES = [
     priority: '0.7',
     sources: ['src/pages/articles/VsExcel.jsx'],
   },
+  ...LISTA_HERRAMIENTAS.map((h) => ({
+    path: herramientaPath(h.slug),
+    outDir: `dist/herramientas/${h.slug}`,
+    title: `${h.nombre} gratis · Xangarro`,
+    description: h.descripcion,
+    smoke: h.preguntas[0][0],
+    og: { slug: h.slug, alt: h.titulo },
+    type: 'website',
+    changefreq: 'monthly',
+    priority: '0.8',
+    sources: ['src/pages/herramientas', '../../packages/domain/src/herramientas'],
+  })),
   {
     path: '/privacidad/',
     outDir: 'dist/privacidad',

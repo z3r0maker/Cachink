@@ -16,7 +16,8 @@
     "./financials": "./src/financials/index.ts",
     "./comprobante": "./src/comprobante/index.ts",
     "./usage": "./src/usage/index.ts",
-    "./corp": "./src/corp/index.ts"
+    "./corp": "./src/corp/index.ts",
+    "./herramientas": "./src/herramientas/index.ts"
   },
   "scripts": {
     "build": "tsc --build",

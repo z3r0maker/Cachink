@@ -248,9 +248,15 @@
 
 ### L-12 Páginas por giro, guías nuevas y calculadoras [media]
 
-- [ ] Status · **Blocked by:** the owner's review of the two boards on the canvas page «Páginas por
-      giro y calculadoras (L-12)»: `GrPagina` (one template, three giros) and `GrCalculadora` (punto de
-      equilibrio, precio y margen), drawn 2026-12-07 (ADR-117)
+- [ ] Status · in progress. The owner approved the boards `GrPagina`, `GrCalculadora` and
+      `GrCompartir` on 2026-12-08 (ADR-117).
+- Done 2026-12-08 · the two calculators: `/herramientas/punto-de-equilibrio/` and
+  `/herramientas/precio-y-margen/` (`src/pages/herramientas/`), the maths in
+  `@xangarro/domain/herramientas` with its tests, a PNG-first share card each
+  (`scripts/og-herramienta.mjs`, Codex's drawings in `scripts/og-art/`), WebApplication + FAQPage
+  schema, both in the sitemap, `llms.txt`, `llms-full.txt` and on `/recursos/`. Share opens WhatsApp
+  with the text, in one click (the board's preview bubble is the canvas's note, not a screen).
+- **Still open:** the giro pages from `GrPagina` and the four guides below.
 - **Context:** Search Console shows no impressions for the giro and task queries the product
   answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
   papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de

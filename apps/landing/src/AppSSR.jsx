@@ -20,6 +20,8 @@ import Terminos from './pages/legal/Terminos.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Acerca from './pages/Acerca.jsx';
 import Soporte from './pages/Soporte.jsx';
+import PuntoEquilibrio from './pages/herramientas/PuntoEquilibrio.jsx';
+import PrecioMargen from './pages/herramientas/PrecioMargen.jsx';
 
 function HomePage() {
   return (
@@ -41,6 +43,8 @@ export default function AppSSR({ route = '/' }) {
   if (clean === '/recursos/nif') return <NIF />;
   if (clean === '/recursos/errores-caja') return <ErroresCaja />;
   if (clean === '/recursos/vs-excel') return <VsExcel />;
+  if (clean === '/herramientas/punto-de-equilibrio') return <PuntoEquilibrio />;
+  if (clean === '/herramientas/precio-y-margen') return <PrecioMargen />;
   if (clean === '/recursos') return <Recursos />;
   if (clean === '/privacidad') return <Privacidad />;
   if (clean === '/privacidad/arco') return <Arco />;
