@@ -12,6 +12,7 @@
 import { COBRO_ABIERTO, PLANES, esPronto, signupUrl } from '../landing/planes.js';
 import { LISTA_HERRAMIENTAS, herramientaPath } from './pages/herramientas/datos.js';
 import { PREGUNTAS, PUNTO_DE_VENTA } from './pages/punto-de-venta/datos.js';
+import { RUTAS_GUIAS } from './routes-guias.js';
 
 /** ADR-165: a plan that cannot be bought yet has no button, so no link to its signup. */
 const SIN_BOTON = PLANES.filter(esPronto).map((p) => `href="${signupUrl(p.id)}"`);
@@ -91,6 +92,7 @@ export const ROUTES = [
     priority: '0.7',
     sources: ['src/pages/articles/VsExcel.jsx'],
   },
+  ...RUTAS_GUIAS,
   {
     path: PUNTO_DE_VENTA.path,
     outDir: `dist/${PUNTO_DE_VENTA.slug}`,

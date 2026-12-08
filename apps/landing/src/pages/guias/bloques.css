@@ -1,0 +1,300 @@
+/* The guides' repeated blocks: buttons, mistakes, the black box, questions, side cards. */
+.gu-btn {
+  min-height: 48px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--r-14);
+  background: var(--yellow);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: none;
+}
+.gu-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+.gu-btn-blanco {
+  min-height: 44px;
+  background: var(--white);
+  border: var(--border-thin);
+  box-shadow: none;
+  font-size: 15px;
+}
+.gu-btn-blanco:hover {
+  background: var(--yellow);
+}
+
+/* Los errores que más cuestan */
+.gu-errores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.gu-err {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-20);
+  border: var(--quieto);
+  overflow: hidden;
+  background: var(--white);
+}
+.gu-mal,
+.gu-bien {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 14px;
+}
+.gu-mal {
+  background: var(--red-soft);
+}
+.gu-bien {
+  padding: 14px 18px 16px;
+  flex: 1;
+}
+.gu-rot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--black);
+}
+.gu-ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  background: var(--green-ink);
+}
+.gu-ico path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gu-mal .gu-ico {
+  background: var(--red-ink);
+}
+.gu-mal strong {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-bien .gu-t {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* The black Xangarro box */
+.gu-xg {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
+}
+.gu-dib {
+  width: 180px;
+  height: 180px;
+  flex: none;
+  border-radius: var(--r-16);
+  border: 2px solid var(--white);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.gu-dib img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+.gu-xg-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.gu-marca {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  color: var(--yellow);
+}
+.gu .gu-xg h2 {
+  color: var(--white);
+  font-size: 28px;
+}
+.gu-xg p {
+  margin: 0;
+  color: var(--white);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.gu-xg .gu-btn {
+  border-color: var(--white);
+  box-shadow: 3px 3px 0 var(--white);
+}
+
+/* Preguntas frecuentes */
+.gu-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gu-preg {
+  padding: 16px 20px;
+  border-radius: var(--r-20);
+  background: var(--white);
+  border: var(--quieto);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gu-preg h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-preg p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* Side column: «En esta guía» and the two cards */
+.gu-toc {
+  padding: 16px 22px;
+  border-radius: var(--r-20);
+  background: var(--white);
+  border: var(--quieto);
+  display: flex;
+  flex-direction: column;
+}
+.gu-toc .gu-lbl {
+  color: var(--gray-600);
+  padding-bottom: 4px;
+}
+.gu-toc a,
+.gu-tocm nav a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--black);
+  border-top: 1.5px solid var(--gray-100);
+}
+.gu-toc a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 9999px;
+  border: 1.5px solid var(--gray-400);
+}
+.gu-toc a.on {
+  font-weight: 800;
+}
+.gu-toc a.on::before {
+  background: var(--yellow);
+  border-color: var(--black);
+}
+.gu-mini {
+  padding: 20px 22px;
+  border-radius: var(--r-20);
+  border: var(--quieto);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--black);
+}
+.gu-mini-pv {
+  background: var(--white);
+}
+.gu-mini strong {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gu-mini .gu-t {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.gu-mini .gu-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Otras guías */
+.gu-rel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.gu-rel a {
+  padding: 18px;
+  border-radius: var(--r-20);
+  background: var(--white);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--black);
+}
+.gu-rel a:hover {
+  box-shadow: var(--shadow-sm);
+}
+.gu-rel .gu-lbl {
+  font-size: 11px;
+  color: var(--gray-600);
+}
+.gu-rel strong {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+.gu-d {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gu-ir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.gu-tocm {
+  display: none;
+}

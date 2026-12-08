@@ -1,0 +1,143 @@
+/* The guides on narrower screens: the phone as the board «GrGuiaCorteMovil» draws it. */
+@media (max-width: 1280px) {
+  .gu-wrap {
+    padding: 40px clamp(20px, 4.5vw, 64px) 64px;
+    grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
+    column-gap: 48px;
+  }
+}
+
+/* One column: the side cards move between the questions and «Otras guías». */
+@media (max-width: 1023px) {
+  .gu-wrap {
+    grid-template-columns: minmax(0, 760px);
+    row-gap: 28px;
+  }
+  .gu-art,
+  .gu-lado,
+  .gu-otras {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .gu-lado {
+    position: static;
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .gu-toc {
+    display: none;
+  }
+  .gu-tocm {
+    display: block;
+    border-radius: var(--r-20);
+    background: var(--white);
+    border: var(--border-thin);
+  }
+  .gu-tocm summary {
+    min-height: 52px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--black);
+    cursor: pointer;
+  }
+  .gu-tocm summary::-webkit-details-marker {
+    display: none;
+  }
+  .gu-tocm[open] summary .gu-trazo {
+    transform: rotate(180deg);
+  }
+  .gu-partes {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-600);
+  }
+  .gu-tocm nav {
+    display: flex;
+    flex-direction: column;
+    padding: 0 18px 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gu-wrap {
+    padding: 8px 16px 48px;
+  }
+  .gu-art {
+    gap: 28px;
+  }
+  .gu h1 {
+    font-size: 34px;
+    letter-spacing: -0.04em;
+  }
+  .gu .hz-sticker {
+    border-radius: var(--r-12);
+    padding: 0 10px 4px;
+    box-shadow: var(--shadow-card);
+  }
+  .gu-lead {
+    font-size: 17px;
+  }
+  .gu-meta {
+    font-size: 13px;
+  }
+  .gu-corta {
+    padding: 18px;
+  }
+  .gu-corta p {
+    font-size: 16px;
+  }
+  .gu h2 {
+    font-size: 26px;
+  }
+  .gu-vis {
+    padding: 16px 14px 18px;
+    gap: 16px;
+  }
+  .gu-paso {
+    padding: 16px;
+    gap: 14px;
+  }
+  .gu-num {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  .gu-paso h3 {
+    font-size: 18px;
+  }
+  .gu-paso p {
+    font-size: 15px;
+  }
+  .gu-errores,
+  .gu-rel,
+  .gu-lado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gu-xg {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 20px;
+  }
+  .gu-dib {
+    width: 128px;
+    height: 128px;
+  }
+  .gu-dib img {
+    width: 142px;
+    height: 142px;
+  }
+  .gu .gu-xg h2 {
+    font-size: 24px;
+  }
+  .gu-xg p {
+    font-size: 16px;
+  }
+}

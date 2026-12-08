@@ -1,0 +1,234 @@
+/* The printable corte de caja sheet (L-12, canvas board «GrFormatoCorte»): letter size. */
+@page {
+  size: letter;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.fm {
+  width: 816px;
+  height: 1056px;
+  padding: 34px 48px 28px;
+  background: #ffffff;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+.fm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #ffd60a;
+  border: 3px solid #0d0d0d;
+  box-shadow: 4px 4px 0 #0d0d0d;
+}
+.fm-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.coin {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 9999px;
+  background: #ffd60a;
+  border: 3px solid #0d0d0d;
+  box-shadow: 2px 2px 0 #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+/* mark-flat.svg's disc is 790/1024 of its box: scale so the disc fills the coin */
+.coin svg {
+  flex: none;
+  width: 47px;
+  height: 47px;
+}
+.coin.chica {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+  box-shadow: none;
+}
+.coin.chica svg {
+  width: 20px;
+  height: 20px;
+}
+.fm-wm {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fm-wm b {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.fm-wm span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.fm-h {
+  font-family: 'Anton', sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+.fm-campos {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1.4fr 1fr;
+  gap: 16px;
+}
+.fm-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.fm-campo span {
+  height: 26px;
+  border-bottom: 2px solid #0d0d0d;
+}
+.fm-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+}
+.fm-der {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fm-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fm-t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.fm-n {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 9999px;
+  background: #0d0d0d;
+  color: #ffd60a;
+  display: grid;
+  place-items: center;
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+}
+.fm-pista {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #3a3a37;
+}
+.fm-row {
+  display: grid;
+  grid-template-columns: 16px 1fr 132px;
+  align-items: end;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.fm-row .s {
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  padding-bottom: 6px;
+}
+.fm-row .t {
+  padding-bottom: 7px;
+}
+.fm-row.solo {
+  grid-template-columns: 1fr 132px;
+  margin-top: 4px;
+}
+.fm-box {
+  height: 32px;
+  border: 2px solid #0d0d0d;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.fm-row.tot .fm-box {
+  background: #fff3a3;
+  border-width: 2.5px;
+}
+.fm-row.tot .t {
+  font-weight: 800;
+}
+.fm-den,
+.fm-sub {
+  display: grid;
+  grid-template-columns: 84px 1fr 14px 1.15fr;
+  gap: 6px;
+}
+.fm-den {
+  align-items: center;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.fm-den b {
+  font-weight: 800;
+}
+.fm-den .c {
+  height: 30px;
+  border: 1.5px solid #0d0d0d;
+  border-radius: 5px;
+  position: relative;
+}
+.fm-den .c.i::before {
+  content: '$';
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  font-weight: 800;
+}
+.fm-den .igual {
+  text-align: center;
+}
+.fm-sub {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #3a3a37;
+  margin-top: 4px;
+}

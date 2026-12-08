@@ -7,6 +7,8 @@ import { resumenApps } from '../../landing/tiendas.js';
 import { PLANES_NOTAS, planesDetalle } from './planes-text.js';
 import { LISTA_HERRAMIENTAS, herramientaPath } from '../pages/herramientas/datos.js';
 import { PREGUNTAS, PUNTO_DE_VENTA } from '../pages/punto-de-venta/datos.js';
+import { GUIAS } from '../pages/guias/datos.js';
+import { ARTICLE_BY_SLUG } from '../articles.js';
 
 const faqText = () => FAQ_ITEMS.map(({ q, a }) => `**${q}**\n${a}`).join('\n\n');
 
@@ -143,6 +145,17 @@ ${LISTA_HERRAMIENTAS.map(
       .join('\n')}`,
 ).join('\n\n')}`;
 
+// The how-to guides: each one's short answer and questions, as the page shows them.
+const guias = (siteUrl) =>
+  `## Guías paso a paso
+
+${GUIAS.map(
+  (g) =>
+    `### ${ARTICLE_BY_SLUG[g.slug].title}\n\n${siteUrl}/recursos/${g.slug}/. ${g.corta}\n\n${g.preguntas
+      .map(([q, a]) => `- **${q}** ${a}`)
+      .join('\n')}`,
+).join('\n\n')}`;
+
 const pie = (siteUrl) =>
   `*Ver también: ${siteUrl}/llms.txt (resumen corto) · ${siteUrl}/recursos/ (artículos y guías para emprendedores)*`;
 
@@ -158,6 +171,7 @@ const SECCIONES = [
   faq,
   puntoDeVenta,
   calculadoras,
+  guias,
   equipo,
   contacto,
   pie,
