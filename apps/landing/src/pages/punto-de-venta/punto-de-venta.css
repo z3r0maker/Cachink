@@ -3,6 +3,7 @@
  * (.a-stamp, .a-pay, .a-valA/B, .a-live: home/motion.css). */
 
 .pv {
+  --hz-col: 1440px;
   --pv-pad: clamp(20px, 4.5vw, 64px);
   --pv-verde: #1f9d55;
   --pv-verde-suave: #e4f6ea;

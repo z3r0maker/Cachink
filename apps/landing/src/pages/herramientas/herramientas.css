@@ -21,10 +21,13 @@
 }
 
 /* Header */
+/* The header runs edge to edge, but its logo and button sit on the page's
+ * content column (--hz-col, the calculators' 1312px unless a page sets it). */
 .hz-header {
+  --hz-pad: clamp(20px, 4.5vw, 64px);
   height: 76px;
   box-sizing: border-box;
-  padding: 0 clamp(20px, 4.5vw, 64px);
+  padding: 0 max(var(--hz-pad), calc((100% - var(--hz-col, 1312px)) / 2 + var(--hz-pad)));
   display: flex;
   align-items: center;
   gap: 28px;

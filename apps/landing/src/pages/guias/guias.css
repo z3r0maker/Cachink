@@ -1,5 +1,6 @@
 /* The how-to guides (L-12), as the canvas boards «GrGuia*» draw them. */
 .gu {
+  --hz-col: 1440px;
   --peach: #ffe8d6;
   --green-ink: #007e5e;
   --quieto: 2px solid var(--gray-200);
