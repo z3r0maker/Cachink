@@ -261,8 +261,19 @@
   6-second loop with the printed ticket, reusing the calculators' ticket), the strip, the four
   cards with Codex's drawings, the questions and the sign-up box. WebPage about `/#app` + FAQPage
   schema, its share card, the sitemap, `llms.txt`, `llms-full.txt` and a link in the home footer.
+- Done 2026-12-08 · the four guides, as the boards `GrGuiaCorte`, `GrGuiaFiado`,
+  `GrGuiaInventario`, `GrGuiaPrecio` and the phone board `GrGuiaCorteMovil` draw them (owner
+  approved 2026-12-08): `/recursos/corte-de-caja/`, `/recursos/fiado/`, `/recursos/inventario/`
+  and `/recursos/precio-de-venta/`, one responsive template (`src/pages/guias/`) with the short
+  answer, the guide's own picture, the steps, the mistakes, the Xangarro box, the questions and a
+  side column with «En esta guía» and two free tools. The corte guide offers the printable sheet
+  `GrFormatoCorte` (`public/formatos/corte-de-caja.pdf`, letter size, with the QR to
+  `/punto-de-venta/`), built by `scripts/generate-formato.mjs`; the precio guide carries the price
+  calculator's two sliders, live on `calcularPrecio`. Article + HowTo + FAQPage schema, a share
+  card each, the sitemap, `llms.txt`, `llms-full.txt` (each short answer and its questions) and
+  the `/recursos/` index.
 - **Still open:** one page per giro under `/punto-de-venta/<giro>/` with its own content (no board
-  draws them yet: the approved board is the single page above), and the four guides below.
+  draws them yet: the approved board is the single page above).
 - **Context:** Search Console shows no impressions for the giro and task queries the product
   answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
   papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de

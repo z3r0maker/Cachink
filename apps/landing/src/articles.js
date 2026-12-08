@@ -5,6 +5,51 @@
  * `blurb` is the longer card text on the index.
  */
 export const ARTICLES = [
+  // The four how-to guides (L-12); their pages are src/pages/guias/.
+  {
+    slug: 'corte-de-caja',
+    badge: 'Control de caja',
+    title: 'Cómo hacer el corte de caja, paso a paso',
+    description:
+      'Cómo hacer el corte de caja de tu negocio paso a paso: qué sumar, qué restar, cómo contar el efectivo y un formato gratis para imprimir.',
+    blurb:
+      'Cuenta, compara y sabe de qué turno fue el faltante. Con un formato de corte de caja gratis para imprimir.',
+    readTime: '6 min',
+    datePublished: '2026-12-08',
+  },
+  {
+    slug: 'fiado',
+    badge: 'Cobranza',
+    title: 'Cómo llevar el fiado sin perder dinero',
+    description:
+      'Cómo llevar el fiado de tu tienda sin perder dinero: qué anotar, cómo cobrar en abonos, cuánto fiar y los errores que más cuestan.',
+    blurb:
+      'Quién te debe, cuánto y desde cuándo: qué anotar, cómo cobrar en abonos y cuánto fiar sin que te duela.',
+    readTime: '5 min',
+    datePublished: '2026-12-08',
+  },
+  {
+    slug: 'inventario',
+    badge: 'Inventario',
+    title: 'Cómo llevar el inventario de tu tienda',
+    description:
+      'Cómo llevar el inventario de tu tienda sin contarlo todo: por pieza, kilo o litro, entradas, merma y un mínimo para saber qué resurtir.',
+    blurb:
+      'Pieza, kilo y litro, sin contar la tienda entera: registra lo que entra, cuenta poco y seguido, y sabe qué resurtir.',
+    readTime: '6 min',
+    datePublished: '2026-12-08',
+  },
+  {
+    slug: 'precio-de-venta',
+    badge: 'Precios',
+    title: 'Cómo calcular el precio de venta',
+    description:
+      'Cómo calcular el precio de venta de un producto: divide el costo entre 1 menos el margen. Con ejemplo, calculadora y los errores comunes.',
+    blurb:
+      'Divide, no sumes: el precio que sí te deja ganar, con un ejemplo y la calculadora para tu producto.',
+    readTime: '5 min',
+    datePublished: '2026-12-08',
+  },
   {
     slug: 'sin-excel',
     badge: 'Guía práctica',

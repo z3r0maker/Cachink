@@ -9,6 +9,12 @@ import './pages/herramientas/meta.css';
 import './pages/punto-de-venta/punto-de-venta.css';
 import './pages/punto-de-venta/aparatos.css';
 import './pages/punto-de-venta/secciones.css';
+import './pages/guias/guias.css';
+import './pages/guias/bloques.css';
+import './pages/guias/dibujos-corte.css';
+import './pages/guias/dibujos-tienda.css';
+import './pages/guias/dibujos-precio.css';
+import './pages/guias/movil.css';
 import { HashScroll } from './hash-scroll.jsx';
 import { UtmPassthrough } from './utm.jsx';
 
@@ -32,6 +38,14 @@ async function mountApp() {
     Component = (await import('./pages/articles/ErroresCaja.jsx')).default;
   } else if (path === '/recursos/vs-excel') {
     Component = (await import('./pages/articles/VsExcel.jsx')).default;
+  } else if (path === '/recursos/corte-de-caja') {
+    Component = (await import('./pages/guias/CorteDeCaja.jsx')).default;
+  } else if (path === '/recursos/fiado') {
+    Component = (await import('./pages/guias/Fiado.jsx')).default;
+  } else if (path === '/recursos/inventario') {
+    Component = (await import('./pages/guias/Inventario.jsx')).default;
+  } else if (path === '/recursos/precio-de-venta') {
+    Component = (await import('./pages/guias/PrecioDeVenta.jsx')).default;
   } else if (path === '/privacidad') {
     Component = (await import('./pages/legal/Privacidad.jsx')).default;
   } else if (path === '/privacidad/arco') {

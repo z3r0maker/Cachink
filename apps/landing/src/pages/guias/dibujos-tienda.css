@@ -1,0 +1,247 @@
+/* The fiado notebook and account, and the inventario units and count. */
+.gu-vf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.gu-vf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.gu-libreta {
+  padding: 8px 18px 18px 44px;
+  border-radius: 6px;
+  border: var(--border-thin);
+  background:
+    linear-gradient(90deg, transparent 30px, #ffb3b8 30px, #ffb3b8 32px, transparent 32px),
+    var(--white);
+  transform: rotate(-1deg);
+}
+.gu-libreta span {
+  display: block;
+  height: 34px;
+  line-height: 34px;
+  border-bottom: 1.5px solid #b9c8f0;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 17px;
+  color: #2b3a8c;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gu-libreta span:nth-child(odd) {
+  transform: rotate(-0.6deg);
+}
+.gu-libreta span:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+.gu-vf-duda {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.gu-cuenta {
+  padding: 16px 18px;
+  border-radius: var(--r-16);
+  background: var(--white);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+}
+.gu-cuenta-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: var(--border-thin);
+}
+.gu-cliente {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+}
+.gu-avatar {
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  background: var(--red-soft);
+  border: var(--border-thin);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.gu-debe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.gu-debe span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gray-600);
+}
+.gu-debe strong {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.gu-mov {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1.5px dashed var(--gray-200);
+  font-size: 15px;
+}
+.gu-mov > .mono:first-child {
+  font-size: 13px;
+  font-weight: 700;
+}
+.gu-mov-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gu-mov-txt span {
+  font-size: 12px;
+  font-weight: 700;
+}
+.gu-cuenta .gu-pill {
+  margin-top: 12px;
+}
+
+/* Inventario */
+.gu-vi {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.gu-unidades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.gu-unidad {
+  padding: 16px;
+  border-radius: var(--r-16);
+  background: var(--white);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gu-unidad strong {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.gu-chip {
+  align-self: flex-start;
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1.5px solid var(--black);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.gu-quedan {
+  display: flex;
+  flex-direction: column;
+}
+.gu-quedan span:first-child {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gray-600);
+}
+.gu-quedan .mono {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gu-vi-semana {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gu-vi-pasos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gu-vi-paso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--r-12);
+  background: var(--white);
+  border: var(--border-thin);
+}
+.gu-vi-paso.fin {
+  background: var(--yellow);
+}
+.gu-vi-paso span:first-child {
+  font-size: 12px;
+  font-weight: 800;
+}
+.gu-vi-paso .mono {
+  font-size: 22px;
+  font-weight: 800;
+}
+.gu-vi-conto {
+  font-size: 15px;
+  padding: 0 4px;
+}
+.gu-vi-pasos .gu-pill {
+  align-self: center;
+  min-height: 34px;
+  font-size: 14px;
+}
+.gu-resurtir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--r-14);
+  background: var(--offwhite);
+  border: var(--border-thin);
+}
+.gu-resurtir-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+}
+.gu-resurtir-txt span {
+  font-size: 14px;
+  font-weight: 700;
+}
+.gu-pill-alerta {
+  align-self: center;
+  min-height: 32px;
+  background: var(--red-soft);
+  border: 1.5px solid var(--red-ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.gu-alerta-fondo {
+  fill: var(--red-ink);
+}
+.gu-alerta-signo {
+  stroke: var(--white);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
