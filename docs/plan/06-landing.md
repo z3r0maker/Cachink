@@ -234,6 +234,11 @@
     Excel?», «¿Qué hago con mis datos de Excel?» and «Preguntas rápidas», now a shared
     `PreguntasRapidas` with a FAQPage node (`buildFaqSchema`) that the NIF guide uses too. The URL
     `/recursos/sin-excel/` is unchanged.
+  - Done: 2026-12-07 · Lighthouse's new «agentic browsing» category failed its llms-txt audit on
+    every page (`llms.txt` listed URLs as plain text). `llms.txt` now follows llmstxt.org: the
+    summary is the blockquote, and Documentación, Guías (every guide from `src/articles.js`, title
+    and description), contacto and Optional are lists of Markdown links; the build fails when a
+    guide's link is missing (`checkCrawlerFiles`).
 - **Follow-up:** the eyebrow and FAQ wording is new copy, not yet on the canvas boards; the boards
   and `docs/design/el-mostrador.md` should take it. Re-read Search Console 4–6 weeks after the
   deploy (target: sin-excel on page 1, first impressions for «punto de venta»).

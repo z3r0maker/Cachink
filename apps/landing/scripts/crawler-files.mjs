@@ -93,10 +93,13 @@ const missing = (file, text, needles, label) =>
 /**
  * The generated files must carry what the page carries: every route in the
  * sitemap, every plan and every FAQ question in the llms files, every
- * public profile in the full one.
+ * public profile in the full one, and every guide as a Markdown link in
+ * llms.txt (the llms.txt convention; Lighthouse's llms-txt audit needs links).
  */
-export function checkCrawlerFiles(files, { routes, siteUrl, planes, faq, profiles, authors }) {
-  const full = files['llms-full.txt'];
+export function checkCrawlerFiles(
+  files,
+  { routes, siteUrl, planes, faq, profiles, authors, articles },
+) {
   const nombres = planes.map((p) => p.nombre);
   return [
     ...missing(
@@ -106,6 +109,19 @@ export function checkCrawlerFiles(files, { routes, siteUrl, planes, faq, profile
       'route',
     ),
     ...missing('llms.txt', files['llms.txt'], nombres, 'plan'),
+    ...missing(
+      'llms.txt',
+      files['llms.txt'],
+      articles.map((a) => `](${siteUrl}/recursos/${a.slug}/)`),
+      'guide link',
+    ),
+    ...checkLlmsFull(files['llms-full.txt'], { nombres, faq, profiles, authors }),
+  ];
+}
+
+/** llms-full.txt names every plan, FAQ question, public profile and founder. */
+function checkLlmsFull(full, { nombres, faq, profiles, authors }) {
+  return [
     ...missing('llms-full.txt', full, nombres, 'plan'),
     ...missing(
       'llms-full.txt',

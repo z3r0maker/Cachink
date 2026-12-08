@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { ROUTES } from '../src/routes.js';
 import { PLANES } from '../landing/planes.js';
-import { ARTICLE_BY_SLUG, ogImagePath } from '../src/articles.js';
+import { ARTICLES, ARTICLE_BY_SLUG, ogImagePath } from '../src/articles.js';
 import { placeholdersIn } from './placeholders.mjs';
 import { SOCIAL_PROFILES } from '../landing/social.js';
 import { AUTHORS } from '../landing/authors.js';
@@ -169,6 +169,7 @@ crawlerFailures.push(
     faq: FAQ_ITEMS,
     profiles: SOCIAL_PROFILES,
     authors: AUTHORS,
+    articles: ARTICLES,
   }),
 );
 if (crawlerFailures.length > 0) {
