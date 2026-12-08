@@ -6,6 +6,8 @@
   --pv-pad: clamp(20px, 4.5vw, 64px);
   --pv-verde: #1f9d55;
   --pv-verde-suave: #e4f6ea;
+  /* the stamp's ink on --pv-verde-suave: 4.8:1 (the bright green is 3.1:1) */
+  --pv-verde-tinta: #137a42;
 }
 /* Full width, as the board draws it: the strip runs edge to edge. */
 .hz.pv main {
@@ -186,14 +188,14 @@
   height: 132px;
   box-sizing: border-box;
   border-radius: 9999px;
-  border: 5px solid var(--pv-verde);
+  border: 5px solid var(--pv-verde-tinta);
   background: var(--pv-verde-suave);
   display: grid;
   place-items: center;
   font-family: Anton, Impact, sans-serif;
   font-size: 23px;
   letter-spacing: 0.03em;
-  color: var(--pv-verde);
+  color: var(--pv-verde-tinta);
   box-shadow: 4px 4px 0 var(--black);
 }
 .pv-vuela {
