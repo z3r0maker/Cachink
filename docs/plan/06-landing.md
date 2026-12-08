@@ -239,9 +239,12 @@
     summary is the blockquote, and Documentación, Guías (every guide from `src/articles.js`, title
     and description), contacto and Optional are lists of Markdown links; the build fails when a
     guide's link is missing (`checkCrawlerFiles`).
-- **Follow-up:** the eyebrow and FAQ wording is new copy, not yet on the canvas boards; the boards
-  and `docs/design/el-mostrador.md` should take it. Re-read Search Console 4–6 weeks after the
-  deploy (target: sin-excel on page 1, first impressions for «punto de venta»).
+- **Done 2026-12-08:** the canvas took the new copy. `LandingHero` and `LandingMovil` open with
+  the defining sentence and end on «hasta tus estados financieros NIF»; `LandingDon` and
+  `LandingMovil` name «Don Cuentas, tu asesor con IA». The section eyebrows and the FAQ have no
+  board, and `docs/design/el-mostrador.md` holds no landing copy, so neither had anything to take.
+- **Follow-up:** re-read Search Console 4–6 weeks after the deploy (target: sin-excel on page 1,
+  first impressions for «punto de venta»).
 
 ### L-12 Páginas por giro, guías nuevas y calculadoras [media]
 
