@@ -6,4 +6,5 @@
 export const SOCIAL_PROFILES = [
   { name: 'Instagram', handle: '@xangarro.mx', url: 'https://www.instagram.com/xangarro.mx/' },
   { name: 'Facebook', handle: '/xangarro', url: 'https://www.facebook.com/xangarro/' },
+  { name: 'YouTube', handle: '@xangarro', url: 'https://www.youtube.com/@xangarro' },
 ];
