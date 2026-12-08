@@ -21,6 +21,7 @@ import { ARTICLES } from '../src/articles.js';
 import { ogCardHtml } from './og-card.mjs';
 import { ogHerramientaHtml } from './og-herramienta.mjs';
 import { LISTA_HERRAMIENTAS } from '../src/pages/herramientas/datos.js';
+import { PUNTO_DE_VENTA } from '../src/pages/punto-de-venta/datos.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECKS = ['Gratis para siempre', 'Sin tarjeta', 'En español y en pesos'];
@@ -49,6 +50,7 @@ const CARDS = [
 ].map(([base, card]) => [base, ogCardHtml(card)]);
 
 for (const h of LISTA_HERRAMIENTAS) CARDS.push([`public/og/${h.slug}`, ogHerramientaHtml(h)]);
+CARDS.push([`public/og/${PUNTO_DE_VENTA.slug}`, ogHerramientaHtml(PUNTO_DE_VENTA)]);
 
 const kb = (f) => (statSync(f).size / 1024).toFixed(0);
 

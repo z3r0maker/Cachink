@@ -31,7 +31,7 @@ body { background: #f7f7f5; font-family: 'Plus Jakarta Sans', sans-serif; color:
 .liga { align-self: flex-start; height: 46px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 9999px; background: #0d0d0d; color: #ffffff; font-size: 20px; font-weight: 800; }
 `;
 
-/** `h` is a calculator from src/pages/herramientas/datos.js. */
+/** `h` is a calculator from src/pages/herramientas/datos.js, or /punto-de-venta/ (its datos.js). */
 export function ogHerramientaHtml(h) {
   const art = readFileSync(resolve(here, 'og-art', `${h.slug}.webp`)).toString('base64');
   return `<!doctype html><html lang="es-MX"><head><meta charset="utf-8">
@@ -44,7 +44,7 @@ export function ogHerramientaHtml(h) {
     <h1 class="h1">${esc(h.h1[0])} <span class="sticker">${esc(h.h1[1])}</span></h1>
     <p class="sub">${esc(h.ogSub)}</p>
     <span class="flex"></span>
-    <span class="liga">xangarro.mx/herramientas/${esc(h.slug)}</span>
+    <span class="liga">${esc(h.liga ?? `xangarro.mx/herramientas/${h.slug}`)}</span>
   </div>
 </div></body></html>`;
 }
