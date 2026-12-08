@@ -98,7 +98,10 @@ const nextConfig = {
   typedRoutes: true,
   // Sentry's Node SDK (B-18) loads Node built-ins at run time; bundling it
   // breaks. Keep it external on the Node server…
-  serverExternalPackages: ['@sentry/node'],
+  // `exceljs` too: the patched `unzipper` it reads xlsx with (GHSA-2756-j7rr-9464)
+  // has an optional `require('@aws-sdk/client-s3')` that webpack cannot resolve.
+  // Loaded by Node at run time, that branch is never taken.
+  serverExternalPackages: ['@sentry/node', 'exceljs'],
   webpack: (config, { nextRuntime }) => {
     // Coverage build only: the minifier rewrites structure — `if/else` into
     // `a ? b : c`, statements into sequences — and coverage reads statements
