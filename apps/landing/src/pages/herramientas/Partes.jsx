@@ -9,6 +9,7 @@ import { signupUrl } from '../../../landing/planes.js';
 import { TRAZOS } from './iconos.js';
 import { whatsappUrl } from './formato.js';
 import { herramientaSchema } from './schema.js';
+import { Video } from './Video.jsx';
 
 /** A Lucide path at `size` px, in the current colour. */
 export function Trazo({ d, size = 18 }) {
@@ -69,6 +70,7 @@ export function Marco({ herramienta, children }) {
           <p className="hz-lead">{lead}</p>
         </div>
         {children}
+        {herramienta.video ? <Video video={herramienta.video} /> : null}
         <section className="hz-faq" aria-label="Preguntas frecuentes">
           {herramienta.preguntas.map(([q, a]) => (
             <div key={q} className="hz-faq-item">

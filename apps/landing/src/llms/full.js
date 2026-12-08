@@ -6,6 +6,7 @@ import { DEFINICION, EMPRESA, NOMBRE_ORIGEN } from '../../landing/empresa.js';
 import { resumenApps } from '../../landing/tiendas.js';
 import { PLANES_NOTAS, planesDetalle } from './planes-text.js';
 import { LISTA_HERRAMIENTAS, herramientaPath } from '../pages/herramientas/datos.js';
+import { verUrl } from '../pages/herramientas/video-equilibrio.js';
 import { PREGUNTAS, PUNTO_DE_VENTA } from '../pages/punto-de-venta/datos.js';
 import { GUIAS } from '../pages/guias/datos.js';
 import { ARTICLE_BY_SLUG } from '../articles.js';
@@ -142,8 +143,11 @@ ${LISTA_HERRAMIENTAS.map(
   (h) =>
     `### ${h.nombre}\n\n${siteUrl}${herramientaPath(h.slug)}. ${h.descripcion}\n\n${h.preguntas
       .map(([q, a]) => `- **${q}** ${a}`)
-      .join('\n')}`,
+      .join('\n')}${h.video ? `\n\n${videoLinea(h.video)}` : ''}`,
 ).join('\n\n')}`;
+
+// A calculator's explainer video: where to watch it and what it says, in one line.
+const videoLinea = (v) => `Video (${v.largo}): «${v.titulo}», ${verUrl(v)}. ${v.descripcion}`;
 
 // The how-to guides: each one's short answer and questions, as the page shows them.
 const guias = (siteUrl) =>

@@ -1,0 +1,265 @@
+/* A calculator's explainer video (Video.jsx), as the board «GrVideoEquilibrio» draws it. */
+.hz-video {
+  margin-top: 40px;
+  box-sizing: border-box;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--white);
+  border: var(--border-thick);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.hz-video-cabeza {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hz-video-cabeza h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--black);
+}
+.hz-video-eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+}
+.hz-video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.hz-video-izq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* The picture until the tap, then the player, in the same 16:9 frame */
+.hz-video-marco {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 18px;
+  border: var(--border-thick);
+  box-shadow: 6px 6px 0 var(--black);
+  overflow: hidden;
+  background: var(--black);
+}
+.hz-video-poster {
+  cursor: pointer;
+  background: var(--gray-100);
+}
+.hz-video-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hz-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  box-shadow: 5px 5px 0 var(--black);
+  transition: transform 120ms ease;
+}
+.hz-video-play svg {
+  width: 38px;
+  height: 38px;
+  fill: var(--black);
+}
+.hz-video-poster:hover .hz-video-play {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.hz-video-largo {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 800;
+}
+.hz-video-nota {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+/* «En corto» and the chapters */
+.hz-video-der {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.hz-video-corto {
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border-radius: var(--r-16);
+  background: var(--yellow-soft);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hz-video-corto .hz-video-eyebrow {
+  color: var(--black);
+}
+.hz-video-corto p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hz-video-partes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hz-video-parte {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--r-12);
+  background: var(--white);
+  border: var(--border-thin);
+  font: 700 15px var(--font-sans);
+  color: var(--black);
+  text-align: left;
+  cursor: pointer;
+}
+.hz-video-parte:hover {
+  background: var(--yellow-soft);
+}
+.hz-video-t {
+  flex: none;
+  min-width: 46px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* The script, folded; and the way to the channel */
+.hz-video-guion {
+  border-top: var(--border-thin);
+  padding-top: 16px;
+}
+.hz-video-guion summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+  cursor: pointer;
+  list-style: none;
+}
+.hz-video-guion summary::-webkit-details-marker {
+  display: none;
+}
+.hz-video-guion summary .ico {
+  transition: transform 120ms ease;
+}
+.hz-video-guion[open] summary .ico {
+  transform: rotate(180deg);
+}
+.hz-video-guion p {
+  margin: 12px 0 0;
+  max-width: 1000px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hz-video-canal {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--r-14);
+  background: var(--white);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: none;
+}
+.hz-video-canal .ico {
+  stroke-width: 2;
+}
+.hz-video-canal:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+@media (max-width: 960px) {
+  .hz-video {
+    padding: 20px 16px;
+  }
+  .hz-video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .hz-video-marco {
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--black);
+  }
+  .hz-video-play {
+    width: 68px;
+    height: 68px;
+    box-shadow: 3px 3px 0 var(--black);
+  }
+  .hz-video-play svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hz-video-play,
+  .hz-video-guion summary .ico {
+    transition: none;
+  }
+}

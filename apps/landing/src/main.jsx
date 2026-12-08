@@ -6,6 +6,7 @@ import './pages/not-found.css';
 import './pages/soporte/soporte.css';
 import './pages/herramientas/herramientas.css';
 import './pages/herramientas/meta.css';
+import './pages/herramientas/video.css';
 import './pages/punto-de-venta/punto-de-venta.css';
 import './pages/punto-de-venta/aparatos.css';
 import './pages/punto-de-venta/secciones.css';
