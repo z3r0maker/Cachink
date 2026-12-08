@@ -4,6 +4,7 @@
  * entries are Markdown links. Lighthouse's llms-txt audit fails without links.
  */
 import { ARTICLES } from '../articles.js';
+import { LISTA_HERRAMIENTAS, herramientaPath } from '../pages/herramientas/datos.js';
 import { resumenApps } from '../../landing/tiendas.js';
 import { DEFINICION, NOMBRE_ORIGEN } from '../../landing/empresa.js';
 import { PLANES_NOTAS, planesResumen } from './planes-text.js';
@@ -52,6 +53,12 @@ const enlaces = (siteUrl) => {
 
 - [Todas las guías](${siteUrl}/recursos/): recursos para pequeños negocios en México
 ${guias}
+
+## Calculadoras gratis
+
+${LISTA_HERRAMIENTAS.map(
+  (h) => `- [${h.nombre}](${siteUrl}${herramientaPath(h.slug)}): ${h.descripcion}`,
+).join('\n')}
 
 ## Información de contacto
 

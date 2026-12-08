@@ -5,6 +5,7 @@ import { AUTHORS } from '../../landing/authors.js';
 import { DEFINICION, EMPRESA, NOMBRE_ORIGEN } from '../../landing/empresa.js';
 import { resumenApps } from '../../landing/tiendas.js';
 import { PLANES_NOTAS, planesDetalle } from './planes-text.js';
+import { LISTA_HERRAMIENTAS, herramientaPath } from '../pages/herramientas/datos.js';
 
 const faqText = () => FAQ_ITEMS.map(({ q, a }) => `**${q}**\n${a}`).join('\n\n');
 
@@ -122,6 +123,17 @@ const contacto = (siteUrl) => `## Información de contacto y presencia digital
 - **Idioma**: Español (México)
 - **Redes sociales**: ${SOCIAL_PROFILES.map((p) => `${p.name} ${p.handle} (${p.url})`).join(' · ')}`;
 
+// The free calculators, with their questions: answer engines can lift each pair whole.
+const calculadoras = (siteUrl) =>
+  `## Calculadoras gratis
+
+${LISTA_HERRAMIENTAS.map(
+  (h) =>
+    `### ${h.nombre}\n\n${siteUrl}${herramientaPath(h.slug)}. ${h.descripcion}\n\n${h.preguntas
+      .map(([q, a]) => `- **${q}** ${a}`)
+      .join('\n')}`,
+).join('\n\n')}`;
+
 const pie = (siteUrl) =>
   `*Ver también: ${siteUrl}/llms.txt (resumen corto) · ${siteUrl}/recursos/ (artículos y guías para emprendedores)*`;
 
@@ -135,6 +147,7 @@ const SECCIONES = [
   precios,
   especificaciones,
   faq,
+  calculadoras,
   equipo,
   contacto,
   pie,

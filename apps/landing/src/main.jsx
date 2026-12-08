@@ -4,6 +4,8 @@ import './global.css';
 import '../home/home.css';
 import './pages/not-found.css';
 import './pages/soporte/soporte.css';
+import './pages/herramientas/herramientas.css';
+import './pages/herramientas/meta.css';
 import { HashScroll } from './hash-scroll.jsx';
 import { UtmPassthrough } from './utm.jsx';
 
@@ -37,6 +39,10 @@ async function mountApp() {
     Component = (await import('./pages/Acerca.jsx')).default;
   } else if (path === '/soporte') {
     Component = (await import('./pages/Soporte.jsx')).default;
+  } else if (path === '/herramientas/punto-de-equilibrio') {
+    Component = (await import('./pages/herramientas/PuntoEquilibrio.jsx')).default;
+  } else if (path === '/herramientas/precio-y-margen') {
+    Component = (await import('./pages/herramientas/PrecioMargen.jsx')).default;
   } else if (path === '/recursos') {
     Component = (await import('./pages/Recursos.jsx')).default;
   } else if (path === '/') {

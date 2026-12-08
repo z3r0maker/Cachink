@@ -2,6 +2,7 @@ import { buildRecursosSchema } from '../schema-pages.js';
 
 import { ARTICLES } from '../articles.js';
 import { AUTHORS } from '../../landing/authors.js';
+import { CalculadorasEnRecursos } from './herramientas/EnRecursos.jsx';
 
 const schema = buildRecursosSchema(ARTICLES);
 
@@ -247,6 +248,8 @@ export default function Recursos() {
             </a>
           ))}
         </div>
+
+        <CalculadorasEnRecursos />
 
         {/* Bottom CTA */}
         <div

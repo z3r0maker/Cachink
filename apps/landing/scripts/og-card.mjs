@@ -13,13 +13,14 @@ import { FONTS } from './fonts.mjs';
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const fontFace = (family, weight, pkgFile) =>
   `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;` +
   `src:url(data:font/woff2;base64,${readFileSync(require.resolve(pkgFile)).toString('base64')}) format('woff2')}`;
 
-const FONT_CSS = [
+export const FONT_CSS = [
   fontFace('Plus Jakarta Sans', '200 800', FONTS[0][0]),
   fontFace('Anton', '400', FONTS[1][0]),
 ].join('\n');
@@ -29,7 +30,7 @@ const CARD_CSS = readFileSync(resolve(here, 'og-card.css'), 'utf8');
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
 
 // The coin is the brand mark (X-07), read from the master, never redrawn here.
-const MARK = readFileSync(
+export const MARK = readFileSync(
   resolve(here, '../../../assets/brand/icons/mark-flat.svg'),
   'utf8',
 ).trim();

@@ -1,0 +1,390 @@
+/* «Tu meta del día» and its ticket: the caja's real paper (portal: negocio/comprobantes/ticket). */
+.hz-meta {
+  margin-top: 40px;
+  box-sizing: border-box;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--white);
+  border: var(--border-thick);
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+@media (max-width: 960px) {
+  .hz-meta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 18px;
+    gap: 28px;
+  }
+}
+.hz-meta-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hz-meta-titulo {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--black);
+}
+.hz-meta-cifra {
+  padding: 0 8px;
+  background: var(--yellow);
+  border: var(--border-thin);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.hz-meta-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.hz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Selected chips are black with yellow text (CLAUDE.md §7). */
+.hz-chip {
+  height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--r-12);
+  background: var(--white);
+  border: var(--border-thin);
+  color: var(--black);
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+}
+.hz-chip.on {
+  background: var(--black);
+  color: var(--yellow);
+}
+.hz-meta-ticket {
+  position: relative;
+  flex: none;
+  align-self: center;
+  max-width: 100%;
+}
+
+.tk-papel {
+  width: 340px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(1px 0 0 var(--black)) drop-shadow(-1px 0 0 var(--black))
+    drop-shadow(0 1px 0 var(--black)) drop-shadow(0 -1px 0 var(--black))
+    drop-shadow(4px 4px 0 var(--black));
+}
+.tk-borde {
+  display: block;
+  width: 100%;
+  height: 8px;
+  fill: var(--white);
+}
+.tk-hoja {
+  padding-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  color: var(--black);
+}
+.tk-banda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1.5px solid var(--black);
+  border-bottom: 1.5px solid var(--black);
+  background: var(--yellow);
+}
+.tk-banda-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tk-banda-txt strong {
+  font-size: 15px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.tk-banda-txt span {
+  font-size: 11px;
+  font-weight: 600;
+}
+.tk-moneda {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1.5px solid var(--black);
+  background: var(--white);
+}
+.tk-hecho .tk-moneda {
+  border-width: 2px;
+  background: var(--yellow);
+}
+.tk-moneda svg {
+  fill: none;
+  stroke: var(--black);
+}
+.tk-filas {
+  padding: 12px 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.tk-fila {
+  display: flex;
+  align-items: baseline;
+}
+.tk-fila.fuerte {
+  font-weight: 800;
+}
+.tk-puntos {
+  flex: 1;
+  min-width: 10px;
+  height: 2px;
+  margin: 0 6px;
+  align-self: center;
+  background-image: radial-gradient(circle, var(--black) 1px, transparent 1.3px);
+  background-size: 5px 2px;
+  background-repeat: repeat-x;
+}
+.tk-corte {
+  height: 2px;
+  margin: 2px 0;
+  background-image: linear-gradient(90deg, var(--black) 60%, transparent 60%);
+  background-size: 8px 2px;
+}
+.tk-nota {
+  padding-left: 12px;
+  font-size: 11px;
+}
+.tk-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0;
+  padding: 7px 10px;
+  border: 1.5px solid var(--black);
+  background: var(--yellow);
+}
+.tk-total span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.tk-total strong {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.tk-pie {
+  align-self: center;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.tk-hecho {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.hz-sello {
+  position: absolute;
+  /* The bottom corner, beside «Hecho con Xangarro!», where no figure sits under it. */
+  right: -30px;
+  bottom: -18px;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 4px solid;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Anton', var(--font-sans);
+  font-size: 17px;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  box-shadow: var(--shadow-sm);
+  animation: hzSello 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.5s;
+}
+@media (max-width: 420px) {
+  .hz-sello {
+    right: -6px;
+  }
+}
+.hz-sello.ok {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: #007e5e;
+}
+.hz-sello.no {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+/* Motion: an a/b class pair per animation, flipped on each change so it replays. */
+@keyframes hzPopA {
+  0% {
+    transform: scale(0.9);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hzPopB {
+  0% {
+    transform: scale(0.9);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hzInA {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes hzInB {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes hzPrintA {
+  from {
+    transform: translateY(-30px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20px -40px -20px -20px);
+  }
+}
+@keyframes hzPrintB {
+  from {
+    transform: translateY(-30px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20px -40px -20px -20px);
+  }
+}
+@keyframes hzSello {
+  0% {
+    transform: scale(0) rotate(-40deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
+  }
+}
+@keyframes hzBrinca {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+@keyframes hzTiembla {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.hz-pop-a {
+  animation: hzPopA 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hz-pop-b {
+  animation: hzPopB 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hz-in-a {
+  animation: hzInA 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hz-in-b {
+  animation: hzInB 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hz-print-a {
+  animation: hzPrintA 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hz-print-b {
+  animation: hzPrintB 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hz-feliz {
+  animation: hzBrinca 1.4s ease-in-out infinite;
+}
+.hz-nervioso {
+  animation: hzTiembla 0.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hz-pop-a,
+  .hz-pop-b,
+  .hz-in-a,
+  .hz-in-b,
+  .hz-print-a,
+  .hz-print-b,
+  .hz-sello,
+  .hz-sellito,
+  .hz-feliz,
+  .hz-nervioso {
+    animation: none;
+  }
+}

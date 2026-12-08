@@ -1,14 +1,15 @@
 /**
  * Generates the social preview images (1200×630, PNG + WebP):
  *   public/og-image.*        — the site's card
- *   public/og/<slug>.*       — one card per guide, from src/articles.js
+ *   public/og/<slug>.*       — one card per guide, from src/articles.js,
+ *                              and one per calculator (og-herramienta.mjs)
  *
  * The card is an HTML page (og-card.mjs) screenshotted by Playwright's
  * Chromium with the site's own fonts inlined, so it renders the same on any
  * machine. Committed, not built on deploy: re-run this after changing the
  * card or adding a guide; the prerender fails when a guide's card is missing.
  *
- * Run:  node scripts/generate-og.mjs
+ * Run:  node scripts/generate-og.mjs [part-of-a-path]   (e.g. `og/precio` for one card)
  */
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -18,6 +19,8 @@ import { fileURLToPath } from 'node:url';
 
 import { ARTICLES } from '../src/articles.js';
 import { ogCardHtml } from './og-card.mjs';
+import { ogHerramientaHtml } from './og-herramienta.mjs';
+import { LISTA_HERRAMIENTAS } from '../src/pages/herramientas/datos.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECKS = ['Gratis para siempre', 'Sin tarjeta', 'En español y en pesos'];
@@ -43,12 +46,14 @@ const CARDS = [
       checks: ['Guía gratuita', 'Para pequeños negocios en México'],
     },
   ]),
-];
+].map(([base, card]) => [base, ogCardHtml(card)]);
+
+for (const h of LISTA_HERRAMIENTAS) CARDS.push([`public/og/${h.slug}`, ogHerramientaHtml(h)]);
 
 const kb = (f) => (statSync(f).size / 1024).toFixed(0);
 
-async function write(page, base, card) {
-  await page.setContent(ogCardHtml(card), { waitUntil: 'load' });
+async function write(page, base, html) {
+  await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const png = await page.screenshot({
     type: 'png',
@@ -67,5 +72,8 @@ const page = await browser.newPage({
   viewport: { width: 1200, height: 630 },
   deviceScaleFactor: 1,
 });
-for (const [base, card] of CARDS) await write(page, resolve(root, base), card);
+const solo = process.argv[2];
+for (const [base, html] of CARDS) {
+  if (!solo || base.includes(solo)) await write(page, resolve(root, base), html);
+}
 await browser.close();
