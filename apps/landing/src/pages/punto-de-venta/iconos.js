@@ -1,6 +1,7 @@
 /**
  * Lucide-style 24×24 paths for /punto-de-venta/'s chips and the phone's
- * product tiles, as the board «GrPagina» draws them.
+ * product tiles, as the board «GrPagina» draws them, and the giro pages'
+ * card tiles.
  */
 export const ICONOS = {
   tienda: 'M3 9l1-5h16l1 5M4 9v11h16V9M3 9h18M9 20v-6h6v6',
@@ -38,4 +39,15 @@ export const ICONOS = {
   frappe: 'M7 8h10l-1.5 13h-7zM6 8h12M12 8V3l3-1',
   galleta:
     'M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3zM9 10h.01M14 15h.01M9 15h.01',
+  // The giro pages' card tiles (boards «GrGiro…»).
+  barcode: 'M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14',
+  libreta: 'M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h11M8 8h6',
+  caja: 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',
+  reloj: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+  bolsa: 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',
+  grafica: 'M4 20V10M10 20V4M16 20v-7M2 20h20',
+  sinred:
+    'M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 5.2-2.8M19 12.6a10 10 0 0 0-2.3-1.6M12 20h.01',
+  buscar: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+  todos: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 };

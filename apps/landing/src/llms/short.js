@@ -6,6 +6,7 @@
 import { ARTICLES } from '../articles.js';
 import { LISTA_HERRAMIENTAS, herramientaPath } from '../pages/herramientas/datos.js';
 import { PUNTO_DE_VENTA } from '../pages/punto-de-venta/datos.js';
+import { PAGINAS_GIRO } from '../pages/punto-de-venta/giros/datos.js';
 import { resumenApps } from '../../landing/tiendas.js';
 import { DEFINICION, NOMBRE_ORIGEN } from '../../landing/empresa.js';
 import { PLANES_NOTAS, planesResumen } from './planes-text.js';
@@ -49,6 +50,7 @@ const enlaces = (siteUrl) => {
 - [Especificación completa del producto](${siteUrl}/llms-full.txt): planes, funciones, preguntas frecuentes y quiénes somos
 - [Acerca de Xangarro](${siteUrl}/acerca/): quiénes somos, Zapopan, Jalisco
 - [${PUNTO_DE_VENTA.nombre}](${siteUrl}${PUNTO_DE_VENTA.path}): ${PUNTO_DE_VENTA.descripcion}
+${PAGINAS_GIRO.map((g) => `- [${g.title.replace(' · Xangarro', '')}](${siteUrl}${g.path}): ${g.descripcion}`).join('\n')}
 - [Soporte](${siteUrl}/soporte/): cómo pedir ayuda, vincular un dispositivo, exportar tus datos o eliminar tu cuenta
 
 ## Guías

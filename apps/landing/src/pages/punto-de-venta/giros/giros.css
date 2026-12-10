@@ -1,0 +1,313 @@
+/* The giro pages under /punto-de-venta/ (boards «GrGiro…»). They reuse the
+ * hub's hero, cards and questions (punto-de-venta.css, secciones.css); this
+ * is what only they draw: the breadcrumb, the card tiles, the page's own
+ * block, the guides and calculators, and the chips to the other giros. */
+
+.gv-miga {
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 12px var(--pv-pad) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gray-600);
+}
+.gv-miga a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--gray-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gv-miga [aria-current] {
+  color: var(--black);
+}
+.pv-hero.gv-hero {
+  padding-top: 28px;
+}
+.gv-hero .pv-texto {
+  padding-top: 56px;
+}
+.gv-hero .pv-demo {
+  padding-top: 24px;
+}
+
+.gv-tile {
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  border-radius: var(--r-16);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0 var(--black);
+  display: grid;
+  place-items: center;
+  color: var(--black);
+}
+.gv-tile .hz-trazo {
+  stroke-width: 2.2;
+}
+
+.gv-sec {
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 56px var(--pv-pad) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.gv-sec h2 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--black);
+}
+.gv-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gray-600);
+}
+
+.gv-esp {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--white);
+  border: var(--border-thick);
+}
+.gv-esp-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gv-esp-texto p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gv-puntos {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gv-puntos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gv-puntos i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  background: var(--yellow);
+  border: var(--border-thin);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+}
+.gv-panel {
+  width: 520px;
+  flex: none;
+  box-sizing: border-box;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--offwhite);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-hero);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gv-panel > .gv-lbl {
+  padding-bottom: 4px;
+}
+.gv-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1.5px dashed var(--gray-400);
+}
+.gv-fila strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gv-fila .d {
+  grid-column: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.gv-fila .v {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gv-fila.fuerte {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: var(--border-thin);
+  border-radius: 12px;
+  background: var(--yellow);
+}
+.gv-fila.fuerte .d {
+  color: var(--black);
+}
+.gv-nota {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gv-rel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.gv-rel a {
+  box-sizing: border-box;
+  min-height: 180px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--black);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.gv-rel a:hover {
+  transform: translateY(-2px);
+}
+.gv-rel strong {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gv-rel .t {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gv-rel .ir {
+  margin-top: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.gv-sec.gv-otros {
+  gap: 16px;
+}
+/* On a giro page the chips close the page, after the questions. */
+.gv .pv-final {
+  padding-bottom: 0;
+}
+.gv .gv-otros {
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+.gv-sec.gv-otros h2 {
+  font-size: 26px;
+}
+.gv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gv-otro {
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 9999px;
+  background: var(--white);
+  border: var(--border-thin);
+  box-shadow: 3px 3px 0 var(--black);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.gv-otro:hover {
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1099px) {
+  .gv-esp {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px;
+  }
+  .gv-panel {
+    width: auto;
+  }
+  .gv-rel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gv-rel a {
+    min-height: 0;
+  }
+}
+@media (max-width: 599px) {
+  .gv-sec {
+    padding-top: 40px;
+  }
+  .gv-hero .pv-texto {
+    padding-top: 16px;
+  }
+  .gv-esp {
+    padding: 22px 18px;
+  }
+  .gv-esp-texto p {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gv-rel a,
+  .gv-otro {
+    transition: none;
+  }
+}

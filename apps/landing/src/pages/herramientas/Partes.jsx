@@ -26,8 +26,13 @@ export function useParidad() {
   return [par, () => setPar((p) => !p)];
 }
 
-/** The header every standalone landing page shares: logo, Precios, Guías, the CTA. */
-/** The shared header; `actual` names the page it sits on, which its link marks. */
+/**
+ * The header every standalone landing page shares: logo, Precios, Punto de
+ * venta, Guías and the CTA. `actual` names the page it sits on, which its
+ * link marks: 'punto-de-venta' is that page, 'giro' one of its giro pages.
+ */
+const MARCA_PV = { 'punto-de-venta': 'page', giro: 'true' };
+
 export function Cabecera({ actual }) {
   return (
     <header className="hz-header">
@@ -36,11 +41,7 @@ export function Cabecera({ actual }) {
       <a className="hz-navlink" href="/#precios">
         Precios
       </a>
-      <a
-        className="hz-navlink"
-        href="/punto-de-venta/"
-        aria-current={actual === 'punto-de-venta' ? 'page' : undefined}
-      >
+      <a className="hz-navlink" href="/punto-de-venta/" aria-current={MARCA_PV[actual]}>
         Punto de venta
       </a>
       <a className="hz-navlink" href="/recursos/">

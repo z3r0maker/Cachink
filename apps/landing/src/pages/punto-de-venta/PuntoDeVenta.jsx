@@ -4,11 +4,12 @@
  * business; the rest of the page is the same for all of them.
  */
 import { useState } from 'react';
-import { Don } from '../../../home/Don.jsx';
 import { Ticker } from '../../../home/Ticker.jsx';
 import { signupUrl } from '../../../landing/planes.js';
 import { Cabecera, Trazo } from '../herramientas/Partes.jsx';
 import { Escena } from './Escena.jsx';
+import { Final } from './Final.jsx';
+import { OtrosGiros } from './giros/Secciones.jsx';
 import { GIROS, NEGOCIOS, PREGUNTAS, PUNTO_DE_VENTA, TARJETAS } from './datos.js';
 import { ICONOS } from './iconos.js';
 import { puntoDeVentaSchema } from './schema.js';
@@ -102,30 +103,6 @@ function Mostrador() {
   );
 }
 
-function Final() {
-  return (
-    <section className="pv-final">
-      <div className="pv-preguntas" aria-labelledby="pv-preguntas">
-        <h2 id="pv-preguntas">Preguntas rápidas</h2>
-        {PREGUNTAS.map(([q, a]) => (
-          <div key={q} className="pv-pregunta">
-            <h3>{q}</h3>
-            <p>{a}</p>
-          </div>
-        ))}
-      </div>
-      <aside className="pv-aside">
-        <span className="pv-aside-marca">XANGARRO!</span>
-        <p>Abre tu primer turno hoy. Sin tarjeta y sin instalar nada en la computadora.</p>
-        <a className="pv-btn pv-btn-claro" href={ALTA}>
-          Crear cuenta gratis
-        </a>
-        <Don pose="hola" size={150} className="pv-aside-don" />
-      </aside>
-    </section>
-  );
-}
-
 export default function PuntoDeVenta() {
   return (
     <div className="hz pv">
@@ -138,7 +115,8 @@ export default function PuntoDeVenta() {
         <Hero />
         <Ticker words={NEGOCIOS} grande />
         <Mostrador />
-        <Final />
+        <OtrosGiros titulo="Una página para tu negocio" />
+        <Final preguntas={PREGUNTAS} />
       </main>
     </div>
   );

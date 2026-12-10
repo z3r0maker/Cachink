@@ -248,8 +248,9 @@
 
 ### L-12 Páginas por giro, guías nuevas y calculadoras [media]
 
-- [ ] Status · in progress. The owner approved the boards `GrPagina`, `GrCalculadora` and
-      `GrCompartir` on 2026-12-08 (ADR-117).
+- [x] Status · done 2026-12-09. The owner approved the boards `GrPagina`, `GrCalculadora` and
+      `GrCompartir` on 2026-12-08, and `GrGiroAbarrotes`, `GrGiroFondas` and `GrGiroPapelerias`
+      on 2026-12-09 (ADR-117).
 - Done 2026-12-08 · the two calculators: `/herramientas/punto-de-equilibrio/` and
   `/herramientas/precio-y-margen/` (`src/pages/herramientas/`), the maths in
   `@xangarro/domain/herramientas` with its tests, a PNG-first share card each
@@ -272,8 +273,18 @@
   calculator's two sliders, live on `calcularPrecio`. Article + HowTo + FAQPage schema, a share
   card each, the sitemap, `llms.txt`, `llms-full.txt` (each short answer and its questions) and
   the `/recursos/` index.
-- **Still open:** one page per giro under `/punto-de-venta/<giro>/` with its own content (no board
-  draws them yet: the approved board is the single page above).
+- Done 2026-12-09 · the three giro pages, as the boards `GrGiro…` draw them
+  (`src/pages/punto-de-venta/giros/`): `/punto-de-venta/abarrotes/`,
+  `/punto-de-venta/fondas-y-taquerias/` and `/punto-de-venta/papelerias/`. Each has the hub's hero
+  fixed on its kind of business, a breadcrumb back to `/punto-de-venta/`, four cards of its own,
+  one block only it has (abarrotes: what is weighed, sold as presentations, since a sale's
+  quantity is a whole number; fondas: how many comidas a day to not lose; papelerías: what fell
+  below its minimum before back to school), three guides or calculators, its questions (the
+  limits said plainly: no sale by weight, no tables or comandas, no invoices) and chips to the
+  other giros. WebPage + FAQPage + a three-step BreadcrumbList, the sitemap, `llms.txt` and
+  `llms-full.txt`. They share the hub's share card. The home's «Si tienes caja» tags for the
+  three link to them, and the hub gets a row «Una página para tu negocio» with the three chips
+  (the giro boards' chip, not drawn on `GrPagina`).
 - **Context:** Search Console shows no impressions for the giro and task queries the product
   answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
   papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de

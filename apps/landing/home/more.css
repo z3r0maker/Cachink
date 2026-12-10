@@ -26,6 +26,9 @@
 .quien-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .quien-list .xtag { min-height: 48px; padding: 0 20px; font-size: 16px; box-shadow: var(--shadow-sm); }
 .quien-list .xtag.on { background: var(--yellow); }
+.quien-liga { text-decoration: none; transition: transform .15s ease; }
+.quien-liga:hover { color: var(--black); transform: translateY(-2px); }
+.quien-liga:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
 
 @media (max-width: 999px) {
   .conf-top { grid-template-columns: minmax(0, 1fr); }
@@ -36,6 +39,7 @@
   .quien { padding-block: 48px; }
   .quien-list { gap: 10px; }
   .quien-list .xtag { min-height: 40px; font-size: 14px; padding: 0 14px; }
+  .quien-list .quien-liga { min-height: 44px; }
   .od .xtag { white-space: normal; }
   .od-row { font-size: 13px; }
 }

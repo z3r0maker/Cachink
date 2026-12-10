@@ -47,8 +47,8 @@
 .hz-navlink:hover {
   color: var(--gray-600);
 }
-/* the page you are on: a yellow bar under its name */
-.hz-navlink[aria-current='page'] {
+/* the page you are on, or the section: a yellow bar under its name */
+.hz-navlink[aria-current] {
   text-decoration: underline;
   text-decoration-color: var(--yellow);
   text-decoration-thickness: 4px;
