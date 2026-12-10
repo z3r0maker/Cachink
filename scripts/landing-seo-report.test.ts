@@ -164,8 +164,11 @@ describe('gsc', () => {
     assert.ok(v.verify(publicKey, Buffer.from(firma, 'base64url')));
   });
 
-  it('refuses to run without the credentials variable', () => {
-    assert.throws(() => leerCredenciales({}), { code: 'SEO_SIN_CREDENCIALES' });
+  it('sends whoever has no saved credential to seo:login', () => {
+    assert.throws(() => leerCredenciales({}, '/no/existe/gsc.json'), {
+      code: 'SEO_SIN_CREDENCIALES',
+      message: /pnpm seo:login/,
+    });
   });
 
   it('refuses a file that is not a service account key', () => {
@@ -177,8 +180,16 @@ describe('gsc', () => {
     });
   });
 
-  it('refuses a path that does not exist', () => {
+  it('prefers GSC_CREDENCIALES to the default path', () => {
     assert.throws(() => leerCredenciales({ GSC_CREDENCIALES: '/no/existe.json' }), {
+      message: /\/no\/existe\.json/,
+    });
+  });
+
+  it('refuses a file that is not JSON', () => {
+    const ruta = join(mkdtempSync(join(tmpdir(), 'seo-')), 'roto.json');
+    writeFileSync(ruta, '{roto');
+    assert.throws(() => leerCredenciales({ GSC_CREDENCIALES: ruta }), {
       code: 'SEO_CREDENCIALES_INVALIDAS',
     });
   });

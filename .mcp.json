@@ -4,6 +4,11 @@
       "command": "maestro",
       "args": ["mcp"],
       "env": {}
+    },
+    "search-console": {
+      "command": "node",
+      "args": ["apps/landing/scripts/seo-mcp.mjs"],
+      "env": {}
     }
   }
 }
