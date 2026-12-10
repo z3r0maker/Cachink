@@ -1,12 +1,15 @@
+import { SLUGS_GIRO, giroPath } from '../src/pages/punto-de-venta/giros/rutas.js';
+
+/** [label, its giro page when it has one]. */
 const GIROS = [
-  'Taquerías y fondas',
-  'Panaderías y cafés',
-  'Tiendas de abarrotes',
-  'Talleres y servicios',
-  'Consultorios',
-  'Puestos y tianguis',
-  'Papelerías',
-  'Estéticas',
+  ['Taquerías y fondas', giroPath(SLUGS_GIRO.fondas)],
+  ['Panaderías y cafés'],
+  ['Tiendas de abarrotes', giroPath(SLUGS_GIRO.abarrotes)],
+  ['Talleres y servicios'],
+  ['Consultorios'],
+  ['Puestos y tianguis'],
+  ['Papelerías', giroPath(SLUGS_GIRO.papelerias)],
+  ['Estéticas'],
 ];
 
 export function ParaQuien() {
@@ -19,11 +22,20 @@ export function ParaQuien() {
           pequeños en México, del mostrador al estado financiero.
         </p>
         <ul className="quien-list">
-          {GIROS.map((g) => (
-            <li key={g} className={g === 'Tiendas de abarrotes' ? 'xtag on' : 'xtag'}>
-              {g}
-            </li>
-          ))}
+          {GIROS.map(([g, href]) => {
+            const clase = g === 'Tiendas de abarrotes' ? 'xtag on' : 'xtag';
+            return (
+              <li key={g}>
+                {href ? (
+                  <a className={`${clase} quien-liga`} href={href}>
+                    {g}
+                  </a>
+                ) : (
+                  <span className={clase}>{g}</span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

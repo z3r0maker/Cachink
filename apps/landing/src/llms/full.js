@@ -8,6 +8,7 @@ import { PLANES_NOTAS, planesDetalle } from './planes-text.js';
 import { LISTA_HERRAMIENTAS, herramientaPath } from '../pages/herramientas/datos.js';
 import { verUrl } from '../pages/herramientas/video-equilibrio.js';
 import { PREGUNTAS, PUNTO_DE_VENTA } from '../pages/punto-de-venta/datos.js';
+import { PAGINAS_GIRO } from '../pages/punto-de-venta/giros/datos.js';
 import { GUIAS } from '../pages/guias/datos.js';
 import { ARTICLE_BY_SLUG } from '../articles.js';
 
@@ -127,13 +128,20 @@ const contacto = (siteUrl) => `## Información de contacto y presencia digital
 - **Idioma**: Español (México)
 - **Redes sociales**: ${SOCIAL_PROFILES.map((p) => `${p.name} ${p.handle} (${p.url})`).join(' · ')}`;
 
-// /punto-de-venta/, with its questions.
+// /punto-de-venta/ and its giro pages, each with its questions.
 const puntoDeVenta = (siteUrl) =>
   `## ${PUNTO_DE_VENTA.nombre}
 
 ${siteUrl}${PUNTO_DE_VENTA.path}. ${PUNTO_DE_VENTA.descripcion}
 
-${PREGUNTAS.map(([q, a]) => `- **${q}** ${a}`).join('\n')}`;
+${PREGUNTAS.map(([q, a]) => `- **${q}** ${a}`).join('\n')}
+
+${PAGINAS_GIRO.map(
+  (g) =>
+    `### ${g.miga}\n\n${siteUrl}${g.path}. ${g.descripcion}\n\n${g.preguntas
+      .map(([q, a]) => `- **${q}** ${a}`)
+      .join('\n')}`,
+).join('\n\n')}`;
 
 // The free calculators, with their questions: answer engines can lift each pair whole.
 const calculadoras = (siteUrl) =>

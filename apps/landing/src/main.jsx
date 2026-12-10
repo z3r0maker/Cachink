@@ -10,6 +10,7 @@ import './pages/herramientas/video.css';
 import './pages/punto-de-venta/punto-de-venta.css';
 import './pages/punto-de-venta/aparatos.css';
 import './pages/punto-de-venta/secciones.css';
+import './pages/punto-de-venta/giros/giros.css';
 import './pages/guias/guias.css';
 import './pages/guias/bloques.css';
 import './pages/guias/dibujos-corte.css';
@@ -18,6 +19,9 @@ import './pages/guias/dibujos-precio.css';
 import './pages/guias/movil.css';
 import { HashScroll } from './hash-scroll.jsx';
 import { UtmPassthrough } from './utm.jsx';
+import { SLUGS_GIRO, giroPath } from './pages/punto-de-venta/giros/rutas.js';
+
+const GIROS = Object.values(SLUGS_GIRO).map(giroPath);
 
 /**
  * Client-side entry point. Switches on pathname so each article page
@@ -63,6 +67,9 @@ async function mountApp() {
     Component = (await import('./pages/herramientas/PrecioMargen.jsx')).default;
   } else if (path === '/punto-de-venta') {
     Component = (await import('./pages/punto-de-venta/PuntoDeVenta.jsx')).default;
+  } else if (GIROS.includes(`${path}/`)) {
+    const { default: PaginaGiro } = await import('./pages/punto-de-venta/giros/PaginaGiro.jsx');
+    Component = () => <PaginaGiro path={`${path}/`} />;
   } else if (path === '/recursos') {
     Component = (await import('./pages/Recursos.jsx')).default;
   } else if (path === '/') {

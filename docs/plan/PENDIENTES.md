@@ -74,7 +74,7 @@ trabajo, que es quien tiene que moverla.
 - [~] `⛔ bloquea prod` `Alta` ANTES DE STORES — Apple Privacy Nutrition Label + manifiesto de privacidad; formulario de Data Safety de Play… · `../launch/production-readiness.md:187`
 - [ ] `⛔ bloquea prod` `Alta` DPAs firmados: Supabase, Vercel, Sentry, Stripe, proveedor de correo, PAC, Microsoft (Foundry), · `../launch/production-readiness.md:209`
 
-## Código y técnico (134)
+## Código y técnico (133)
 
 Trabajo del repo, agrupado por superficie: pantallas, dominio, sync, contratos y tests. Nadie externo tiene que actuar; si una tarea no avanza, su bloqueo es código u otra tarea.
 
@@ -233,10 +233,9 @@ Trabajo del repo, agrupado por superficie: pantallas, dominio, sync, contratos y
 - [~] `Media` **N-82** Firma de las actualizaciones OTA — Disparador: antes de la primera compilación de tienda · Falta: Hecho: el par de llaves se generó en la máquina del dueño (la privada en `~/.xangarro/ota-signing/keys/`, fuera del repo y de EAS); `apps/mobile/certs/certificate.pem` (RSA, vigente a 2036-11) está en el repo y `app.json` lo declara con `codeSigningMetadata`; `pnpm --filter @xangarro/mobile ota:publish` es el único camino para publicar y rechaza una llave ausente, ilegible o que no es la del certificado antes de llamar a EAS; el runbook es `docs/ops/provisioning.md` §11. Hecho 2026-11-18: el dueño guardó la llave con una copia fuera de esta Mac, activó 2FA en Expo, quedó como único miembro con un rol que publica y revocó el token sin límite; el canal `production` está protegido. Probado ese día en un build interno de Android con el certificado: una actualización sin firma se rechaza en tres arranques (EAS responde 400 a la app que pide firma). La prueba destapó que todo build de EAS fallaba en prebuild porque el `*.pem` de la raíz quitaba el certificado (corregido). Falta: EAS sólo publica actualizaciones firmadas en el plan Production o Enterprise, así que sin ese plan no sale ninguna actualización OTA y los arreglos van por versión de tienda; con el plan, probar que una firmada se acepta y que una firmada con otra llave se rechaza (§11). Decisión del dueño 2026-11-18: seguir en el plan gratis de EAS por ahora; la primera versión sale sin actualizaciones OTA y los arreglos van por la tienda. · `09-next-features.md:1506`
 - [ ] `Baja` Nunca agregar Sign in with Apple/Google a la app móvil (activaría 5.1.1(v)). — Falta: la regla se cumple: ni `expo-apple-authentication` ni ningún paquete de Google Sign-In aparecen en el árbol de `apps/mobile`. Pero es una regla sin guardia, como la del módulo del Asesor: nada impide que alguien agregue la dependencia. Una prueba de una línea sobre el `package.json` de la app la haría real, y este renglón se podría cerrar. · `../launch/production-readiness.md:204`
 
-### Landing (6)
+### Landing (5)
 
 - [ ] `Media` **L-05** Badges de tienda + páginas legales — Bloqueada por: X-05 (URLs reales de tienda) · Falta: `/privacidad/`, `/privacidad/arco/` y ahora `/terminos/` ya existen en el landing — la ruta de términos llegó el 2026-09-24 (`4f39a7f8`, `src/pages/legal/Terminos.jsx`, renderizada desde `docs/legal/aviso/terminos-borrador.md`, enlazada desde el footer). Falta: `docs/legal/terms.md` sigue siendo el texto previo al pivote (no incluye ni el periodo de gracia de 7 días ni el downgrade) y se retira en cuanto se apruebe el borrador, y los badges de tienda esperan las URLs reales de X-05. **Verificado el 2026-11-19 contra el repo**, las dos mitades siguen exactas. `docs/legal/terms.md` sigue ahí y sigue siendo el texto previo al pivote: cero menciones de «gracia» o «grace» en todo el archivo. Y el landing no tiene un solo badge ni enlace de tienda — lo único que lo toca es `/soporte`, la página a la que **apuntan** las fichas (X-05, ADR-136), no la que apunta a ellas. Una precisión del orden: el badge de Apple se puede poner en cuanto exista la URL de la ficha, y la de Google llega en diciembre según el orden de lanzamiento, así que esto aterriza en dos pasos, no en uno. · `06-landing.md:89`
-- [ ] `Media` **L-12** Páginas por giro, guías nuevas y calculadoras · `06-landing.md:251`
 - [~] `Media` **N-58** Etapa 4 — compras + landing. — Falta: el bloqueo legal sigue en pie pero encogió, y su referencia se rompió. Lo que sigue cierto: los cuatro borradores del aviso siguen marcados «BORRADOR … No publicar», no hay variante para un visitante del sitio (siguen siendo A, B y C) y la revisión del abogado sigue abierta. Lo que cambió: de los nueve huecos ya sólo queda **uno** — `[PAÍS]`, una vez, en el renglón de Mercado Pago y Clip de `encargado-clausulas.md` — porque la razón social se constituyó el 2026-10-28 y los demás se llenaron. Y la «OQ Variante D» a la que esta nota manda **ya no existe**: el README del aviso lleva OQ-L1 … OQ-L10 y ninguna es ésa, así que la pregunta se quedó sin casa. Vale replantearla con lo que hoy dice el aviso simplificado: el pie del landing enlaza el aviso integral «sin texto simplificado», y la pregunta es si un visitante al que un pixel cuenta necesita el simplificado o le basta el integral. Eso lo contesta el abogado en la misma pasada, no una tarea de ingeniería. El gancho del checkout sigue sin ese bloqueo y puede salir solo, como dice arriba. The checkout hook has no such blocker and can ship alone. Checkout hook in `probarGratis`; a portal-served 1×1 · `09-next-features.md:1297`
 - [ ] `Media` **K-31** Landing: «Cobra con CoDi» — Bloqueada por: K-02 (the claims), K-13 · Falta: todo. El landing no tiene ninguna sección de CoDi, y su board (`CdLanding`, KD-08) está dibujado y sin aprobar desde el 2026-10-08 (ver K-12). De sus dos barreras, la que manda es K-02: las afirmaciones las fija la opinión legal, y esto es una página que promete algo. · `22-codi.md:330`
 - [ ] `Media` **G-30** Una página pública por guía en xangarro.mx — Bloqueada por: G-01, G-05 · `26-guias.md:399`
@@ -248,7 +247,7 @@ Actúa el dueño fuera del repo: la razón social, abogado y contador, SAT/IMPI/
 
 ### `06-landing.md` (3)
 
-- [ ] `Media` **L-13** Presencia fuera del sitio: directorios, fichas y perfil de negocio — Bloqueada por: el dueño — cuentas · `06-landing.md:291`
+- [ ] `Media` **L-13** Presencia fuera del sitio: directorios, fichas y perfil de negocio — Bloqueada por: el dueño — cuentas · `06-landing.md:302`
 - [ ] `Baja` **L-09** Páginas de comparación y alternativas contra competidores nombrados — Bloqueada por: el dueño — la lista de competidores y los datos de cada uno que estemos dispuestos a publicar · `06-landing.md:192`
 - [ ] `Baja` **L-10** Presencia fuera del sitio: Reddit y YouTube — Bloqueada por: el dueño — cuentas y tiempo · `06-landing.md:208`
 
@@ -413,7 +412,7 @@ No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral d
 - `02-contracts.md` — 2 abiertos (0 en curso, 0 bloqueados, 24 hechos)
 - `03-backend.md` — 2 abiertos (1 en curso, 0 bloqueados, 19 hechos)
 - `04-portal.md` — 14 abiertos (3 en curso, 1 bloqueados, 35 hechos)
-- `06-landing.md` — 6 abiertos (0 en curso, 0 bloqueados, 7 hechos)
+- `06-landing.md` — 5 abiertos (0 en curso, 0 bloqueados, 8 hechos)
 - `07-launch.md` — 8 abiertos (0 en curso, 0 bloqueados, 5 hechos)
 - `08-post-launch.md` — 9 abiertos (0 en curso, 0 bloqueados, 4 hechos)
 - `09-next-features.md` — 52 abiertos (12 en curso, 0 bloqueados, 32 hechos)

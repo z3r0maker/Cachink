@@ -27,6 +27,8 @@ import Soporte from './pages/Soporte.jsx';
 import PuntoEquilibrio from './pages/herramientas/PuntoEquilibrio.jsx';
 import PrecioMargen from './pages/herramientas/PrecioMargen.jsx';
 import PuntoDeVenta from './pages/punto-de-venta/PuntoDeVenta.jsx';
+import PaginaGiro from './pages/punto-de-venta/giros/PaginaGiro.jsx';
+import { giroPorPath } from './pages/punto-de-venta/giros/datos.js';
 
 function HomePage() {
   return (
@@ -55,6 +57,7 @@ export default function AppSSR({ route = '/' }) {
   if (clean === '/herramientas/punto-de-equilibrio') return <PuntoEquilibrio />;
   if (clean === '/herramientas/precio-y-margen') return <PrecioMargen />;
   if (clean === '/punto-de-venta') return <PuntoDeVenta />;
+  if (giroPorPath(`${clean}/`)) return <PaginaGiro path={`${clean}/`} />;
   if (clean === '/recursos') return <Recursos />;
   if (clean === '/privacidad') return <Privacidad />;
   if (clean === '/privacidad/arco') return <Arco />;
