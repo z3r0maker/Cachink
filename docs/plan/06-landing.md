@@ -309,3 +309,29 @@
   Español) and to Jalisco's ecosystem (FOJAL, CANACO, CANACOPE).
 - **Acceptance:** each new profile in `landing/social.js` (so `sameAs` and `llms-full.txt` carry
   it); «xangarro» and «xangarrito» rank first in Search Console.
+
+### L-14 Medir el posicionamiento contra las búsquedas objetivo [media]
+
+- [ ] Status · **Trigger:** 2027-04, the month the long-tail targets are due; until then the
+      report runs weekly. · **Blocked by:** —
+- Done 2026-12-10 · the target searches in `apps/landing/seo/objetivos.js` (22, each tied to one
+  page, a goal position and a month) and `pnpm seo:report`, which reads the Search Analytics API
+  with no new dependency. Baseline in Search Console, 2026-09-24 → 2026-12-08: 142 impressions,
+  2 clicks, average position 12.6, and none of the target searches seen yet (the guides,
+  calculators and giro pages were days old).
+- Done 2026-12-10 · the sign-in. Search Console refuses new service accounts as users (Google's
+  «correo no encontrado» bug, since about May 2026), so the report signs in with the owner's own
+  account, read-only: `pnpm seo:login` and the desktop client `seo-login` in the Cloud project
+  `xangarro-seo`, published in production, unverified. First live report: 0 of 22 on page one,
+  1 on page 3 or lower («contabilidad en excel», 47), 21 not seen.
+- Done 2026-12-10 · the read-only MCP server `search-console` (`.mcp.json`,
+  `apps/landing/scripts/seo-mcp.mjs`), without the SDK: `informe`, `consultar`,
+  `inspeccionar_url` and `sitemaps`. Its first inspection found `/punto-de-venta/abarrotes/`
+  indexed, and the sitemap last read on 2026-12-08 with 18 of the 22 URLs.
+- **Context:** Search Console is the only record of where Google shows the site, per search and
+  page. A manual search is personalised, and scraping Google breaks its terms.
+- **Steps:** run the report weekly; act on each group as the report says (not seen → indexing
+  and title; page 2–3 → depth and links; page 1 with no clicks → title and description; wrong
+  page → merge or pick one); add the leftover searches worth having as targets.
+- **Acceptance:** by 2027-04 the long-tail targets reach page one (`meta` in `objetivos.js`),
+  and the head terms by 2027-12.

@@ -26,6 +26,8 @@
     "brand:portadas": "tsx scripts/brand-kit/index.ts",
     "brand:presentaciones": "tsx scripts/brand-kit/deck.ts",
     "guias:voz": "tsx scripts/guias-voz.ts",
+    "seo:login": "node apps/landing/scripts/seo-login.mjs",
+    "seo:report": "node apps/landing/scripts/seo-report.mjs",
     "test:scripts": "vitest run --config vitest.scripts.config.ts",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean && rm -rf node_modules",

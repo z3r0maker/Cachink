@@ -358,9 +358,13 @@ Configuración en consolas de terceros — Vercel, Supabase, Stripe, Resend, DNS
 
 - [~] `⛔ bloquea prod` `Alta` ANTES DE STORES — Apple Privacy Nutrition Label + manifiesto de privacidad; formulario de Data Safety de Play… · `../launch/production-readiness.md:187`
 
-## Espera datos reales (24)
+## Espera datos reales (25)
 
 No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral de escala o tiempo después del lanzamiento. Cada una dice su disparador.
+
+### `06-landing.md` (1)
+
+- [ ] `Media` **L-14** Medir el posicionamiento contra las búsquedas objetivo — Bloqueada por: — · Disparador: 2027-04, the month the long-tail targets are due; until then the report runs weekly. · `06-landing.md:315`
 
 ### `07-launch.md` (2)
 
@@ -412,7 +416,7 @@ No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral d
 - `02-contracts.md` — 2 abiertos (0 en curso, 0 bloqueados, 24 hechos)
 - `03-backend.md` — 2 abiertos (1 en curso, 0 bloqueados, 19 hechos)
 - `04-portal.md` — 14 abiertos (3 en curso, 1 bloqueados, 35 hechos)
-- `06-landing.md` — 5 abiertos (0 en curso, 0 bloqueados, 8 hechos)
+- `06-landing.md` — 6 abiertos (0 en curso, 0 bloqueados, 8 hechos)
 - `07-launch.md` — 8 abiertos (0 en curso, 0 bloqueados, 5 hechos)
 - `08-post-launch.md` — 9 abiertos (0 en curso, 0 bloqueados, 4 hechos)
 - `09-next-features.md` — 52 abiertos (12 en curso, 0 bloqueados, 32 hechos)

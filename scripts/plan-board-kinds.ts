@@ -73,7 +73,7 @@ const CONSOLES = new Set(
  * thresholds, or time after launch. Each carries its Trigger in the track. */
 const WAITS = new Set(
   ids(
-    'X-04 X-13 M-28 N-30 Z-01 Z-02 Z-04 Z-05 Z-07 Z-08 Z-11 Z-13 N-51 N-52 N-54 N-63 N-64 N-71 N-72 N-73 N-74 K-30 G-41 G-42',
+    'X-04 X-13 L-14 M-28 N-30 Z-01 Z-02 Z-04 Z-05 Z-07 Z-08 Z-11 Z-13 N-51 N-52 N-54 N-63 N-64 N-71 N-72 N-73 N-74 K-30 G-41 G-42',
   ),
 );
 
