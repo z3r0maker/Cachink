@@ -324,13 +324,14 @@ Actúa el dueño fuera del repo: la razón social, abogado y contador, SAT/IMPI/
 - [ ] `Baja` Seguro de ciberresponsabilidad — decisión de negocio. · `../launch/production-readiness.md:244`
 - [ ] `Baja` Registro de software ante el INDAUTOR — opcional. · `../launch/production-readiness.md:245`
 
-## Infra y consolas (15)
+## Infra y consolas (16)
 
 Configuración en consolas de terceros — Vercel, Supabase, Stripe, Resend, DNS, GitHub, stores — y las llaves y regiones que viven ahí. El repo ya tiene lo que falta configurar.
 
-### `06-landing.md` (1)
+### `06-landing.md` (2)
 
 - [ ] `⛔ bloquea prod` `Crítica` **L-04** Dominio + DNS + dominio de correo — Bloqueada por: — (hacerlo temprano; seguimiento del ADR-054) · Falta: sólo falta un envío de prueba. `xangarro.mx` responde 200, `app.xangarro.mx` y `admin.xangarro.mx` responden 307 al login, los tres desde Vercel, y los cuatro registros de correo están publicados (O-4 … O-6, O-13 cerrados). Lo único que no se ve desde fuera es si `RESEND_API_KEY` está en los dos proyectos de Vercel, que es la segunda mitad de la Acceptance; nada en el repo puede comprobarlo. · `06-landing.md:59`
+- [ ] `Media` **L-14** Medir el posicionamiento contra las búsquedas objetivo — Bloqueada por: el dueño — the service account (`apps/landing/seo/README.md`, steps 1–5) · `06-landing.md:315`
 
 ### `07-launch.md` (1)
 
@@ -412,7 +413,7 @@ No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral d
 - `02-contracts.md` — 2 abiertos (0 en curso, 0 bloqueados, 24 hechos)
 - `03-backend.md` — 2 abiertos (1 en curso, 0 bloqueados, 19 hechos)
 - `04-portal.md` — 14 abiertos (3 en curso, 1 bloqueados, 35 hechos)
-- `06-landing.md` — 5 abiertos (0 en curso, 0 bloqueados, 8 hechos)
+- `06-landing.md` — 6 abiertos (0 en curso, 0 bloqueados, 8 hechos)
 - `07-launch.md` — 8 abiertos (0 en curso, 0 bloqueados, 5 hechos)
 - `08-post-launch.md` — 9 abiertos (0 en curso, 0 bloqueados, 4 hechos)
 - `09-next-features.md` — 52 abiertos (12 en curso, 0 bloqueados, 32 hechos)
