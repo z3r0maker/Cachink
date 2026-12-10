@@ -6,18 +6,20 @@ in [`objetivos.js`](objetivos.js). It covers searches from Mexico over the last
 server gives Claude Code the same report plus free queries, URL inspection and
 sitemaps. Everything is read-only.
 
-| File                  | What it does                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| `objetivos.js`        | The target searches: the page each one belongs to, the goal position and the month to reach it by |
-| `evaluar.js`          | Assigns each search to its target and computes position, change and group                         |
-| `informe.js`          | Writes the Markdown report                                                                        |
-| `en-vivo.js`          | Runs the report against the live property (the command and the MCP tool share it)                 |
-| `gsc.js`              | Signs in and calls the Search Console API (node:crypto + fetch, no dependency)                    |
-| `oauth.js`            | The one-time sign-in's PKCE flow (`pnpm seo:login`)                                               |
-| `consulta.js`         | Free queries: arguments to a Search Analytics request, rows to a table                            |
-| `inspeccion.js`       | URL inspection and sitemaps as text                                                               |
-| `mcp-protocolo.js`    | A tools-only MCP server over JSON-RPC, without the SDK                                            |
-| `herramientas-mcp.js` | The four MCP tools: `informe`, `consultar`, `inspeccionar_url`, `sitemaps`                        |
+| File                  | What it does                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `cambios.js`          | The log of changes made to win searches: date, what changed, pages touched                         |
+| `medir-cambios.js`    | Measures each change: its pages 28 days before against the days after, once Google re-crawled them |
+| `objetivos.js`        | The target searches: the page each one belongs to, the goal position and the month to reach it by  |
+| `evaluar.js`          | Assigns each search to its target and computes position, change and group                          |
+| `informe.js`          | Writes the Markdown report                                                                         |
+| `en-vivo.js`          | Runs the report against the live property (the command and the MCP tool share it)                  |
+| `gsc.js`              | Signs in and calls the Search Console API (node:crypto + fetch, no dependency)                     |
+| `oauth.js`            | The one-time sign-in's PKCE flow (`pnpm seo:login`)                                                |
+| `consulta.js`         | Free queries: arguments to a Search Analytics request, rows to a table                             |
+| `inspeccion.js`       | URL inspection and sitemaps as text                                                                |
+| `mcp-protocolo.js`    | A tools-only MCP server over JSON-RPC, without the SDK                                             |
+| `herramientas-mcp.js` | The four MCP tools: `informe`, `consultar`, `inspeccionar_url`, `sitemaps`                         |
 
 ## How it signs in
 
@@ -69,6 +71,22 @@ A single week is noise: look at the trend. Search Console also hides rare
 searches for privacy, so a new site will show fewer searches than it actually
 gets. The API cannot request indexing: that stays the «Solicitar indexación»
 button.
+
+## Knowing whether a change worked
+
+Add a line to `cambios.js` the day a change goes live: the date, what
+changed, and the pages it touched. A change off the site, such as a directory
+listing, goes against the page it links to, usually `/`.
+
+The report's «Cambios recientes» section then follows each change for 90
+days. It compares its pages' impressions per day, clicks and position in the
+28 days before the change with the days after, up to 28. It reads each one as
+«mejora», «empeora» or «sin cambio claro», but only once:
+
+- Google has re-crawled every page since the change («esperando rastreo»
+  until then; `inspeccionar_url` gives the date);
+- at least 14 days after the change have data («pronto» until then).
+  Search Console's figures settle about three days late.
 
 ## Changing the targets
 

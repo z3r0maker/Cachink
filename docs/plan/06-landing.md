@@ -300,9 +300,16 @@
 ### L-13 Presencia fuera del sitio: directorios, fichas y perfil de negocio [media]
 
 - [ ] Status · **Blocked by:** el dueño — cuentas
+- Done 2026-12-10 · Bing Webmaster Tools: xangarro.mx was already verified there (the owner
+  signs in with Google). Baseline since 2026-10-01: 3 impressions, 0 clicks, 0 Copilot citations,
+  no backlinks; its top recommendation is «not enough inbound links from high quality domains».
+  Bing last read the sitemap on 2026-09-25, with 8 URLs.
+- **Measuring it:** each new profile or listing goes in `apps/landing/seo/cambios.js` against `/`,
+  so the weekly report measures it (L-14); Bing's Backlinks and AI Performance pages, and the
+  links Search Console reports, show whether the listing counts.
 - **Context:** off-site mentions are what a new domain lacks; AI answers about POS apps in Mexico
   cite store listings, Capterra-type directories and «mejores apps» roundups.
-- **Steps:** Bing Webmaster Tools (import from Search Console); Google Business Profile for
+- **Steps:** Google Business Profile for
   MEXIA in Zapopan; free listings on Capterra/GetApp México, AlternativeTo and Product Hunt; store
   listing names with the keyword («Xangarro: Punto de venta y caja»); the social bios open with
   `DEFINICION`; pitches to the roundups AI answers cite (Alegra, Tiendanube, Entrepreneur en
@@ -324,6 +331,9 @@
   account, read-only: `pnpm seo:login` and the desktop client `seo-login` in the Cloud project
   `xangarro-seo`, published in production, unverified. First live report: 0 of 22 on page one,
   1 on page 3 or lower («contabilidad en excel», 47), 21 not seen.
+- Done 2026-12-10 · the change log: `apps/landing/seo/cambios.js`, seeded with #288, #291,
+  #292, #293 and #300, and the report's «Cambios recientes» section, which compares each change's
+  pages over the 28 days before against the days after, once Google has re-crawled them.
 - Done 2026-12-10 · the read-only MCP server `search-console` (`.mcp.json`,
   `apps/landing/scripts/seo-mcp.mjs`), without the SDK: `informe`, `consultar`,
   `inspeccionar_url` and `sitemaps`. Its first inspection found `/punto-de-venta/abarrotes/`
