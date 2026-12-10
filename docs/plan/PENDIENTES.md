@@ -247,7 +247,7 @@ Actúa el dueño fuera del repo: la razón social, abogado y contador, SAT/IMPI/
 
 ### `06-landing.md` (3)
 
-- [ ] `Media` **L-13** Presencia fuera del sitio: directorios, fichas y perfil de negocio — Bloqueada por: el dueño — cuentas · `06-landing.md:302`
+- [ ] `Media` **L-13** Presencia fuera del sitio: directorios, fichas y perfiles — Bloqueada por: el dueño — cuentas · `06-landing.md:302`
 - [ ] `Baja` **L-09** Páginas de comparación y alternativas contra competidores nombrados — Bloqueada por: el dueño — la lista de competidores y los datos de cada uno que estemos dispuestos a publicar · `06-landing.md:192`
 - [ ] `Baja` **L-10** Presencia fuera del sitio: Reddit y YouTube — Bloqueada por: el dueño — cuentas y tiempo · `06-landing.md:208`
 
@@ -364,7 +364,7 @@ No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral d
 
 ### `06-landing.md` (1)
 
-- [ ] `Media` **L-14** Medir el posicionamiento contra las búsquedas objetivo — Bloqueada por: — · Disparador: 2027-04, the month the long-tail targets are due; until then the report runs weekly. · `06-landing.md:322`
+- [ ] `Media` **L-14** Medir el posicionamiento contra las búsquedas objetivo — Bloqueada por: — · Disparador: 2027-04, the month the long-tail targets are due; until then the report runs weekly. · `06-landing.md:327`
 
 ### `07-launch.md` (2)
 

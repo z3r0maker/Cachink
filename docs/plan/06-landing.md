@@ -297,7 +297,7 @@
   `src/routes.js` entry with its OG card.
 - **Acceptance:** every page in the sitemap and `llms.txt`; the Lighthouse job green.
 
-### L-13 Presencia fuera del sitio: directorios, fichas y perfil de negocio [media]
+### L-13 Presencia fuera del sitio: directorios, fichas y perfiles [media]
 
 - [ ] Status · **Blocked by:** el dueño — cuentas
 - Done 2026-12-10 · Bing Webmaster Tools: xangarro.mx was already verified there (the owner
@@ -309,8 +309,13 @@
   links Search Console reports, show whether the listing counts.
 - **Context:** off-site mentions are what a new domain lacks; AI answers about POS apps in Mexico
   cite store listings, Capterra-type directories and «mejores apps» roundups.
-- **Steps:** Google Business Profile for
-  MEXIA in Zapopan; free listings on Capterra/GetApp México, AlternativeTo and Product Hunt; store
+- Dropped 2026-12-10 · Google Business Profile. Google gives a profile only to businesses that
+  meet customers in person during their hours, and names online-only ones as ineligible (they fail
+  verification). MEXIA meets no customer in person; its Zapopan address is the legal domicilio.
+  **Revisit** if it starts installing or training at the customer's shop: then it qualifies as a
+  service-area business with the address hidden. Until then, the knowledge panel does the job:
+  claim it with the owner's Google account once a «xangarro» search shows one.
+- **Steps:** free listings (the text to paste is in `apps/landing/seo/fichas.md`) on Capterra/GetApp México, AlternativeTo and Product Hunt; store
   listing names with the keyword («Xangarro: Punto de venta y caja»); the social bios open with
   `DEFINICION`; pitches to the roundups AI answers cite (Alegra, Tiendanube, Entrepreneur en
   Español) and to Jalisco's ecosystem (FOJAL, CANACO, CANACOPE).

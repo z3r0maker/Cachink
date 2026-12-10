@@ -10,6 +10,7 @@ sitemaps. Everything is read-only.
 | --------------------- | -------------------------------------------------------------------------------------------------- |
 | `cambios.js`          | The log of changes made to win searches: date, what changed, pages touched                         |
 | `medir-cambios.js`    | Measures each change: its pages 28 days before against the days after, once Google re-crawled them |
+| `fichas.md`           | What to paste into each directory listing (L-13), from the site's own sources                      |
 | `objetivos.js`        | The target searches: the page each one belongs to, the goal position and the month to reach it by  |
 | `evaluar.js`          | Assigns each search to its target and computes position, change and group                          |
 | `informe.js`          | Writes the Markdown report                                                                         |
