@@ -1,7 +1,7 @@
-# Directory listings (L-13)
+# Listings and bios off the site (L-13)
 
-What to paste into Capterra/GetApp, AlternativeTo and Product Hunt, so every
-listing says the same thing the site says. Each line below comes from the
+What to paste into the social bios and into Capterra/GetApp, AlternativeTo
+and Product Hunt, so every one says the same thing the site says. Each line below comes from the
 site's own source; when that source changes, update this file.
 
 **Say only what is live today.** Paid plans are not open (`COBRO_ABIERTO` in
@@ -37,6 +37,41 @@ Spanish, word for word `DEFINICION` in `landing/empresa.js`:
 English, for Product Hunt and AlternativeTo:
 
 > Free point of sale and cash control for small businesses in Mexico.
+
+## Social bios
+
+Each opens with `DEFINICION`. Drafted 2026-12-10 against what each profile
+showed then: Instagram had no bio, and the Facebook intro and YouTube
+description sold «la app» on the phone, which is not in the stores yet.
+
+**Instagram** (`@xangarro.mx`). Name, 25 of 30 characters; Instagram's
+search reads it:
+
+> Xangarro · Punto de venta
+
+Bio, 139 of 150 characters; the link goes in the link field, `https://xangarro.mx`:
+
+> Xangarro es el punto de venta y control de caja gratis para emprendedores y negocios pequeños en México.
+> Guías de caja, fiado e inventario.
+
+**Facebook** (`/xangarro`). The intro allows 101 characters and `DEFINICION`
+has 104, so it starts after «Xangarro es el»: the page name is the subject.
+89 characters:
+
+> Punto de venta y control de caja gratis para emprendedores y negocios pequeños en México.
+
+**YouTube** (`@xangarro`). Description, 806 of 1,000 characters. It keeps the
+note that Don Cuentas's voice is AI-generated:
+
+> Xangarro es el punto de venta y control de caja gratis para emprendedores y negocios pequeños en México.
+>
+> En este canal aprendes finanzas para tu negocio en pocos minutos: cómo hacer el corte de caja, calcular tu precio de venta y tu margen, saber cuánto vender para no perder (punto de equilibrio), leer un estado de resultados y llevar el control de tus ventas, gastos, fiado e inventario. Cada video responde una pregunta real de emprendedores y negocios pequeños en México, narrada por Don Cuentas.
+>
+> También encontrarás tutoriales de Xangarro: cobra desde la computadora, la tablet o el teléfono y ve tu caja en tiempo real.
+>
+> Empieza gratis: https://xangarro.mx
+>
+> La voz de Don Cuentas se genera con inteligencia artificial. Los guiones, los números y las explicaciones los revisa el equipo de Xangarro.
 
 ## Long description
 
