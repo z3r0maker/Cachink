@@ -317,8 +317,9 @@
   claim it with the owner's Google account once a «xangarro» search shows one.
 - **Steps**, in order (owner's call, 2026-12-10: first what Mexican shop owners see, then the
   software directories, whose value is indirect):
-  1. **The social bios** (Facebook, Instagram, YouTube) open with `DEFINICION` and link to the
-     site: the profiles already exist.
+  1. ~~**The social bios**~~ (Facebook, Instagram, YouTube) open with `DEFINICION`. Done
+     2026-12-10, text in `apps/landing/seo/fichas.md`, logged in `cambios.js`. Left: Instagram's
+     website field (`https://xangarro.mx`) and its name «Xangarro · Punto de venta».
   2. **Pitches to the roundups** that answer «mejor punto de venta» in Spanish and that AI answers
      cite: Alegra, Tiendanube, Entrepreneur en Español.
   3. **Jalisco's small-business bodies**: CANACOPE (comercio en pequeño), CANACO, FOJAL, through

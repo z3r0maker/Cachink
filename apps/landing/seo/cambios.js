@@ -42,4 +42,9 @@ export const CAMBIOS = [
       '/punto-de-venta/papelerias/',
     ],
   },
+  {
+    fecha: '2026-12-10',
+    que: 'Bios de Instagram, Facebook y YouTube con DEFINICION (L-13)',
+    paginas: ['/'],
+  },
 ];

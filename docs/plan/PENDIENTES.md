@@ -364,7 +364,7 @@ No se empieza hasta que el mundo entrega: clientes reales, telemetría, umbral d
 
 ### `06-landing.md` (1)
 
-- [ ] `Media` **L-14** Medir el posicionamiento contra las búsquedas objetivo — Bloqueada por: — · Disparador: 2027-04, the month the long-tail targets are due; until then the report runs weekly. · `06-landing.md:336`
+- [ ] `Media` **L-14** Medir el posicionamiento contra las búsquedas objetivo — Bloqueada por: — · Disparador: 2027-04, the month the long-tail targets are due; until then the report runs weekly. · `06-landing.md:337`
 
 ### `07-launch.md` (2)
 
