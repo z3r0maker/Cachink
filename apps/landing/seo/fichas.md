@@ -62,11 +62,15 @@ the paid plans.
 
 ## Where, in order
 
-1. **Capterra / GetApp México.** Gartner Digital Markets' free vendor listing
-   covers Capterra, GetApp and Software Advice in one form. Use a
-   @xangarro.mx address.
-2. **AlternativeTo.** Add Xangarro as an alternative to the POS apps people
-   compare it with.
+The software directories come last in L-13 (`docs/plan/06-landing.md`), after
+what Mexican shop owners see. Among them:
+
+1. **AlternativeTo.** Add Xangarro as an alternative to the POS apps people
+   compare it with. Free and community-run, with no sales follow-up.
+2. **Capterra / GetApp México.** Gartner's free vendor listing covers
+   Capterra, GetApp and Software Advice in one form. Use a @xangarro.mx
+   address, and sign up from your own browser: Cloudflare's check loops in
+   the in-app one.
 3. **Product Hunt.** A launch is a one-day event: plan it for a date the
    owner can answer comments, not as a form to fill in.
 

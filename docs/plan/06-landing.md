@@ -315,10 +315,19 @@
   **Revisit** if it starts installing or training at the customer's shop: then it qualifies as a
   service-area business with the address hidden. Until then, the knowledge panel does the job:
   claim it with the owner's Google account once a «xangarro» search shows one.
-- **Steps:** free listings (the text to paste is in `apps/landing/seo/fichas.md`) on Capterra/GetApp México, AlternativeTo and Product Hunt; store
-  listing names with the keyword («Xangarro: Punto de venta y caja»); the social bios open with
-  `DEFINICION`; pitches to the roundups AI answers cite (Alegra, Tiendanube, Entrepreneur en
-  Español) and to Jalisco's ecosystem (FOJAL, CANACO, CANACOPE).
+- **Steps**, in order (owner's call, 2026-12-10: first what Mexican shop owners see, then the
+  software directories, whose value is indirect):
+  1. **The social bios** (Facebook, Instagram, YouTube) open with `DEFINICION` and link to the
+     site: the profiles already exist.
+  2. **Pitches to the roundups** that answer «mejor punto de venta» in Spanish and that AI answers
+     cite: Alegra, Tiendanube, Entrepreneur en Español.
+  3. **Jalisco's small-business bodies**: CANACOPE (comercio en pequeño), CANACO, FOJAL, through
+     their member directories, newsletters and events.
+  4. **The store listings** when the phone apps ship, named with the keyword («Xangarro: Punto de
+     venta y caja»).
+  5. **The software directories**, with the text in `apps/landing/seo/fichas.md`: AlternativeTo,
+     Capterra/GetApp México and Product Hunt. Capterra's sign-up loops on Cloudflare's check in
+     the in-app browser (2026-12-10), so the owner signs up from their own browser.
 - **Acceptance:** each new profile in `landing/social.js` (so `sameAs` and `llms-full.txt` carry
   it); «xangarro» and «xangarrito» rank first in Search Console.
 
