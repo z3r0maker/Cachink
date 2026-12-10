@@ -284,7 +284,7 @@
   other giros. WebPage + FAQPage + a three-step BreadcrumbList, the sitemap, `llms.txt` and
   `llms-full.txt`. They share the hub's share card. The home's «Si tienes caja» tags for the
   three link to them, and the hub gets a row «Una página para tu negocio» with the three chips
-  (the giro boards' chip, not drawn on `GrPagina`).
+  (the giro boards' chip; the owner kept it on 2026-12-09 and `GrPagina` now draws it).
 - **Context:** Search Console shows no impressions for the giro and task queries the product
   answers. Long-tail targets with little competition: «punto de venta para tienda de abarrotes /
   papelería / fonda», «cómo hacer un corte de caja», «cómo llevar el fiado», «control de
