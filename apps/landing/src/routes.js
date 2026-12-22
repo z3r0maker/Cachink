@@ -47,14 +47,14 @@ export const ROUTES = [
   {
     path: '/recursos/sin-excel/',
     outDir: 'dist/recursos/sin-excel',
-    title: 'Cómo dejar de llevar tu contabilidad en Excel · Xangarro',
+    title: 'Cómo dejar de usar Excel en tu negocio · Xangarro',
     description:
-      'Guía para dejar de llevar la contabilidad de tu negocio en Excel u hojas de cálculo: qué usar en su lugar y cómo hacer el cambio en una semana.',
-    smoke: 'Cómo dejar de llevar la contabilidad',
+      'Cómo dejar de usar Excel en tu negocio: qué pasar a la app, qué dejar en el archivo y un plan de una semana para soltar las hojas de cálculo.',
+    smoke: '¿Cuándo puedo dejar de usar el Excel?',
     type: 'article',
     changefreq: 'monthly',
     priority: '0.7',
-    sources: ['src/pages/articles/SinExcel.jsx'],
+    sources: ['src/pages/articles/SinExcel.jsx', 'src/pages/articles/sin-excel'],
   },
   {
     path: '/recursos/nif/',

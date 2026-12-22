@@ -13,8 +13,21 @@ const TITULOS = {
   'precio-de-venta': 'Cómo calcular el precio de venta sin perder · Xangarro',
 };
 
-/** The corte guide also offers the printable sheet. */
-const FUENTES_EXTRA = { 'corte-de-caja': ['public/formatos', 'scripts/formato'] };
+/**
+ * Each guide's own files, so its date moves when its content does and not
+ * when another guide or the shared template changes.
+ */
+const de = (...archivos) => archivos.map((f) => `src/pages/guias/${f}`);
+const FUENTES = {
+  'corte-de-caja': [
+    ...de('VisCorte.jsx', 'EjCorte.jsx', 'contenido/corte.js', 'contenido/corte-ejemplo.js'),
+    'public/formatos',
+    'scripts/formato',
+  ],
+  fiado: de('VisFiado.jsx', 'contenido/fiado.js'),
+  inventario: de('VisInventario.jsx', 'contenido/inventario.js'),
+  'precio-de-venta': de('VisPrecio.jsx', 'EjPrecio.jsx', 'contenido/precio.js'),
+};
 
 export const RUTAS_GUIAS = GUIAS.map((g) => ({
   path: `/recursos/${g.slug}/`,
@@ -26,9 +39,5 @@ export const RUTAS_GUIAS = GUIAS.map((g) => ({
   type: 'article',
   changefreq: 'monthly',
   priority: '0.8',
-  sources: [
-    'src/pages/guias',
-    'src/pages/herramientas/Ticket.jsx',
-    ...(FUENTES_EXTRA[g.slug] ?? []),
-  ],
+  sources: FUENTES[g.slug],
 }));

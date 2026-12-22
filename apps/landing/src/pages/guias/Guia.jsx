@@ -55,8 +55,8 @@ function Cabeza({ g }) {
 }
 
 /**
- * `visual` is the guide's picture; `extra` an optional section between the
- * steps and the mistakes (the corte's printable sheet, the price calculator).
+ * `visual` is the guide's picture; `extra` the sections between the steps and
+ * the mistakes (the corte's printable sheet, the price calculator, the examples).
  */
 export function Guia({ g, visual, extra = null }) {
   return (

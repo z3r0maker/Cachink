@@ -57,11 +57,18 @@ export const PRECIO = {
       '¿Cómo pongo precio si vendo por kilo?',
       'Igual, con el costo por kilo. Si el kilo de queso te cuesta $160 y quieres el 25 %, el kilo va en $213.50 redondeado.',
     ],
+    [
+      '¿Cuánto pierdo si hago un descuento?',
+      'Más de lo que parece, porque sale completo de tu ganancia. En un producto de $17.50 que te cuesta $14, un 10 % de descuento lo deja en $15.75: ganabas $3.50 y ahora ganas $1.75. Diste el 10 % del precio y perdiste la mitad de la ganancia.',
+    ],
   ],
   calc: 'equilibrio',
   toc: [
     ['La respuesta corta', 'respuesta'],
     ['Cómo se calcula, paso a paso', 'pasos'],
+    ['El costo de lo que revendes', 'revendes'],
+    ['El costo de lo que preparas', 'preparas'],
+    ['Cuando te suben el costo', 'sube'],
     ['Calcúlalo con tu producto', 'calcula'],
     ['Los errores que más cuestan', 'errores'],
     ['Preguntas frecuentes', 'preguntas'],

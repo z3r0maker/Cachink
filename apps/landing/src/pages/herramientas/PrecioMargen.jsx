@@ -52,6 +52,11 @@ export default function PrecioMargen() {
             En Xangarro le pones a cada producto su costo y su precio, y ves cuánto te deja cada
             venta.
           </DonDice>
+          <p className="hz-guia">
+            ¿No sabes cuánto te cuesta de verdad?{' '}
+            <a href="/recursos/precio-de-venta/">La guía del precio de venta</a> te enseña a sumar
+            flete, merma e ingredientes.
+          </p>
         </section>
         <section className="hz-der" aria-live="polite">
           <Resultado

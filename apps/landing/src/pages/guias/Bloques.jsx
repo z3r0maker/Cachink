@@ -13,7 +13,7 @@ export const Flecha = ({ size = 18 }) => (
   </svg>
 );
 
-const Equis = () => (
+export const Equis = () => (
   <span className="gu-ico">
     <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true">
       <path d="M6 6l12 12M18 6L6 18" />
@@ -21,13 +21,33 @@ const Equis = () => (
   </span>
 );
 
-const Palomita = () => (
+export const Palomita = () => (
   <span className="gu-ico">
     <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   </span>
 );
+
+/** An amount split in two, with its key below; `tuyo` paints a part yellow. */
+export function Barra2({ partes }) {
+  return (
+    <div className="gu-barra2">
+      <div aria-hidden="true">
+        {partes.map((p) => (
+          <span key={p.texto} className={p.tuyo ? 'tuyo' : undefined} style={{ flex: p.peso }} />
+        ))}
+      </div>
+      <ul>
+        {partes.map((p) => (
+          <li key={p.texto} className={p.tuyo ? 'tuyo' : undefined}>
+            {p.texto}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Pasos({ g }) {
   return (
