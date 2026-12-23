@@ -3,11 +3,10 @@
  * FALTAN $20 stamp, and what he counted, bill by bill. Then the printable
  * sheet the guide offers.
  */
-import { Borde, Fila, Moneda, diente } from '../herramientas/Ticket.jsx';
+import { Moneda } from '../herramientas/Ticket.jsx';
+import { BETO } from './contenido/corte-ejemplo.js';
 import { FORMATO_CORTE } from './datos.js';
-
-const ARRIBA = diente(true);
-const ABAJO = diente(false);
+import { PapelCorte } from './Papel.jsx';
 
 const CONTADO = [
   ['$500', '2', '$1,000'],
@@ -20,44 +19,13 @@ const CONTADO = [
 
 function TicketCorte() {
   return (
-    <div
-      className="tk-papel"
-      role="img"
-      aria-label="Corte de caja del turno de Beto: debe haber $2,790.00, se contaron $2,770.00, faltan $20.00"
-    >
-      <Borde puntos={ARRIBA} />
-      <div className="tk-hoja">
-        <div className="tk-banda">
-          <Moneda size={40} trazo={4.2} />
-          <span className="tk-banda-txt">
-            <strong>CORTE DE CAJA</strong>
-            <span>Caja 1 · Turno de Beto · 9 dic</span>
-          </span>
-        </div>
-        <div className="tk-filas">
-          <Fila izq="FONDO INICIAL" der="$500.00" />
-          <Fila izq="+ VENTAS EN EFECTIVO" der="$3,420.00" />
-          <Fila izq="+ ABONOS DE FIADO" der="$150.00" />
-          <Fila izq="− GASTOS DE LA CAJA" der="$280.00" />
-          <Fila izq="− RETIROS" der="$1,000.00" />
-          <div className="tk-corte" />
-          <div className="tk-total">
-            <span>DEBE HABER</span>
-            <strong className="mono">$2,790.00</strong>
-          </div>
-          <Fila izq="CONTADO" der="$2,770.00" fuerte />
-          <div className="gu-rojo">
-            <Fila izq="FALTANTE" der="−$20.00" fuerte />
-          </div>
-          <div className="tk-corte" />
-          <span className="tk-hecho">
-            <Moneda size={14} trazo={5} />
-            Hecho con Xangarro!
-          </span>
-        </div>
-      </div>
-      <Borde puntos={ABAJO} />
-    </div>
+    <PapelCorte t={BETO} sub="Caja 1 · Turno de Beto · 9 dic">
+      <div className="tk-corte" />
+      <span className="tk-hecho">
+        <Moneda size={14} trazo={5} />
+        Hecho con Xangarro!
+      </span>
+    </PapelCorte>
   );
 }
 

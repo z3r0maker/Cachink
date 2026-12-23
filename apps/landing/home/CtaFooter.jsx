@@ -19,9 +19,12 @@ const COLS = [
   [
     'Recursos',
     [
-      ['/recursos', 'Guías'],
-      ['/recursos/vs-excel', 'Xangarro vs. Excel'],
-      ['/recursos/nif', '¿Qué es la NIF?'],
+      ['/recursos/', 'Guías'],
+      ['/recursos/corte-de-caja/', 'Cómo hacer el corte de caja'],
+      ['/recursos/precio-de-venta/', 'Cómo calcular el precio'],
+      ['/recursos/sin-excel/', 'Cómo dejar el Excel'],
+      ['/recursos/vs-excel/', 'Xangarro vs. Excel'],
+      ['/recursos/nif/', '¿Qué es la NIF?'],
     ],
   ],
   [
@@ -29,9 +32,9 @@ const COLS = [
     [
       ['/acerca/', 'Acerca de'],
       ['/soporte/', 'Soporte'],
-      ['/privacidad', 'Aviso de privacidad'],
-      ['/privacidad/arco', 'Derechos ARCO'],
-      ['/terminos', 'Términos y condiciones'],
+      ['/privacidad/', 'Aviso de privacidad'],
+      ['/privacidad/arco/', 'Derechos ARCO'],
+      ['/terminos/', 'Términos y condiciones'],
     ],
   ],
 ];

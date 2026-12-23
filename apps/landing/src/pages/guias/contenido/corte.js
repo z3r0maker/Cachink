@@ -61,7 +61,11 @@ export const CORTE = {
     ],
     [
       '¿Qué hago si me falta dinero en el corte?',
-      'Recuenta y busca salidas sin nota o cobros con tarjeta anotados como efectivo. Si sigue faltando, anótalo como faltante del turno.',
+      'Recuenta una vez y compara la cantidad con las pistas de arriba. Si no aparece, anótalo como faltante del turno. No lo repongas de tu bolsa: si se repite, necesitas verlo.',
+    ],
+    [
+      '¿Las ventas con tarjeta van en el corte de caja?',
+      'En el conteo del cajón, no, porque ese dinero no está ahí. Revísalas aparte: el total con tarjeta de tu registro debe ser igual al cierre de tu terminal.',
     ],
   ],
   calc: 'equilibrio',
@@ -69,6 +73,8 @@ export const CORTE = {
     ['La respuesta corta', 'respuesta'],
     ['Cómo se hace, paso a paso', 'pasos'],
     ['El formato para imprimir', 'formato'],
+    ['Ejemplo: un día con dos turnos', 'dia'],
+    ['¿Qué te dice la diferencia?', 'diferencia'],
     ['Los errores que más cuestan', 'errores'],
     ['Preguntas frecuentes', 'preguntas'],
   ],

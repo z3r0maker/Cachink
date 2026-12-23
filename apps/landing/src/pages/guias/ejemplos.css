@@ -1,0 +1,205 @@
+/* The guides' worked examples (L-13): quiet panels, no hard shadow. */
+.gu-tx {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.gu .gu-lbl.gu-gris {
+  color: var(--gray-600);
+}
+.gu-panel {
+  margin: 0;
+  padding: 24px;
+  border-radius: var(--r-20);
+  background: var(--white);
+  border: var(--quieto);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gu-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+.gu-dos.junto {
+  gap: 16px;
+}
+.gu-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gu-dos .tk-papel {
+  width: 100%;
+}
+.gu-papel-quieto {
+  filter: drop-shadow(1px 0 0 var(--black)) drop-shadow(-1px 0 0 var(--black))
+    drop-shadow(0 1px 0 var(--black)) drop-shadow(0 -1px 0 var(--black));
+}
+.gu-verde .tk-fila {
+  color: var(--green-ink);
+}
+
+/* Each shift: cuadra or not, and where its money goes */
+.gu-res {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 14px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  border: var(--border-thin);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-res.bien {
+  background: var(--green-soft);
+}
+.gu-res.mal {
+  background: var(--red-soft);
+}
+.gu-res.mal .gu-ico {
+  background: var(--red-ink);
+}
+.gu-destino {
+  margin: 0;
+}
+.gu-destino div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1.5px dashed var(--gray-200);
+  font-size: 15px;
+  font-weight: 700;
+}
+.gu-destino dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+/* An amount split in two */
+.gu-suma {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gu-suma strong {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--black);
+}
+.gu-barra2 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gu-barra2 div {
+  display: flex;
+  height: 44px;
+  border: var(--border-thin);
+  border-radius: var(--r-12);
+  overflow: hidden;
+}
+.gu-barra2 span {
+  background: var(--gray-100);
+}
+.gu-barra2 span + span {
+  border-left: var(--border-thin);
+}
+.gu-barra2 ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.gu-barra2 li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-barra2 li::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: var(--border-thin);
+  border-radius: 4px;
+  background: var(--gray-100);
+}
+.gu-barra2 span.tuyo,
+.gu-barra2 li.tuyo::before {
+  background: var(--yellow);
+}
+
+/* ¿Qué te dice la diferencia? */
+.gu-pistas {
+  padding: 4px 24px;
+  list-style: none;
+  gap: 0;
+}
+.gu-pistas li {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 14px 0;
+}
+.gu-pistas li + li {
+  border-top: 1.5px solid var(--gray-200);
+}
+.gu-cant {
+  min-height: 64px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: var(--r-14);
+  border: var(--border-thin);
+  color: var(--black);
+}
+.gu-cant.falta {
+  background: var(--red-soft);
+}
+.gu-cant.sobra {
+  background: var(--yellow-soft);
+}
+.gu-cant span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.gu-cant strong {
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gu-pistas h3 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-pistas p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+}

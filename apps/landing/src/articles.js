@@ -53,11 +53,11 @@ export const ARTICLES = [
   {
     slug: 'sin-excel',
     badge: 'Guía práctica',
-    title: 'Cómo dejar de llevar la contabilidad de tu negocio en hojas de cálculo',
+    title: 'Cómo dejar de usar Excel en tu negocio, en una semana',
     description:
-      'Guía práctica para dueños de pequeños negocios en México que quieren dejar de llevar la contabilidad en Excel u hojas de cálculo: por qué fallan, qué usar en su lugar y cómo hacer el cambio en una semana.',
+      'Cómo dejar de usar Excel en tu negocio: qué pasar a la app, qué dejar en el archivo y un plan de una semana para soltar las hojas de cálculo.',
     blurb:
-      'Por qué las hojas de cálculo fallan para llevar la caja de un negocio pequeño, qué usar en su lugar y cómo hacer el cambio en una semana, sin perder tus datos.',
+      'Qué pasar a la app, qué dejar en el archivo y un plan día por día para hacer el cambio en una semana, sin perder tus datos.',
     readTime: '7 min',
     datePublished: '2026-05-09',
   },

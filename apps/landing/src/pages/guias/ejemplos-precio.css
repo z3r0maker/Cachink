@@ -1,0 +1,146 @@
+/* The precio guide's worked costs, and every example's phone size. */
+.gu-tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.gu-cuenta {
+  padding: 18px;
+  border-radius: var(--r-16);
+  background: var(--offwhite);
+  border: var(--quieto);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gu-cuenta h3 {
+  margin: 0;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-piezas {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.gu-piezas.diez {
+  grid-template-columns: repeat(10, 1fr);
+}
+.gu-piezas i {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--yellow);
+  border: 1.5px solid var(--black);
+}
+.gu-piezas i.rota {
+  background:
+    linear-gradient(45deg, transparent 43%, var(--red-ink) 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, var(--red-ink) 43% 57%, transparent 57%),
+    var(--red-soft);
+}
+.gu-piezas i.sobra {
+  background: var(--white);
+  border-style: dashed;
+}
+.gu-cuenta-costo {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.gu-cuenta-costo strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+}
+.gu-cuenta-precio {
+  margin: auto 0 0;
+  padding: 10px 12px;
+  border-radius: var(--r-12);
+  background: var(--white);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gu-cuenta-precio strong {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--black);
+}
+.gu-cifra {
+  padding: 16px;
+  border-radius: var(--r-16);
+  background: var(--offwhite);
+  border: var(--quieto);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gu-cifra.ojo {
+  background: var(--yellow-soft);
+}
+.gu-cifra strong {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--black);
+}
+.gu-cifra p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.gu-nota {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+@media (max-width: 640px) {
+  .gu-tx {
+    font-size: 16px;
+  }
+  .gu-panel {
+    padding: 18px 14px;
+  }
+  .gu-dos,
+  .gu-tres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gu-cuenta h3 {
+    min-height: 0;
+  }
+  .gu-piezas {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .gu-pistas {
+    padding: 2px 14px;
+  }
+  .gu-pistas li {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .gu-cant strong {
+    font-size: 20px;
+  }
+  .gu-pistas h3 {
+    font-size: 17px;
+  }
+  .gu-pistas p {
+    font-size: 15px;
+  }
+}

@@ -125,8 +125,13 @@ export const OBJETIVOS = [
     para: '2027-04',
   },
   {
-    busqueda: 'contabilidad en excel',
-    variantes: ['dejar de llevar la contabilidad en excel', 'contabilidad en hojas de cálculo'],
+    // Not «contabilidad en excel»: Google answers that one with templates (checked 2026-12-22).
+    busqueda: 'dejar de usar excel en mi negocio',
+    variantes: [
+      'pasar de excel a un punto de venta',
+      'dejar de llevar la contabilidad en excel',
+      'contabilidad en hojas de cálculo',
+    ],
     pagina: '/recursos/sin-excel/',
     meta: 10,
     para: '2027-04',

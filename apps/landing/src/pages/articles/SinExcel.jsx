@@ -1,5 +1,4 @@
 import { buildFaqSchema, buildHowToSchema } from '../../schema-pages.js';
-import { COBRO_ABIERTO } from '../../../landing/planes.js';
 import {
   A,
   ArticleCta,
@@ -10,48 +9,8 @@ import {
   RelatedGuides,
   articleSchema,
 } from './shared.jsx';
-
-/** ADR-165: while charging is closed, a paid feature is named as opening soon. */
-const PRONTO = COBRO_ABIERTO ? '' : ', que abren pronto';
-
-/** The week plan: the visible steps and the HowTo schema read the same list. */
-const PASOS = [
-  {
-    n: '01',
-    t: 'Lunes: crea tu cuenta y registra solo las ventas del día',
-    d: 'No pases datos históricos. Empieza hoy y, esta semana, sigue anotando también en tu Excel. El objetivo es que el equipo se acostumbre al flujo: monto, concepto y método de pago.',
-  },
-  {
-    n: '02',
-    t: 'Martes y miércoles: agrega los egresos',
-    d: 'Proveedores, servicios, nómina. Cada gasto tiene su registro. No te preocupes por categorías perfectas al inicio.',
-  },
-  {
-    n: '03',
-    t: 'Jueves: haz el corte del día',
-    d: 'Compara el efectivo real en tu caja con lo que dice la app y con lo que dice tu Excel. Si la app cuadra, vas bien. Si no, falta un registro, y con cada venta anotada a su hora es fácil encontrarlo.',
-  },
-  {
-    n: '04',
-    t: 'Viernes: revisa tu primera semana',
-    d: 'Total de ventas, desglose por método de pago, total de egresos y lo que ganaste. Si coincide con tu Excel, ya puedes dejar el archivo solo para consultar lo viejo.',
-  },
-];
-
-const PREGUNTAS = [
-  [
-    '¿Tengo que saber contabilidad para dejar el Excel?',
-    'No. Una app de caja te pide lo mismo que tu libreta: cuánto, de qué y cómo te pagaron. Las sumas, los cortes y los reportes salen solos. La contabilidad formal, la de las declaraciones, sigue siendo trabajo de tu contador.',
-  ],
-  [
-    '¿Google Sheets resuelve el problema?',
-    'Solo una parte. Sheets evita las copias, porque varias personas editan el mismo archivo, pero sigues capturando en columnas, las fórmulas se rompen igual y no existe el corte de caja. Es una mejora pequeña, no un cambio de método.',
-  ],
-  [
-    '¿Cuánto cuesta dejar el Excel?',
-    'Puede costar cero. Xangarrito, el plan gratuito de Xangarro, es gratis para siempre y no pide tarjeta. Si tu negocio crece y necesita más movimientos, productos o empleados, cambias de plan cuando lo necesites.',
-  ],
-];
+import { PASOS, PREGUNTAS } from './sin-excel/datos.js';
+import { NoDanLoMismo, QuePasas, Semana } from './sin-excel/Partes.jsx';
 
 const schema = articleSchema('sin-excel', [
   buildHowToSchema({
@@ -84,46 +43,6 @@ function Lista({ items }) {
   );
 }
 
-/** The week plan, one card per day, each anchored `#paso-n` for the HowTo. */
-function Semana() {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, margin: '0 0 32px' }}>
-      {PASOS.map((s, i) => (
-        <div
-          key={s.n}
-          id={`paso-${i + 1}`}
-          style={{
-            background: i % 2 === 0 ? 'var(--yellow)' : 'var(--offwhite)',
-            border: '2px solid var(--black)',
-            borderRadius: 14,
-            padding: '20px 24px',
-            boxShadow: '4px 4px 0 var(--black)',
-          }}
-        >
-          <div
-            style={{
-              fontSize: 12,
-              fontWeight: 800,
-              letterSpacing: '0.12em',
-              color: 'var(--gray-600)',
-              textTransform: 'uppercase',
-              marginBottom: 6,
-            }}
-          >
-            {s.n}
-          </div>
-          <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--black)', marginBottom: 8 }}>
-            {s.t}
-          </div>
-          <div style={{ fontSize: 15, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.55 }}>
-            {s.d}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PorQue() {
   return (
     <>
@@ -148,19 +67,6 @@ function PorQue() {
         un problema. No es un caso raro: la{' '}
         <A href="https://www.inegi.org.mx/programas/enaproce/2018/">ENAPROCE del INEGI</A> documenta
         que buena parte de las microempresas mexicanas no lleva registros contables formales.
-      </P>
-
-      <H2>¿Cuándo sí conviene Excel?</H2>
-      <P>
-        Seamos honestos: la hoja de cálculo es muy buena para lo que fue hecha. Para armar un
-        presupuesto, proyectar las ventas o analizar con calma los números de un año, sigue siendo
-        la herramienta indicada, y tu contador seguramente la usa todos los días. El problema no es
-        Excel: es usarlo como caja registradora, capturando en el momento de la venta, entre varias
-        personas, todos los días.
-      </P>
-      <P>
-        Por eso la salida no es tirar el Excel, sino cambiar de dónde salen los datos: registras en
-        una app de caja y exportas a Excel cuando quieras analizar.
       </P>
     </>
   );
@@ -189,44 +95,9 @@ function QueUsar() {
       />
       <P>
         Xangarro cumple con toda la lista y empieza gratis con <A href="/#precios">Xangarrito</A>.
-        Si estás comparando opciones, la{' '}
-        <A href="/recursos/vs-excel/">comparativa entre Xangarro y las hojas de cálculo</A> revisa
-        nueve criterios uno por uno.
-      </P>
-    </>
-  );
-}
-
-function TusDatos() {
-  return (
-    <>
-      <H2>¿Qué hago con mis datos de Excel?</H2>
-      <P>
-        No los tires, y no te preocupes por pasarlos todos. Tu lista de productos sí conviene
-        llevártela: en Xangarro la subes como archivo .xlsx o .csv desde el portal, revisas lo que
-        se va a importar y listo.
-      </P>
-      <P>
-        El historial de ventas de meses pasados se queda en tu archivo, guardado y con respaldo. Tus
-        números nuevos empiezan el día del cambio: al cierre del primer mes ya tienes un mes
-        completo, ordenado y sin errores de captura.
-      </P>
-      <P>
-        Y si un día quieres analizar algo en Excel, exportas tus ventas y gastos desde la app. Tus
-        datos entran y salen cuando tú decides.
-      </P>
-
-      <H2>¿Y mi contador?</H2>
-      <P>
-        Su trabajo se vuelve más fácil, no más complicado. En lugar de una hoja con errores o una
-        libreta con tachones, le entregas tus ventas y gastos ordenados, exportados a Excel, el
-        formato con el que ya trabaja. Con los planes de pago{PRONTO}, además, le envías{' '}
-        <A href="/recursos/nif/">estados financieros en formato NIF</A>, el estándar que usan los
-        contadores en México.
-      </P>
-      <P>
-        Menos tiempo de captura para él, una cita más corta para ti y más tiempo para crecer el
-        negocio.
+        ¿Dudas si te conviene dejar Excel, pasarte a Google Sheets o qué va a decir tu contador? Eso
+        lo respondemos en{' '}
+        <A href="/recursos/vs-excel/">la comparativa entre Xangarro y las hojas de cálculo</A>.
       </P>
     </>
   );
@@ -267,10 +138,9 @@ export default function SinExcel() {
         <PorQue />
         <QueUsar />
 
-        <H2>Cómo dejar las hojas de cálculo en una semana</H2>
+        <QuePasas />
         <Semana />
-
-        <TusDatos />
+        <NoDanLoMismo />
         <PreguntasRapidas preguntas={PREGUNTAS} />
 
         <RelatedGuides slug="sin-excel" />

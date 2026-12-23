@@ -5,5 +5,5 @@ export const NAV_LINKS = [
   { href: '#portal', label: 'El portal' },
   { href: '#asesor', label: 'Don Cuentas' },
   { href: '#precios', label: 'Precios' },
-  { href: '/recursos', label: 'Recursos' },
+  { href: '/recursos/', label: 'Recursos' },
 ];

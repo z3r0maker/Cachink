@@ -328,6 +328,23 @@
   font-weight: 700;
 }
 
+/* The way to the guide, under Don */
+.hz-guia {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--r-18);
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hz-guia a {
+  font-weight: 800;
+  color: var(--black);
+}
+
 /* White cards: the month and the coins */
 .hz-card {
   box-sizing: border-box;

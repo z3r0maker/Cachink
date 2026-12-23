@@ -2,6 +2,14 @@ import { A, ArticleCta, ArticleHeader, H2, P, RelatedGuides, articleSchema } fro
 
 const schema = articleSchema('errores-caja');
 
+const parrafo = {
+  fontSize: 15,
+  fontWeight: 500,
+  color: 'var(--ink)',
+  lineHeight: 1.65,
+  margin: '0 0 16px',
+};
+
 const errores = [
   {
     n: '01',
@@ -30,6 +38,12 @@ const errores = [
     d: 'Si no cuentas el efectivo físico y lo comparas con lo que dice tu sistema, los errores se acumulan. Un billete mal contado hoy son $500 de diferencia inexplicable en un mes. El corte diario es la herramienta más simple para detectar problemas antes de que crezcan.',
     q: '¿Cómo hacer el corte de caja diario?',
     fix: 'Al cerrar el día, cuenta el efectivo físico e ingrésalo en la app. Si hay diferencia, se detecta hoy, no en la reunión con el contador a fin de mes.',
+    mas: (
+      <>
+        Los pasos completos y un formato para imprimir están en{' '}
+        <A href="/recursos/corte-de-caja/">la guía del corte de caja</A>.
+      </>
+    ),
   },
   {
     n: '05',
@@ -127,17 +141,7 @@ export default function ErroresCaja() {
                 </h2>
               </div>
               <div style={{ padding: '20px 24px', background: 'var(--white)' }}>
-                <p
-                  style={{
-                    fontSize: 15,
-                    fontWeight: 500,
-                    color: 'var(--ink)',
-                    lineHeight: 1.65,
-                    margin: '0 0 16px',
-                  }}
-                >
-                  {e.d}
-                </p>
+                <p style={parrafo}>{e.d}</p>
                 <div
                   style={{
                     background: 'var(--yellow)',
@@ -153,6 +157,7 @@ export default function ErroresCaja() {
                   <h3 style={{ fontSize: 15, fontWeight: 900, margin: '0 0 4px' }}>{e.q}</h3>
                   {e.fix}
                 </div>
+                {e.mas && <p style={{ ...parrafo, margin: '16px 0 0' }}>{e.mas}</p>}
               </div>
             </li>
           ))}
