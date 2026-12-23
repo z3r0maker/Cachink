@@ -32,6 +32,13 @@ overrides:
   'compression@<1.8.2': 1.8.2
   # GHSA-2756-j7rr-9464 (exceljs 4.4.0 still pins unzipper ^0.10).
   'unzipper@<0.12.4': 0.12.5
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr: domutils 3 gets no patch. It arrives
+  # through html-to-text (packages/email) and through react-native-svg's css-select,
+  # whose 5.x does not work with domutils 4, so the two move together.
+  'domutils@<4.1.0': 4.1.2
+  'css-select@<7.0.0': 7.0.0
+  # GHSA-mc5p-3gj7-h877 (recharts, whose latest still accepts the vulnerable range).
+  'es-toolkit@<1.53.1': 1.54.0
   # docx (scripts/brand-kit) lists Node's types as a runtime dependency. Left in,
   # a 26.x copy joins the lockfile and every package that takes them as an
   # optional peer moves to it: 200 lines of churn for one script. Ours serve.
