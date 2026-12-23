@@ -42,4 +42,9 @@ export const CAMBIOS = [
       '/punto-de-venta/papelerias/',
     ],
   },
+  {
+    fecha: '2026-12-22',
+    que: 'Ejemplos nuevos en corte de caja, precio de venta y sin-excel, con más enlaces (#303)',
+    paginas: ['/recursos/sin-excel/', '/recursos/corte-de-caja/', '/recursos/precio-de-venta/'],
+  },
 ];
